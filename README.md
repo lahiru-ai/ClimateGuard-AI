@@ -1,0 +1,56 @@
+# ClimateGuard AI (ශ්‍රී ලංකා ආපදා අවදානම් බුද්ධි වේදිකාව)
+
+**ClimateGuard AI** is an open-source, AI-powered disaster risk intelligence platform for Sri Lanka, focusing on the high-risk **Kalu Ganga (කළු ගඟ)** basin in Ratnapura and Kalutara districts.
+
+---
+
+## Key Features
+
+- **Flood & Landslide Risk Assessment**: Evaluates catchment rainfall, slope steepness, elevation, and soil saturation against official NBRO and Irrigation Department thresholds.
+- **Strict Data Lineage & Provenance**: Enforces a 4-tier data classification (Measured, Remote Estimate, Model Prediction, Official Advisory) with SHA-256 audit hashes to prevent fabricated data.
+- **Trilingual AI Assistant**: Powered by local Ollama (Qwen 2.5 3B) supporting **Sinhala (සිංහල)**, **Tamil (தமிழ்)**, and **English**.
+- **Official Disaster Warning Information Centre**: Displays government-verified advisories from the Disaster Management Centre (DMC) and National Building Research Organisation (NBRO).
+- **Interactive GIS Map**: Interactive Leaflet interface featuring basin boundaries, river gauge stations, and risk choropleths.
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Python 3.10+
+- Node.js 18+ (Node 20+ recommended)
+- Git
+- Optional for local AI assistant: [Ollama](https://ollama.com/) with `ollama run qwen2.5:3b`
+
+### Setup Instructions
+
+1. **Clone repository**:
+   ```bash
+   git clone https://github.com/your-username/ClimateGuard-AI.git
+   cd ClimateGuard-AI
+   ```
+
+2. **Backend Setup**:
+   ```bash
+   # Navigate to backend
+   cd backend
+
+   # Run tests
+   python -m unittest discover -s tests -v
+   # or with pytest:
+   python -m pytest tests
+   ```
+
+3. **Frontend Setup (from Day 8 onwards)**:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+---
+
+## Important Safety & Ethics Notice
+
+> [!IMPORTANT]
+> **ClimateGuard AI provides experimental computational decision-support estimates. It does NOT replace official emergency directives, flood alerts, or landslide evacuation orders issued by the Sri Lankan Disaster Management Centre (DMC), the National Building Research Organisation (NBRO), or the Department of Meteorology.**

@@ -1,0 +1,108 @@
+{
+  "type": "FeatureCollection",
+  "name": "KaluGangaBasinAndGauges",
+  "crs": {
+    "type": "name",
+    "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "basin_boundary",
+        "name": "Kalu Ganga Catchment Area",
+        "name_si": "කළු ගඟ ද්‍රෝණිය",
+        "name_ta": "களு கங்கை வடிநிலம்",
+        "area_km2": 2719,
+        "source": "Irrigation Department Sri Lanka / HydroSHEDS Baseline"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [79.9607, 6.5854],
+            [80.0300, 6.6400],
+            [80.1000, 6.6900],
+            [80.1700, 6.7800],
+            [80.2500, 6.8400],
+            [80.3700, 6.8800],
+            [80.5000, 6.9200],
+            [80.6500, 6.8500],
+            [80.7000, 6.7500],
+            [80.6000, 6.6000],
+            [80.5400, 6.5000],
+            [80.4000, 6.4200],
+            [80.2500, 6.4500],
+            [80.1000, 6.5000],
+            [79.9800, 6.5400],
+            [79.9607, 6.5854]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "river_gauge",
+        "station_id": "KG-RAT",
+        "name": "Ratnapura",
+        "district": "Ratnapura",
+        "elevation_m": 34.0,
+        "minor_flood_m": 5.20,
+        "major_flood_m": 7.50
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [80.4034, 6.6828]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "river_gauge",
+        "station_id": "KG-ELL",
+        "name": "Ellagawa",
+        "district": "Ratnapura",
+        "elevation_m": 22.0,
+        "minor_flood_m": 10.00,
+        "major_flood_m": 10.60
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [80.2200, 6.7400]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "river_gauge",
+        "station_id": "KG-PUT",
+        "name": "Putupaula",
+        "district": "Kalutara",
+        "elevation_m": 12.0,
+        "minor_flood_m": 3.00,
+        "major_flood_m": 4.00
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [80.1000, 6.6900]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "feature_type": "river_gauge",
+        "station_id": "KG-KAL",
+        "name": "Kalutara South",
+        "district": "Kalutara",
+        "elevation_m": 4.0,
+        "minor_flood_m": 1.20,
+        "major_flood_m": 1.80
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [79.9607, 6.5854]
+      }
+    }
+  ]
+}

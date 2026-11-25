@@ -1,0 +1,93 @@
+{
+  "source": "National Building Research Organisation (NBRO) & Department of Irrigation Sri Lanka",
+  "basin": "Kalu Ganga Basin",
+  "districts": ["Ratnapura", "Kalutara"],
+  "last_updated": "2026-11-25T00:00:00Z",
+  "disclaimer": "These threshold parameters represent official reference guidelines. System predictions do not override official emergency directives.",
+  "nbro_landslide_thresholds": {
+    "LEVEL_1_YELLOW": {
+      "level": 1,
+      "color": "yellow",
+      "designation_en": "Alert Level 1 (Watch)",
+      "designation_si": "අවධානය යොමුකිරීමේ නිවේදනය",
+      "designation_ta": "எச்சரிக்கை நிலை 1",
+      "rainfall_24h_mm_threshold": 75.0,
+      "instructions_en": "Be on alert for slope instability signs such as ground subsidence, new cracks, or spring discoloration."
+    },
+    "LEVEL_2_AMBER": {
+      "level": 2,
+      "color": "amber",
+      "designation_en": "Alert Level 2 (Warning)",
+      "designation_si": "අවවාදාත්මක නිවේදනය",
+      "designation_ta": "எச்சரிக்கை நிலை 2",
+      "rainfall_24h_mm_threshold": 100.0,
+      "instructions_en": "Prepare to evacuate if living near steep cut-slopes or designated high-hazard zones."
+    },
+    "LEVEL_3_RED": {
+      "level": 3,
+      "color": "red",
+      "designation_en": "Alert Level 3 (Evacuate)",
+      "designation_si": "ඉවත්වීමේ නිවේදනය",
+      "designation_ta": "வெளியேற்றல் நிலை 3",
+      "rainfall_24h_mm_threshold": 150.0,
+      "rainfall_72h_mm_threshold": 200.0,
+      "instructions_en": "Immediate evacuation to designated safe centers as instructed by local officials."
+    }
+  },
+  "irrigation_department_flood_gauges": [
+    {
+      "station_id": "KG-RAT",
+      "station_name": "Ratnapura",
+      "river": "Kalu Ganga",
+      "alert_level_m": 4.50,
+      "minor_flood_m": 5.20,
+      "major_flood_m": 7.50,
+      "critical_flood_m": 8.50
+    },
+    {
+      "station_id": "KG-ELL",
+      "station_name": "Ellagawa",
+      "river": "Kalu Ganga",
+      "alert_level_m": 9.50,
+      "minor_flood_m": 10.00,
+      "major_flood_m": 10.60,
+      "critical_flood_m": 11.50
+    },
+    {
+      "station_id": "KG-PUT",
+      "station_name": "Putupaula",
+      "river": "Kalu Ganga",
+      "alert_level_m": 2.50,
+      "minor_flood_m": 3.00,
+      "major_flood_m": 4.00,
+      "critical_flood_m": 5.00
+    },
+    {
+      "station_id": "KG-MIL",
+      "station_name": "Millakanda",
+      "river": "Kuda Ganga (tributary)",
+      "alert_level_m": 4.00,
+      "minor_flood_m": 5.00,
+      "major_flood_m": 6.50,
+      "critical_flood_m": 8.00
+    },
+    {
+      "station_id": "KG-MAG",
+      "station_name": "Magura",
+      "river": "Maguru Ganga (tributary)",
+      "alert_level_m": 3.50,
+      "minor_flood_m": 4.00,
+      "major_flood_m": 6.00,
+      "critical_flood_m": 7.50
+    },
+    {
+      "station_id": "KG-KAL",
+      "station_name": "Kalutara",
+      "river": "Kalu Ganga Estuary",
+      "alert_level_m": 0.90,
+      "minor_flood_m": 1.20,
+      "major_flood_m": 1.80,
+      "critical_flood_m": 2.40
+    }
+  ]
+}
