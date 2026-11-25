@@ -25,10 +25,13 @@ from backend.src.assistant.llm_provider import (
     OllamaLLMProvider,
 )
 from backend.src.assistant.safety import (
+    CONCISE_STYLE_PROMPT,
     DISCLAIMERS_BY_LANG,
     SAFETY_REFUSAL_BY_LANG,
     SYSTEM_SAFETY_PROMPT,
+    classify_safety_topic,
     detect_prompt_injection,
+    get_reviewed_safety_guidance,
 )
 from backend.src.data.open_meteo_collector import COLOMBO_TZ
 
@@ -84,10 +87,14 @@ class AssistantService:
         low = (message or "").lower()
         warn_count = context["official_warnings"]["summary"]["total_records"]
         missing = ", ".join(context["data_availability"]["missing_datasets"])
+        safety_topic = classify_safety_topic(message)
+        reviewed_guidance = get_reviewed_safety_guidance(safety_topic, lang) if safety_topic else None
 
         if lang == "si":
             prefix = "[සටහන: දේශීය LLM (Ollama) දැනට ලබා ගත නොහැකි බැවින් සත්‍යාපිත පද්ධති තොරතුරු මත පදනම්ව පිළිතුරු සපයනු ලැබේ.]\n\n"
-            if "නාය" in message or "landslide" in low:
+            if reviewed_guidance:
+                body = f"{reviewed_guidance}\n\nදේශීයව ගබඩා කර ඇති නිල අනතුරු ඇඟවීම් ගණන: {warn_count}."
+            elif "නාය" in message or "landslide" in low:
                 body = (
                     "නායයෑම් අවදානම් සාධක: බෑවුම් කෝණය, පැය 24 සහ පැය 72 වර්ෂාපතනය, පසේ තෙතමනය, භූ විද්‍යාව සහ භූමි පරිභෝජනය. "
                     "NBRO වර්ෂාපතන විමර්ශන සීමා: පැය 24 තුළ >75 mm (මට්ටම 1), >100 mm (මට්ටම 2), >150 mm හෝ පැය 1 තුළ >75 mm (මට්ටම 3). "
@@ -103,11 +110,14 @@ class AssistantService:
 
         if lang == "ta":
             prefix = "[குறிப்பு: உள்ளூர் LLM (Ollama) தற்போது கிடைக்காததால் சரிபார்க்கப்பட்ட முறைமை தகவல்களின் அடிப்படையில் பதில் வழங்கப்படுகிறது.]\n\n"
-            body = (
-                f"களு கங்கை ஆய்வுப் பகுதிக்கு தற்போது உள்ளூரில் சேமிக்கப்பட்ட உத்தியோகபூர்வ எச்சரிக்கைகள்: {warn_count}. "
-                f"தற்போது கிடைக்காத தரவுகள்: {missing}. "
-                "மண்சரிவு/வெள்ளம் தொடர்பான உத்தியோகபூர்வ அறிவிப்புகளுக்கு DMC அவசர எண் 117, NBRO அல்லது வளிமண்டலவியல் திணைக்களத்தைத் தொடர்பு கொள்ளவும்."
-            )
+            if reviewed_guidance:
+                body = f"{reviewed_guidance}\n\nஉள்ளூரில் சேமிக்கப்பட்ட உத்தியோகபூர்வ எச்சரிக்கைகள்: {warn_count}."
+            else:
+                body = (
+                    f"களு கங்கை ஆய்வுப் பகுதிக்கு தற்போது உள்ளூரில் சேமிக்கப்பட்ட உத்தியோகபூர்வ எச்சரிக்கைகள்: {warn_count}. "
+                    f"தற்போது கிடைக்காத தரவுகள்: {missing}. "
+                    "மண்சரிவு/வெள்ளம் தொடர்பான உத்தியோகபூர்வ அறிவிப்புகளுக்கு DMC அவசர எண் 117, NBRO அல்லது வளிமண்டலவியல் திணைக்களத்தைத் தொடர்பு கொள்ளவும்."
+                )
             return prefix + body
 
         # English grounded fallback
@@ -115,7 +125,9 @@ class AssistantService:
             f"[Notice ({reason_status}): Local LLM (Ollama) is currently unavailable, "
             "so this response is generated strictly from verified platform records and FAQs rather than an AI model.]\n\n"
         )
-        if "difference" in low or "official" in low and "assessment" in low:
+        if reviewed_guidance:
+            body = f"{reviewed_guidance}\n\nVerified official warnings stored locally: {warn_count}."
+        elif "difference" in low or "official" in low and "assessment" in low:
             body = (
                 "• ClimateGuard AI Prototype Assessment: Experimental, uncalibrated heuristic indices computed from available inputs, "
                 "with explicit Evidence Quality and Uncertainty. It is NOT an official warning or probability.\n"
@@ -143,6 +155,29 @@ class AssistantService:
                 "For live official flood/landslide warnings or emergencies, consult DMC (Hotline: 117), NBRO, Met Dept, or Irrigation Dept."
             )
         return prefix + body
+
+    @staticmethod
+    def _trim_truncated_reply(text: str) -> str:
+        """Trim a cut-off completion back to the last complete sentence or line."""
+        cleaned = (text or "").strip()
+        if not cleaned:
+            return cleaned
+        if cleaned[-1] in ".!?)]":
+            return cleaned
+        last_punct = max(cleaned.rfind("."), cleaned.rfind("!"), cleaned.rfind("?"), cleaned.rfind("\n"))
+        if last_punct > 15:
+            return cleaned[: last_punct + 1].strip()
+        return cleaned
+
+    @staticmethod
+    def _truncation_notice(lang: str) -> str:
+        return {
+            "si": "\n\n[සටහන: ප්‍රතිචාරය දිගු සීමාවට ළඟා වූ බැවින් කෙටි කර ඇත. නිල හදිසි උපදෙස් සඳහා DMC 117 අමතන්න.]",
+            "ta": "\n\n[குறிப்பு: பதில் நீள வரம்பை எட்டியதால் சுருக்கப்பட்டது. உத்தியோகபூர்வ அவசர உதவிக்கு DMC 117 ஐ அழைக்கவும்.]",
+        }.get(
+            lang,
+            "\n\n[Note: Response reached the token limit and was trimmed to the last complete sentence. For official emergency directives, call DMC 117.]",
+        )
 
     def chat(
         self,
@@ -198,20 +233,49 @@ class AssistantService:
         # Build compact grounded system prompt
         lang_instruction = {
             "en": "Respond in clear, natural English.",
-            "si": "Respond in natural, accurate Sinhala (සිංහල). Preserve official agency names/links.",
-            "ta": "Respond in natural, accurate Tamil (தமிழ்). Preserve official agency names/links.",
+            "si": "Respond in natural, accurate Sinhala (සිංහල) without mixing Latin characters into Sinhala words.",
+            "ta": "Respond in natural, accurate Tamil (தமிழ்) without mixing scripts unnecessarily.",
         }[lang]
+
+        compact_context = {
+            "study_area": context["study_area"],
+            "official_warnings": {
+                "summary": context["official_warnings"]["summary"],
+                "records": context["official_warnings"]["records"],
+            },
+            "data_availability": context["data_availability"],
+            "nbro_reference_criteria": context["nbro_reference_criteria"],
+        }
+
+        safety_topic = classify_safety_topic(message)
+        reviewed_guidance = get_reviewed_safety_guidance(safety_topic, lang) if safety_topic else None
+        safety_block = (
+            "\n\nReviewed Predefined Safety Guidance (prioritise and explain in 3-5 concise steps; "
+            "do NOT invent evacuation routes, contacts, official warnings, or affected locations):\n"
+            f"{reviewed_guidance}"
+            if reviewed_guidance
+            else ""
+        )
 
         system_prompt = (
             f"{SYSTEM_SAFETY_PROMPT}\n\n"
-            f"Language Requirement: {lang_instruction}\n\n"
-            f"Verified Platform Context (JSON):\n{json.dumps(context, ensure_ascii=False)}"
+            f"{CONCISE_STYLE_PROMPT}\n\n"
+            f"Language Requirement: {lang_instruction}{safety_block}\n\n"
+            f"Verified Platform Context (JSON):\n{json.dumps(compact_context, ensure_ascii=False)}"
         )
 
         history_window = conv["messages"][-6:] + [{"role": "user", "content": message}]
         provider_status = "llm_ok"
         try:
-            reply = self.provider.generate(system_prompt=system_prompt, messages=history_window)
+            llm_res = self.provider.generate_with_meta(system_prompt=system_prompt, messages=history_window)
+            reply = llm_res.content
+            if llm_res.truncated:
+                provider_status = "llm_truncated_recovered"
+                trimmed = self._trim_truncated_reply(reply)
+                if reviewed_guidance:
+                    reply = f"{trimmed}\n\n{reviewed_guidance}{self._truncation_notice(lang)}"
+                else:
+                    reply = f"{trimmed}{self._truncation_notice(lang)}"
         except LLMProviderTimeoutError:
             provider_status = "timeout_fallback"
             reply = self._build_grounded_fallback(message, lang, context, reason_status="timeout_fallback")

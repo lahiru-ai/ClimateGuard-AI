@@ -29,6 +29,14 @@ class ProviderHealth:
     detail: str
 
 
+@dataclass(frozen=True)
+class LLMGenerationResult:
+    """Structured LLM completion including truncation metadata."""
+    content: str
+    truncated: bool = False
+    done_reason: str = "stop"
+
+
 class LLMProvider(ABC):
     """Abstract interface for local or future LLM backends."""
 
@@ -45,6 +53,19 @@ class LLMProvider(ABC):
     ) -> str:
         """Generate an assistant completion given system prompt and message history."""
 
+    def generate_with_meta(
+        self,
+        system_prompt: str,
+        messages: List[Dict[str, str]],
+        timeout_seconds: Optional[float] = None,
+    ) -> LLMGenerationResult:
+        """Generate completion plus truncation metadata (backward-compatible default)."""
+        return LLMGenerationResult(
+            content=self.generate(system_prompt=system_prompt, messages=messages, timeout_seconds=timeout_seconds),
+            truncated=False,
+            done_reason="stop",
+        )
+
 
 class OllamaLLMProvider(LLMProvider):
     """Local Ollama REST client (configurable via OLLAMA_MODEL, default: qwen3.5:9b)."""
@@ -60,17 +81,17 @@ class OllamaLLMProvider(LLMProvider):
         if default_timeout_seconds is not None:
             self.default_timeout_seconds = float(default_timeout_seconds)
         else:
-            raw_timeout = os.getenv("OLLAMA_TIMEOUT_SECONDS", "120.0").strip()
+            raw_timeout = os.getenv("OLLAMA_TIMEOUT_SECONDS", "180.0").strip()
             try:
                 self.default_timeout_seconds = max(1.0, float(raw_timeout))
             except ValueError:
-                self.default_timeout_seconds = 120.0
+                self.default_timeout_seconds = 180.0
 
-        raw_num_predict = os.getenv("OLLAMA_NUM_PREDICT", "300").strip()
+        raw_num_predict = os.getenv("OLLAMA_NUM_PREDICT", "480").strip()
         try:
             self.num_predict = max(64, int(raw_num_predict))
         except ValueError:
-            self.num_predict = 300
+            self.num_predict = 480
 
     def check_health(self) -> ProviderHealth:
         url = f"{self.base_url}/api/tags"
@@ -107,6 +128,18 @@ class OllamaLLMProvider(LLMProvider):
         messages: List[Dict[str, str]],
         timeout_seconds: Optional[float] = None,
     ) -> str:
+        return self.generate_with_meta(
+            system_prompt=system_prompt,
+            messages=messages,
+            timeout_seconds=timeout_seconds,
+        ).content
+
+    def generate_with_meta(
+        self,
+        system_prompt: str,
+        messages: List[Dict[str, str]],
+        timeout_seconds: Optional[float] = None,
+    ) -> LLMGenerationResult:
         effective_timeout = (
             float(timeout_seconds) if timeout_seconds is not None else self.default_timeout_seconds
         )
@@ -126,10 +159,21 @@ class OllamaLLMProvider(LLMProvider):
         try:
             with urllib.request.urlopen(req, timeout=effective_timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-                content = data.get("message", {}).get("content", "").strip()
+                if not isinstance(data, dict):
+                    raise LLMProviderUnavailableError("Ollama returned an invalid non-object response.")
+                msg = data.get("message")
+                if not isinstance(msg, dict) or not isinstance(msg.get("content"), str):
+                    raise LLMProviderUnavailableError("Ollama returned an invalid message payload.")
+                content = msg["content"].strip()
                 if not content:
                     raise LLMProviderUnavailableError("Ollama returned an empty response.")
-                return content
+                done_reason = str(data.get("done_reason") or "stop").strip().lower()
+                truncated = (done_reason == "length") or (data.get("done") is False)
+                return LLMGenerationResult(
+                    content=content,
+                    truncated=truncated,
+                    done_reason=done_reason,
+                )
         except TimeoutError as e:
             raise LLMProviderTimeoutError(f"Ollama request timed out after {effective_timeout}s.") from e
         except (urllib.error.URLError, OSError, json.JSONDecodeError) as e:
