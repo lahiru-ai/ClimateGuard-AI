@@ -41,12 +41,14 @@
    python -m pytest tests
    ```
 
-3. **Frontend Setup (from Day 8 onwards)**:
+3. **Frontend Setup**:
    ```bash
    cd frontend
+   copy .env.example .env.local
    npm install
    npm run dev
    ```
+   Open `http://127.0.0.1:3000` (with FastAPI running on `http://127.0.0.1:8000`).
 
 ---
 

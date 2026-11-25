@@ -33,8 +33,11 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
    - `main.py`: FastAPI entry point with OpenAPI (`/docs`, `/redoc`), environment-driven CORS (`config.py`), and safe exception handlers (never exposing stack traces).
    - `schemas.py`: Strict Pydantic v2 request/response models (`extra="forbid"`, coordinate/unit/numeric-bound validation, preventing client-side spoofing of server verification flags).
    - `v1/routes.py` & `assessment_service.py`: Thin routes delegating to `AssessmentService` (`/api/v1/health`, `/api/v1/info`, `/api/v1/assessments/flood`, `/api/v1/assessments/landslide`, `/api/v1/assessments/combined`, `/api/v1/data/availability`).
-7. **Interactive GIS Dashboard**:
-   - Leaflet + OpenStreetMap client with layer toggling, risk choropleths, and gauge status (Days 8–9).
+8. **Next.js Frontend Foundation (`frontend/`)**:
+   - Next.js 15 App Router, TypeScript, Tailwind CSS, and Lucide icons.
+   - `src/lib/types.ts` & `src/lib/api-client.ts`: Strictly typed Fetch client using `NEXT_PUBLIC_API_BASE_URL` for `/health`, `/info`, `/data/availability`, `/assessments/flood`, `/assessments/landslide`, and `/assessments/combined`.
+   - `src/components/AppShell.tsx`: Responsive sidebar navigation (Overview, Risk Map placeholder, Flood Assessment, Landslide Assessment, Rainfall Analytics, Warning Centre, Data Sources, About, disabled AI Assistant), API health indicator, light/dark theme toggle, and persistent prototype disclaimer.
+   - Interactive Leaflet GIS Map scheduled for Day 9.
 8. **Multilingual AI Assistant**:
    - Local Ollama LLM (Qwen 2.5 3B) providing localized conversational intelligence in Sinhala, Tamil, and English (Day 12).
 9. **Official Disaster Warning Information Centre**:
