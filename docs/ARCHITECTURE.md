@@ -25,9 +25,10 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
 5. **Landslide Risk Assessment Engine (`backend/src/models/landslide_risk_engine.py`)**:
    - `LandslideRiskEngine`: Explainable, confidence-aware landslide risk prototype evaluating 6 separate indicators (`rainfall_intensity`, `antecedent_rainfall_wetness`, `slope_and_terrain`, `soil_and_geological_context`, `land_cover_context`, `historical_landslide_evidence`) with configurable `ProvisionalLandslideWeights`.
    - Includes separate informational `NBROReferenceCheck` (`is_official_warning=False`), reduced-capability mode when DEM/soil/geology/land-cover are absent, and strict separation of `EvidenceQuality` from landslide probability.
-5. **Model Evaluation & Uncertainty Reporting**:
-   - Quantified prediction intervals and explicit confidence metrics (Day 6).
-   - Zero fabricated accuracy claims; explicit separation of measured vs remote estimate vs model prediction vs official advisory data.
+6. **Model Evaluation & Uncertainty Reporting (`backend/src/models/evaluation.py`, `backend/src/models/uncertainty.py`)**:
+   - `ModelEvaluator`: Binary classification & event-detection metrics (`confusion_matrix`, `precision`, `recall`, `f1_score`, `specificity`, `balanced_accuracy`, `false_alarm_rate`, `missed_event_rate`, `detection_lead_time_hours`), gating probabilistic metrics (`NOT_APPLICABLE`) until calibrated probabilities exist.
+   - `ValidationSplitter`: Chronological, rolling-origin, event-grouped, and spatial-holdout splitters preventing leakage.
+   - `UncertaintyReporter`: Structured uncertainty reports separating evidence quality, model uncertainty, prediction probability status, operational warning status, and 7 evaluation dimensions; plus cross-engine consistency checks across flood and landslide outputs.
 6. **FastAPI Backend**:
    - Modular REST API servicing spatial layers, risk evaluations, and advisory feeds (Day 7).
    - Note: Recommended runtime is **Python 3.11 or 3.12** for full C-extension compatibility (`pydantic-core`, `geopandas`, `rasterio`).

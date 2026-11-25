@@ -12,9 +12,11 @@
       "designation_si": "විමර්ශන මට්ටම 1 (අවධානය)",
       "designation_ta": "குறிப்பு நிலை 1 (கவனம்)",
       "rainfall_24h_mm_threshold": 75.0,
-      "comparison_operator": ">=",
+      "comparison_operator": ">",
+      "unit": "mm",
       "authoritative_source": "National Building Research Organisation (NBRO), Sri Lanka",
-      "instructions_en": "Informational threshold exceeded (>=75 mm / 24h). Monitor official NBRO and DMC bulletins."
+      "source_url": "https://www.nbro.gov.lk/",
+      "instructions_en": "More than 75 mm in 24 hours: Level 1 reference. Monitor official NBRO and DMC bulletins."
     },
     "LEVEL_2_AMBER": {
       "level": 2,
@@ -23,9 +25,11 @@
       "designation_si": "විමර්ශන මට්ටම 2 (අවවාදය)",
       "designation_ta": "குறிப்பு நிலை 2 (எச்சரிக்கை)",
       "rainfall_24h_mm_threshold": 100.0,
-      "comparison_operator": ">=",
+      "comparison_operator": ">",
+      "unit": "mm",
       "authoritative_source": "National Building Research Organisation (NBRO), Sri Lanka",
-      "instructions_en": "Informational threshold exceeded (>=100 mm / 24h). Follow official NBRO and DMC advisories closely."
+      "source_url": "https://www.nbro.gov.lk/",
+      "instructions_en": "More than 100 mm in 24 hours: Level 2 reference. Follow official NBRO and DMC advisories closely."
     },
     "LEVEL_3_RED": {
       "level": 3,
@@ -35,9 +39,11 @@
       "designation_ta": "குறிப்பு நிலை 3 (உயர் அபாய வரம்பு)",
       "rainfall_24h_mm_threshold": 150.0,
       "rainfall_1h_mm_threshold": 75.0,
-      "comparison_operator": ">=",
+      "comparison_operator": ">",
+      "unit": "mm",
       "authoritative_source": "National Building Research Organisation (NBRO), Sri Lanka",
-      "instructions_en": "Informational threshold exceeded (>=150 mm / 24h or >=75 mm / 1h). Refer to official NBRO and DMC directives; this platform does not issue evacuation orders."
+      "source_url": "https://www.nbro.gov.lk/",
+      "instructions_en": "More than 150 mm in 24 hours or more than 75 mm in 1 hour: Level 3 reference. Refer to official NBRO and DMC directives; this platform does not issue evacuation orders."
     }
   },
   "irrigation_department_flood_gauges": [

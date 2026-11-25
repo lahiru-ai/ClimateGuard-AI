@@ -197,8 +197,8 @@ OPEN_METEO_HISTORICAL_URL = "https://archive-api.open-meteo.com/v1/archive"
 OPEN_ELEVATION_URL = "https://api.open-elevation.com/api/v1/lookup"
 
 # NBRO (National Building Research Organisation) Reference Rainfall Criteria
-# Source: NBRO Landslide Early Warning System (Sri Lanka)
-# Criteria: >75 mm/24h (Level 1), >100 mm/24h (Level 2), >150 mm/24h OR >75 mm/1h (Level 3).
+# Source: NBRO Landslide Early Warning System (Sri Lanka), https://www.nbro.gov.lk/
+# Criteria: >75 mm in 24h (Level 1), >100 mm in 24h (Level 2), >150 mm in 24h OR >75 mm in 1h (Level 3).
 # NOTE: ClimateGuard AI evaluates these as informational threshold indicators only
 # and NEVER issues independent evacuation orders.
 NBRO_THRESHOLDS = {
@@ -207,18 +207,22 @@ NBRO_THRESHOLDS = {
         "name_si": "විමර්ශන මට්ටම 1 (අවධානය / කහ)",
         "name_ta": "குறிப்பு நிலை 1 (கவனம் / மஞ்சள்)",
         "rainfall_24h_mm": 75.0,
-        "operator": ">=",
+        "operator": ">",
+        "unit": "mm",
         "source": "National Building Research Organisation (NBRO), Sri Lanka",
-        "action_en": "Informational indicator: 24h rainfall meets/exceeds 75 mm reference criterion. Monitor official NBRO/DMC advisories.",
+        "source_url": "https://www.nbro.gov.lk/",
+        "action_en": "Informational indicator: more than 75 mm in 24 hours (Level 1 reference). Monitor official NBRO/DMC advisories.",
     },
     "LEVEL_2_AMBER": {
         "name_en": "Reference Criterion Level 2 (Alert / Amber)",
         "name_si": "විමර්ශන මට්ටම 2 (අවවාදය / ඇම්බර්)",
         "name_ta": "குறிப்பு நிலை 2 (எச்சரிக்கை / அம்பர்)",
         "rainfall_24h_mm": 100.0,
-        "operator": ">=",
+        "operator": ">",
+        "unit": "mm",
         "source": "National Building Research Organisation (NBRO), Sri Lanka",
-        "action_en": "Informational indicator: 24h rainfall meets/exceeds 100 mm reference criterion. Follow official NBRO/DMC advisories closely.",
+        "source_url": "https://www.nbro.gov.lk/",
+        "action_en": "Informational indicator: more than 100 mm in 24 hours (Level 2 reference). Follow official NBRO/DMC advisories closely.",
     },
     "LEVEL_3_RED": {
         "name_en": "Reference Criterion Level 3 (Critical Threshold / Red)",
@@ -226,9 +230,11 @@ NBRO_THRESHOLDS = {
         "name_ta": "குறிப்பு நிலை 3 (உயர் அபாய வரம்பு / சிவப்பு)",
         "rainfall_24h_mm": 150.0,
         "rainfall_1h_mm": 75.0,
-        "operator": ">=",
+        "operator": ">",
+        "unit": "mm",
         "source": "National Building Research Organisation (NBRO), Sri Lanka",
-        "action_en": "Informational indicator: rainfall meets/exceeds 150 mm/24h or 75 mm/1h reference criterion. Check official NBRO and DMC directives immediately.",
+        "source_url": "https://www.nbro.gov.lk/",
+        "action_en": "Informational indicator: more than 150 mm in 24 hours or more than 75 mm in 1 hour (Level 3 reference). Check official NBRO and DMC directives immediately.",
     },
 }
 

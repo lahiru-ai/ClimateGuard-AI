@@ -275,26 +275,26 @@ class OpenMeteoCollector:
 
     def evaluate_nbro_alert(self, rain_1h: float, rain_24h: float) -> Tuple[str, str]:
         """
-        Evaluate NBRO reference rainfall criteria (informational indicator only):
-        - LEVEL_3_RED: Rain 24h >= 150mm OR Rain 1h >= 75mm
-        - LEVEL_2_AMBER: Rain 24h >= 100mm
-        - LEVEL_1_YELLOW: Rain 24h >= 75mm
-        - NONE: Below 75mm / 24h and below 75mm / 1h
+        Evaluate NBRO reference rainfall criteria (informational indicator only, strict '>'):
+        - LEVEL_3_RED: Rain 24h > 150mm OR Rain 1h > 75mm
+        - LEVEL_2_AMBER: Rain 24h > 100mm
+        - LEVEL_1_YELLOW: Rain 24h > 75mm
+        - NONE: <= 75mm / 24h and <= 75mm / 1h
         """
         for name, val in (("rain_1h", rain_1h), ("rain_24h", rain_24h)):
             if math.isnan(val) or math.isinf(val) or val < 0.0:
                 raise ValueError(f"{name} must be a non-negative finite number, got {val}.")
 
         if (
-            rain_24h >= NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_24h_mm"]
-            or rain_1h >= NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_1h_mm"]
+            rain_24h > NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_24h_mm"]
+            or rain_1h > NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_1h_mm"]
         ):
             return "LEVEL_3_RED", NBRO_THRESHOLDS["LEVEL_3_RED"]["action_en"]
-        if rain_24h >= NBRO_THRESHOLDS["LEVEL_2_AMBER"]["rainfall_24h_mm"]:
+        if rain_24h > NBRO_THRESHOLDS["LEVEL_2_AMBER"]["rainfall_24h_mm"]:
             return "LEVEL_2_AMBER", NBRO_THRESHOLDS["LEVEL_2_AMBER"]["action_en"]
-        if rain_24h >= NBRO_THRESHOLDS["LEVEL_1_YELLOW"]["rainfall_24h_mm"]:
+        if rain_24h > NBRO_THRESHOLDS["LEVEL_1_YELLOW"]["rainfall_24h_mm"]:
             return "LEVEL_1_YELLOW", NBRO_THRESHOLDS["LEVEL_1_YELLOW"]["action_en"]
-        return "NONE", "Below NBRO 75 mm/24h reference threshold."
+        return "NONE", "At or below NBRO 75 mm/24h reference threshold."
 
     def generate_synthetic_test_snapshot(
         self,

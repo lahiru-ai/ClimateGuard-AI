@@ -131,3 +131,9 @@
 - **License**: CC-BY 4.0
 - **Access**: AWS Open Data COGs, Google Earth Engine, Zenodo (`10.5281/zenodo.7254221`)
 - **Limitations**: 2020 vs 2021 algorithm differences complicate change detection; 10m grid may miss recent small road-cut clearings. *Not yet downloaded locally.*
+
+---
+
+## Day 6 NBRO Reference Criteria & Evaluation Provenance Update
+- Updated NBRO reference threshold checks across `backend/config.py`, `data/reference/official_thresholds.json`, `open_meteo_collector.py`, and `landslide_risk_engine.py` to use **strict greater-than (`>`)** comparisons (`>75 mm/24h` Level 1, `>100 mm/24h` Level 2, `>150 mm/24h` or `>75 mm/1h` Level 3) and preserve `source_url` (`https://www.nbro.gov.lk/`).
+- No real historical disaster evaluation datasets exist locally; predictive performance remains **UNVALIDATED**.

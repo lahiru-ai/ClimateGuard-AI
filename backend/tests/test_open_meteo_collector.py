@@ -39,25 +39,25 @@ class TestOpenMeteoCollector(unittest.TestCase):
         self.assertIn("soil_moisture_0_to_1cm", url)
 
     def test_nbro_alert_thresholds_verified_criteria(self):
-        """Verify NBRO 24h (75/100/150 mm) and 1h (75 mm) criteria."""
-        # Normal: < 75mm/24h and < 75mm/1h
-        lvl, _ = self.collector.evaluate_nbro_alert(rain_1h=10.0, rain_24h=30.0)
+        """Verify NBRO strict '>' criteria: >75/100/150 mm (24h) and >75 mm (1h)."""
+        # At or below 75mm in 24h -> NONE
+        lvl, _ = self.collector.evaluate_nbro_alert(rain_1h=75.0, rain_24h=75.0)
         self.assertEqual(lvl, "NONE")
 
-        # Level 1 (Yellow): >= 75mm in 24h
-        lvl, _ = self.collector.evaluate_nbro_alert(rain_1h=5.0, rain_24h=75.0)
+        # Level 1 (Yellow): > 75mm in 24h
+        lvl, _ = self.collector.evaluate_nbro_alert(rain_1h=5.0, rain_24h=75.1)
         self.assertEqual(lvl, "LEVEL_1_YELLOW")
 
-        # Level 2 (Amber): >= 100mm in 24h
+        # Level 2 (Amber): > 100mm in 24h
         lvl, _ = self.collector.evaluate_nbro_alert(rain_1h=10.0, rain_24h=105.0)
         self.assertEqual(lvl, "LEVEL_2_AMBER")
 
-        # Level 3 (Red): >= 150mm in 24h
-        lvl, _ = self.collector.evaluate_nbro_alert(rain_1h=10.0, rain_24h=150.0)
+        # Level 3 (Red): > 150mm in 24h
+        lvl, _ = self.collector.evaluate_nbro_alert(rain_1h=10.0, rain_24h=150.1)
         self.assertEqual(lvl, "LEVEL_3_RED")
 
-        # Level 3 (Red): >= 75mm in 1h even when 24h < 150mm
-        lvl, _ = self.collector.evaluate_nbro_alert(rain_1h=75.0, rain_24h=80.0)
+        # Level 3 (Red): > 75mm in 1h even when 24h <= 150mm
+        lvl, _ = self.collector.evaluate_nbro_alert(rain_1h=75.1, rain_24h=80.0)
         self.assertEqual(lvl, "LEVEL_3_RED")
 
     def test_nbro_alert_rejects_negative_or_nan(self):

@@ -98,7 +98,10 @@ class NBROReferenceCheck:
     NOT an official NBRO warning and NOT a complete landslide probability model.
     """
     criterion_level: str  # NONE, LEVEL_1_YELLOW, LEVEL_2_AMBER, LEVEL_3_RED, UNAVAILABLE
+    criterion_description: str
+    unit: str
     source: str
+    source_url: str
     scope_and_limitations: str
     is_official_warning: bool = False
 
@@ -183,33 +186,43 @@ class LandslideRiskEngine:
         return "stale", age_hours
 
     def _evaluate_nbro_reference(self, fv: FeatureVector) -> NBROReferenceCheck:
-        """Compare available 1h/24h rainfall against NBRO reference criteria (informational only)."""
+        """Compare available 1h/24h rainfall against NBRO reference criteria using strict '>'."""
         r1 = fv.rain_1h_mm
         r24 = fv.rain_24h_mm
         if r1 is None and r24 is None:
             return NBROReferenceCheck(
                 criterion_level="UNAVAILABLE",
+                criterion_description="1h and 24h rainfall unavailable.",
+                unit="mm",
                 source="National Building Research Organisation (NBRO), Sri Lanka",
+                source_url="https://www.nbro.gov.lk/",
                 scope_and_limitations="1h and 24h rainfall unavailable; NBRO reference criterion cannot be evaluated.",
             )
 
-        if (r24 is not None and r24 >= NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_24h_mm"]) or (
-            r1 is not None and r1 >= NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_1h_mm"]
+        if (r24 is not None and r24 > NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_24h_mm"]) or (
+            r1 is not None and r1 > NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_1h_mm"]
         ):
             lvl = "LEVEL_3_RED"
-        elif r24 is not None and r24 >= NBRO_THRESHOLDS["LEVEL_2_AMBER"]["rainfall_24h_mm"]:
+            desc = "More than 150 mm in 24 hours or more than 75 mm in 1 hour: Level 3 reference."
+        elif r24 is not None and r24 > NBRO_THRESHOLDS["LEVEL_2_AMBER"]["rainfall_24h_mm"]:
             lvl = "LEVEL_2_AMBER"
-        elif r24 is not None and r24 >= NBRO_THRESHOLDS["LEVEL_1_YELLOW"]["rainfall_24h_mm"]:
+            desc = "More than 100 mm in 24 hours: Level 2 reference."
+        elif r24 is not None and r24 > NBRO_THRESHOLDS["LEVEL_1_YELLOW"]["rainfall_24h_mm"]:
             lvl = "LEVEL_1_YELLOW"
+            desc = "More than 75 mm in 24 hours: Level 1 reference."
         else:
             lvl = "NONE"
+            desc = "At or below 75 mm in 24 hours and 75 mm in 1 hour."
 
         return NBROReferenceCheck(
             criterion_level=lvl,
+            criterion_description=desc,
+            unit="mm",
             source="National Building Research Organisation (NBRO), Sri Lanka",
+            source_url="https://www.nbro.gov.lk/",
             scope_and_limitations=(
                 "Informational rainfall reference check only (DSD-level NBRO guidelines: "
-                ">=75mm/24h L1, >=100mm/24h L2, >=150mm/24h or >=75mm/1h L3). "
+                ">75 mm in 24h Level 1, >100 mm in 24h Level 2, >150 mm in 24h or >75 mm in 1h Level 3). "
                 "Not an official NBRO warning and not a complete landslide probability model."
             ),
             is_official_warning=False,
