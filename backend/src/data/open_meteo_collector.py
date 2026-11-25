@@ -1,14 +1,17 @@
 """
 ClimateGuard AI - Open-Meteo Environmental Data Collector
-Collects, validates, and preprocesses meteorological data (rainfall, soil moisture, temperature)
-for Kalu Ganga basin monitoring points.
-Integrates with DataCatalog for strict provenance, source documentation, and SHA-256 hash tracking.
+Collects, validates, and preprocesses numerical weather prediction (NWP) estimates
+(precipitation, soil moisture, temperature) for Kalu Ganga basin reference locations.
+Integrates with DataCatalog for strict provenance, CC-BY 4.0 attribution, and SHA-256 tracking.
+
+IMPORTANT: Open-Meteo provides NWP remote estimates, NOT physical rain-gauge measurements.
 """
 
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 from typing import Dict, Any, List, Optional, Tuple
 from datetime import datetime, timezone, timedelta
 import json
+import math
 import urllib.request
 import urllib.error
 import urllib.parse
@@ -16,13 +19,17 @@ from pathlib import Path
 
 from backend.config import (
     OPEN_METEO_BASE_URL,
-    OPEN_METEO_HISTORICAL_URL,
     KEY_MONITORING_STATIONS,
     NBRO_THRESHOLDS,
     RAW_DATA_DIR,
-    KALU_GANGA_BBOX,
 )
 from backend.src.data.data_catalog import global_catalog, DataTier
+
+COLOMBO_TZ = timezone(timedelta(hours=5, minutes=30))
+
+
+class DataFetchError(RuntimeError):
+    """Raised when external environmental data acquisition or validation fails."""
 
 
 @dataclass
@@ -33,19 +40,22 @@ class EnvironmentalSnapshot:
     district: str
     latitude: float
     longitude: float
-    timestamp: str
+    timestamp: str  # Timezone-aware ISO-8601 (+05:30 Asia/Colombo)
     precipitation_last_1h_mm: float
     precipitation_last_24h_mm: float
     precipitation_last_72h_mm: float
     soil_moisture_0_to_7cm_pct: float
     soil_moisture_7_to_28cm_pct: float
     temperature_c: float
-    nbro_landslide_alert_level: str  # NONE, LEVEL_1_YELLOW, LEVEL_2_AMBER, LEVEL_3_RED
-    nbro_alert_description: str
+    nbro_reference_level: str  # NONE, LEVEL_1_YELLOW, LEVEL_2_AMBER, LEVEL_3_RED
+    nbro_reference_description: str
     data_tier: str = DataTier.REMOTE_ESTIMATE.value
-    data_source: str = "Open-Meteo Numerical Weather Prediction"
+    data_source: str = "Open-Meteo NWP Forecast/Analysis (Remote Estimate, NOT physical gauge)"
+    attribution: str = "Weather data by Open-Meteo.com (CC-BY 4.0)"
+    precipitation_unit: str = "mm"
+    missing_hours_24h: int = 0
     data_hash: str = ""
-    is_offline_benchmark: bool = False
+    is_synthetic: bool = False
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert snapshot to dictionary."""
@@ -54,17 +64,20 @@ class EnvironmentalSnapshot:
 
 class OpenMeteoCollector:
     """
-    Collector for Open-Meteo weather and soil moisture variables.
-    Provides verified caching, online fetch with timeout, and realistic benchmark fallbacks.
+    Collector for Open-Meteo NWP weather and soil moisture variables.
+    Enforces unit verification, Asia/Colombo (+05:30) timestamp alignment,
+    explicit error propagation, and strict separation of synthetic test data.
     """
 
     def __init__(self, cache_dir: Optional[Path] = None, timeout_seconds: float = 8.0):
+        if timeout_seconds <= 0:
+            raise ValueError("timeout_seconds must be greater than 0.")
         self.cache_dir = cache_dir or RAW_DATA_DIR
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.timeout_seconds = timeout_seconds
 
     def _build_url(self, latitude: float, longitude: float, past_days: int = 3, forecast_days: int = 2) -> str:
-        """Construct the Open-Meteo forecast endpoint query."""
+        """Construct the Open-Meteo forecast endpoint query with explicit metric units."""
         params = {
             "latitude": f"{latitude:.4f}",
             "longitude": f"{longitude:.4f}",
@@ -73,6 +86,8 @@ class OpenMeteoCollector:
                 "soil_moisture_1_to_3cm,soil_moisture_3_to_9cm,"
                 "soil_moisture_9_to_27cm,temperature_2m"
             ),
+            "precipitation_unit": "mm",
+            "temperature_unit": "celsius",
             "past_days": past_days,
             "forecast_days": forecast_days,
             "timezone": "Asia/Colombo",
@@ -82,21 +97,17 @@ class OpenMeteoCollector:
     def fetch_station_weather(
         self,
         station_id: str,
-        force_benchmark: bool = False
+        allow_synthetic_fallback: bool = False,
+        reference_time: Optional[datetime] = None,
     ) -> EnvironmentalSnapshot:
         """
-        Fetch meteorological data for a registered Kalu Ganga station.
-        If force_benchmark is True or if network connection fails,
-        returns calibrated benchmark records based on historical Kalu Ganga event baselines.
+        Fetch meteorological NWP estimates for a registered Kalu Ganga reference location.
+        Raises DataFetchError on network/API failure unless allow_synthetic_fallback=True.
         """
         if station_id not in KEY_MONITORING_STATIONS:
             raise KeyError(f"Station ID '{station_id}' not found in Kalu Ganga monitoring stations.")
 
         station = KEY_MONITORING_STATIONS[station_id]
-
-        if force_benchmark:
-            return self._generate_benchmark_snapshot(station_id, "MONSOON_SURGE")
-
         url = self._build_url(station.latitude, station.longitude)
 
         try:
@@ -108,37 +119,81 @@ class OpenMeteoCollector:
                 raw_bytes = response.read()
                 data = json.loads(raw_bytes.decode("utf-8"))
 
-                # Record fetch audit in catalog
                 global_catalog.update_fetch_audit(
                     "open-meteo-weather",
                     raw_bytes,
                     len(data.get("hourly", {}).get("time", []))
                 )
 
-                # Persist to local raw cache
                 cache_file = self.cache_dir / f"{station_id}_latest.json"
                 with open(cache_file, "wb") as f:
                     f.write(raw_bytes)
 
-                return self._parse_api_response(station_id, data, raw_bytes)
+                return self.parse_api_response(station_id, data, raw_bytes, reference_time=reference_time)
 
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
-            # Fall back to benchmark data to maintain system determinism
-            return self._generate_benchmark_snapshot(
-                station_id,
-                scenario="MONSOON_SURGE",
-                note=f"Offline fallback triggered ({type(e).__name__})"
-            )
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
+            if allow_synthetic_fallback:
+                return self.generate_synthetic_test_snapshot(
+                    station_id,
+                    scenario="SYNTHETIC_MONSOON",
+                    note=f"Fallback after fetch failure ({type(e).__name__})"
+                )
+            raise DataFetchError(f"Failed to fetch Open-Meteo data for {station_id}: {e}") from e
 
-    def _parse_api_response(
+    def _resolve_current_hour_index(
+        self,
+        times: List[str],
+        reference_time: Optional[datetime] = None
+    ) -> Tuple[int, str]:
+        """
+        Find the hourly index matching reference_time (or current Asia/Colombo hour).
+        Returns (index, timezone-aware ISO-8601 timestamp string).
+        """
+        ref = reference_time or datetime.now(COLOMBO_TZ)
+        if ref.tzinfo is None:
+            ref = ref.replace(tzinfo=COLOMBO_TZ)
+        else:
+            ref = ref.astimezone(COLOMBO_TZ)
+
+        target_prefix = ref.strftime("%Y-%m-%dT%H:00")
+        for idx, t_str in enumerate(times):
+            if t_str == target_prefix:
+                return idx, f"{t_str}+05:30"
+
+        # If exact hour not present, pick latest past/current timestamp <= target_prefix
+        best_idx = 0
+        for idx, t_str in enumerate(times):
+            if t_str <= target_prefix:
+                best_idx = idx
+            else:
+                break
+
+        selected_str = times[best_idx]
+        if "+" not in selected_str and "Z" not in selected_str:
+            selected_str = f"{selected_str}+05:30"
+        return best_idx, selected_str
+
+    def parse_api_response(
         self,
         station_id: str,
         payload: Dict[str, Any],
-        raw_bytes: bytes
+        raw_bytes: bytes,
+        reference_time: Optional[datetime] = None,
     ) -> EnvironmentalSnapshot:
-        """Parse raw Open-Meteo hourly arrays into aggregate indicators."""
+        """Parse and validate raw Open-Meteo hourly arrays into aggregate indicators."""
+        if station_id not in KEY_MONITORING_STATIONS:
+            raise KeyError(f"Station ID '{station_id}' not found in Kalu Ganga monitoring stations.")
+
         station = KEY_MONITORING_STATIONS[station_id]
-        hourly = payload.get("hourly", {})
+        hourly = payload.get("hourly")
+        if not isinstance(hourly, dict):
+            raise DataFetchError("Invalid Open-Meteo payload: missing 'hourly' object.")
+
+        hourly_units = payload.get("hourly_units", {})
+        precip_unit = hourly_units.get("precipitation", "mm")
+        if precip_unit not in ("mm",):
+            raise DataFetchError(f"Unsupported precipitation unit '{precip_unit}'; expected 'mm'.")
+
         times = hourly.get("time", [])
         precip = hourly.get("precipitation", [])
         soil_0_1 = hourly.get("soil_moisture_0_to_1cm", [])
@@ -147,34 +202,51 @@ class OpenMeteoCollector:
         soil_9_27 = hourly.get("soil_moisture_9_to_27cm", [])
         temps = hourly.get("temperature_2m", [])
 
-        if not precip:
-            return self._generate_benchmark_snapshot(station_id, "BASELINE")
+        if not times or not precip or len(times) != len(precip):
+            raise DataFetchError("Invalid Open-Meteo payload: 'time' and 'precipitation' arrays missing or mismatched.")
 
-        now_idx = min(len(times) - 1, 72)  # 3 days * 24 hrs = 72 hrs past
+        now_idx, iso_timestamp = self._resolve_current_hour_index(times, reference_time=reference_time)
 
-        # 1-hour, 24-hour, and 72-hour precipitation accumulations
-        precip_1h = float(precip[now_idx]) if now_idx < len(precip) and precip[now_idx] is not None else 0.0
+        def safe_precip(val: Any) -> Optional[float]:
+            if val is None:
+                return None
+            fval = float(val)
+            if math.isnan(fval) or math.isinf(fval) or fval < 0.0:
+                raise DataFetchError(f"Invalid precipitation value encountered: {val}")
+            return fval
+
+        # 1-hour, 24-hour, and 72-hour precipitation accumulations up to now_idx (inclusive)
+        p_now = safe_precip(precip[now_idx])
+        precip_1h = p_now if p_now is not None else 0.0
+
         start_24h = max(0, now_idx - 23)
-        precip_24h = float(sum(p for p in precip[start_24h : now_idx + 1] if p is not None))
+        window_24h = [safe_precip(p) for p in precip[start_24h : now_idx + 1]]
+        missing_24h = sum(1 for p in window_24h if p is None)
+        precip_24h = float(sum(p for p in window_24h if p is not None))
 
         start_72h = max(0, now_idx - 71)
-        precip_72h = float(sum(p for p in precip[start_72h : now_idx + 1] if p is not None))
+        window_72h = [safe_precip(p) for p in precip[start_72h : now_idx + 1]]
+        precip_72h = float(sum(p for p in window_72h if p is not None))
 
-        # Soil moisture saturation (m³/m³ converted to percentage of field capacity ~0.45 m³/m³)
+        # Soil moisture saturation (m³/m³ converted to percentage of nominal 0.45 m³/m³)
         def to_pct(val: Optional[float]) -> float:
             if val is None:
-                return 40.0
-            return min(100.0, max(0.0, (val / 0.45) * 100.0))
+                return 0.0
+            return min(100.0, max(0.0, (float(val) / 0.45) * 100.0))
 
-        s_0_7 = (to_pct(soil_0_1[now_idx] if now_idx < len(soil_0_1) else None) * 0.4 +
-                 to_pct(soil_1_3[now_idx] if now_idx < len(soil_1_3) else None) * 0.6)
-        s_7_28 = (to_pct(soil_3_9[now_idx] if now_idx < len(soil_3_9) else None) * 0.4 +
-                  to_pct(soil_9_27[now_idx] if now_idx < len(soil_9_27) else None) * 0.6)
+        s_0_7 = (
+            to_pct(soil_0_1[now_idx] if now_idx < len(soil_0_1) else None) * 0.4 +
+            to_pct(soil_1_3[now_idx] if now_idx < len(soil_1_3) else None) * 0.6
+        )
+        s_7_28 = (
+            to_pct(soil_3_9[now_idx] if now_idx < len(soil_3_9) else None) * 0.4 +
+            to_pct(soil_9_27[now_idx] if now_idx < len(soil_9_27) else None) * 0.6
+        )
 
-        temp_c = float(temps[now_idx]) if now_idx < len(temps) and temps[now_idx] is not None else 27.5
+        temp_val = temps[now_idx] if now_idx < len(temps) else None
+        temp_c = float(temp_val) if temp_val is not None else 0.0
 
-        alert_level, alert_desc = self.evaluate_nbro_alert(precip_24h, precip_72h)
-
+        alert_level, alert_desc = self.evaluate_nbro_alert(rain_1h=precip_1h, rain_24h=precip_24h)
         data_hash = global_catalog.compute_payload_hash(raw_bytes)
 
         return EnvironmentalSnapshot(
@@ -183,75 +255,85 @@ class OpenMeteoCollector:
             district=station.district,
             latitude=station.latitude,
             longitude=station.longitude,
-            timestamp=times[now_idx] if now_idx < len(times) else datetime.now(timezone.utc).isoformat(),
+            timestamp=iso_timestamp,
             precipitation_last_1h_mm=round(precip_1h, 2),
             precipitation_last_24h_mm=round(precip_24h, 2),
             precipitation_last_72h_mm=round(precip_72h, 2),
             soil_moisture_0_to_7cm_pct=round(s_0_7, 1),
             soil_moisture_7_to_28cm_pct=round(s_7_28, 1),
             temperature_c=round(temp_c, 1),
-            nbro_landslide_alert_level=alert_level,
-            nbro_alert_description=alert_desc,
+            nbro_reference_level=alert_level,
+            nbro_reference_description=alert_desc,
             data_tier=DataTier.REMOTE_ESTIMATE.value,
-            data_source="Open-Meteo Numerical Weather Prediction (Live Ingest)",
+            data_source="Open-Meteo NWP Forecast/Analysis (Remote Estimate, NOT physical gauge)",
+            attribution="Weather data by Open-Meteo.com (CC-BY 4.0)",
+            precipitation_unit=precip_unit,
+            missing_hours_24h=missing_24h,
             data_hash=data_hash,
-            is_offline_benchmark=False,
+            is_synthetic=False,
         )
 
-    def evaluate_nbro_alert(self, rain_24h: float, rain_72h: float) -> Tuple[str, str]:
+    def evaluate_nbro_alert(self, rain_1h: float, rain_24h: float) -> Tuple[str, str]:
         """
-        Evaluate official National Building Research Organisation (NBRO) landslide alert criteria:
-        - Alert Level 3 (Red / Evacuate): Rain 24h >= 150mm OR Rain 72h >= 200mm
-        - Alert Level 2 (Amber / Warning): Rain 24h >= 100mm
-        - Alert Level 1 (Yellow / Watch): Rain 24h >= 75mm
-        - NONE: Rain 24h < 75mm
+        Evaluate NBRO reference rainfall criteria (informational indicator only):
+        - LEVEL_3_RED: Rain 24h >= 150mm OR Rain 1h >= 75mm
+        - LEVEL_2_AMBER: Rain 24h >= 100mm
+        - LEVEL_1_YELLOW: Rain 24h >= 75mm
+        - NONE: Below 75mm / 24h and below 75mm / 1h
         """
-        if rain_24h >= NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_24h_mm"] or rain_72h >= NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_72h_mm"]:
+        for name, val in (("rain_1h", rain_1h), ("rain_24h", rain_24h)):
+            if math.isnan(val) or math.isinf(val) or val < 0.0:
+                raise ValueError(f"{name} must be a non-negative finite number, got {val}.")
+
+        if (
+            rain_24h >= NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_24h_mm"]
+            or rain_1h >= NBRO_THRESHOLDS["LEVEL_3_RED"]["rainfall_1h_mm"]
+        ):
             return "LEVEL_3_RED", NBRO_THRESHOLDS["LEVEL_3_RED"]["action_en"]
         if rain_24h >= NBRO_THRESHOLDS["LEVEL_2_AMBER"]["rainfall_24h_mm"]:
             return "LEVEL_2_AMBER", NBRO_THRESHOLDS["LEVEL_2_AMBER"]["action_en"]
         if rain_24h >= NBRO_THRESHOLDS["LEVEL_1_YELLOW"]["rainfall_24h_mm"]:
             return "LEVEL_1_YELLOW", NBRO_THRESHOLDS["LEVEL_1_YELLOW"]["action_en"]
-        return "NONE", "Normal conditions. Standard vigilance in hilly terrain."
+        return "NONE", "Below NBRO 75 mm/24h reference threshold."
 
-    def _generate_benchmark_snapshot(
+    def generate_synthetic_test_snapshot(
         self,
         station_id: str,
-        scenario: str = "MONSOON_SURGE",
+        scenario: str = "SYNTHETIC_MONSOON",
         note: str = ""
     ) -> EnvironmentalSnapshot:
         """
-        Produce a deterministic benchmark snapshot calibrated to documented
-        historical Kalu Ganga seasonal behaviors (e.g. May 2017 Southwest Monsoon surge vs Dry baseline).
-        Ensures offline tests remain fully reproducible and verified.
+        Generate explicitly labelled SYNTHETIC test data for unit testing or offline UI demos.
+        NEVER represents historical observations or real measurements, and must NEVER be
+        used as evidence of prediction accuracy.
         """
+        if station_id not in KEY_MONITORING_STATIONS:
+            raise KeyError(f"Station ID '{station_id}' not found in Kalu Ganga monitoring stations.")
+
         station = KEY_MONITORING_STATIONS[station_id]
 
-        # Calibrated benchmark scenarios
-        if scenario == "MONSOON_SURGE":
-            # Typical severe Southwest Monsoon precipitation profile in Sabaragamuwa / Western
+        if scenario == "SYNTHETIC_MONSOON":
             if station.district == "Ratnapura":
                 precip_1h = 14.5
-                precip_24h = 118.0  # Level 2 Amber
-                precip_72h = 215.0  # Triggers Level 3 Red on 72h cumulative
+                precip_24h = 118.0
+                precip_72h = 215.0
                 sm_surface = 88.5
                 sm_deep = 92.0
-            else:  # Kalutara
+            else:
                 precip_1h = 9.2
-                precip_24h = 82.0   # Level 1 Yellow
+                precip_24h = 82.0
                 precip_72h = 165.0
                 sm_surface = 82.0
                 sm_deep = 85.0
             temp = 26.2
-        elif scenario == "EXTREME_EVENT":
-            # Calibrated to May 2017 Kalu Ganga peak storm record
-            precip_1h = 28.0
-            precip_24h = 186.0  # Level 3 Red
+        elif scenario == "SYNTHETIC_EXTREME":
+            precip_1h = 76.0
+            precip_24h = 186.0
             precip_72h = 340.0
             sm_surface = 98.0
             sm_deep = 99.0
             temp = 24.5
-        else:  # BASELINE
+        else:  # SYNTHETIC_BASELINE
             precip_1h = 0.0
             precip_24h = 12.0
             precip_72h = 24.0
@@ -259,12 +341,13 @@ class OpenMeteoCollector:
             sm_deep = 52.0
             temp = 29.0
 
-        alert_level, alert_desc = self.evaluate_nbro_alert(precip_24h, precip_72h)
+        alert_level, alert_desc = self.evaluate_nbro_alert(rain_1h=precip_1h, rain_24h=precip_24h)
         payload_hash = global_catalog.compute_payload_hash({
+            "synthetic": True,
             "station_id": station_id,
             "scenario": scenario,
             "precip_24h": precip_24h,
-            "note": note
+            "note": note,
         })
 
         return EnvironmentalSnapshot(
@@ -273,30 +356,36 @@ class OpenMeteoCollector:
             district=station.district,
             latitude=station.latitude,
             longitude=station.longitude,
-            timestamp=datetime.now(timezone.utc).isoformat(),
+            timestamp=datetime.now(COLOMBO_TZ).isoformat(),
             precipitation_last_1h_mm=precip_1h,
             precipitation_last_24h_mm=precip_24h,
             precipitation_last_72h_mm=precip_72h,
             soil_moisture_0_to_7cm_pct=sm_surface,
             soil_moisture_7_to_28cm_pct=sm_deep,
             temperature_c=temp,
-            nbro_landslide_alert_level=alert_level,
-            nbro_alert_description=alert_desc,
+            nbro_reference_level=alert_level,
+            nbro_reference_description=alert_desc,
             data_tier=DataTier.REMOTE_ESTIMATE.value,
-            data_source=f"Benchmark Calibration Dataset (Scenario: {scenario})",
+            data_source=f"SYNTHETIC TEST DATA (Scenario: {scenario}; NOT historical observations)",
+            attribution="Synthetic test fixture — not for operational use",
+            precipitation_unit="mm",
+            missing_hours_24h=0,
             data_hash=payload_hash,
-            is_offline_benchmark=True,
+            is_synthetic=True,
         )
 
-    def fetch_basin_summary(self, force_benchmark: bool = False) -> Dict[str, Any]:
-        """Fetch environmental snapshots across all primary stations in Kalu Ganga Basin."""
+    def fetch_basin_summary(self, allow_synthetic_fallback: bool = False) -> Dict[str, Any]:
+        """Fetch environmental snapshots across all primary reference locations in Kalu Ganga Basin."""
         snapshots = {}
         for station_id in KEY_MONITORING_STATIONS.keys():
-            snapshots[station_id] = self.fetch_station_weather(station_id, force_benchmark=force_benchmark).to_dict()
+            snapshots[station_id] = self.fetch_station_weather(
+                station_id,
+                allow_synthetic_fallback=allow_synthetic_fallback
+            ).to_dict()
 
         return {
-            "basin": "Kalu Ganga Basin, Sri Lanka",
+            "basin": "Kalu Ganga Basin (Approximate AOI), Sri Lanka",
             "stations_count": len(snapshots),
-            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "generated_at": datetime.now(COLOMBO_TZ).isoformat(),
             "stations": snapshots,
         }

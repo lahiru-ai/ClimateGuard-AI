@@ -8,30 +8,36 @@
     "LEVEL_1_YELLOW": {
       "level": 1,
       "color": "yellow",
-      "designation_en": "Alert Level 1 (Watch)",
-      "designation_si": "අවධානය යොමුකිරීමේ නිවේදනය",
-      "designation_ta": "எச்சரிக்கை நிலை 1",
+      "designation_en": "Reference Level 1 (Watch)",
+      "designation_si": "විමර්ශන මට්ටම 1 (අවධානය)",
+      "designation_ta": "குறிப்பு நிலை 1 (கவனம்)",
       "rainfall_24h_mm_threshold": 75.0,
-      "instructions_en": "Be on alert for slope instability signs such as ground subsidence, new cracks, or spring discoloration."
+      "comparison_operator": ">=",
+      "authoritative_source": "National Building Research Organisation (NBRO), Sri Lanka",
+      "instructions_en": "Informational threshold exceeded (>=75 mm / 24h). Monitor official NBRO and DMC bulletins."
     },
     "LEVEL_2_AMBER": {
       "level": 2,
       "color": "amber",
-      "designation_en": "Alert Level 2 (Warning)",
-      "designation_si": "අවවාදාත්මක නිවේදනය",
-      "designation_ta": "எச்சரிக்கை நிலை 2",
+      "designation_en": "Reference Level 2 (Alert)",
+      "designation_si": "විමර්ශන මට්ටම 2 (අවවාදය)",
+      "designation_ta": "குறிப்பு நிலை 2 (எச்சரிக்கை)",
       "rainfall_24h_mm_threshold": 100.0,
-      "instructions_en": "Prepare to evacuate if living near steep cut-slopes or designated high-hazard zones."
+      "comparison_operator": ">=",
+      "authoritative_source": "National Building Research Organisation (NBRO), Sri Lanka",
+      "instructions_en": "Informational threshold exceeded (>=100 mm / 24h). Follow official NBRO and DMC advisories closely."
     },
     "LEVEL_3_RED": {
       "level": 3,
       "color": "red",
-      "designation_en": "Alert Level 3 (Evacuate)",
-      "designation_si": "ඉවත්වීමේ නිවේදනය",
-      "designation_ta": "வெளியேற்றல் நிலை 3",
+      "designation_en": "Reference Level 3 (Critical Threshold)",
+      "designation_si": "විමර්ශන මට්ටම 3 (ඉහළ අවදානම් සීමාව)",
+      "designation_ta": "குறிப்பு நிலை 3 (உயர் அபாய வரம்பு)",
       "rainfall_24h_mm_threshold": 150.0,
-      "rainfall_72h_mm_threshold": 200.0,
-      "instructions_en": "Immediate evacuation to designated safe centers as instructed by local officials."
+      "rainfall_1h_mm_threshold": 75.0,
+      "comparison_operator": ">=",
+      "authoritative_source": "National Building Research Organisation (NBRO), Sri Lanka",
+      "instructions_en": "Informational threshold exceeded (>=150 mm / 24h or >=75 mm / 1h). Refer to official NBRO and DMC directives; this platform does not issue evacuation orders."
     }
   },
   "irrigation_department_flood_gauges": [

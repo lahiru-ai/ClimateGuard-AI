@@ -53,15 +53,18 @@ class StationInfo:
     critical_flood_level_m: float = 0.0
 
 
-# Kalu Ganga Basin Extent (Ratnapura to Kalutara estuary)
+# Approximate Rectangular Area of Interest (AOI) for Kalu Ganga Basin (Ratnapura to Kalutara)
+# NOTE: This is a rectangular bounding box, NOT a verified hydrological watershed boundary.
 KALU_GANGA_BBOX = BoundingBox(
-    min_lon=79.90,  # Kalutara Estuary
-    min_lat=6.40,   # Southern Basin boundary (Sinharaja foothills)
-    max_lon=80.70,  # Eastern Upper Catchment (Adam's Peak / Kirigalpotta)
-    max_lat=6.95    # Northern Basin boundary (Kuruwita / Dehiowita ridge)
+    min_lon=79.90,  # Western extent (Kalutara coast)
+    min_lat=6.40,   # Southern extent
+    max_lon=80.70,  # Eastern extent (Central Highlands)
+    max_lat=6.95    # Northern extent
 )
 
-# Key hydrological stations and administrative nodes in Kalu Ganga basin
+# Reference monitoring locations in Kalu Ganga basin
+# NOTE: Coordinates are approximate town/locality reference points (WGS84),
+# NOT surveyed Irrigation Department physical gauge GPS coordinates.
 KEY_MONITORING_STATIONS: Dict[str, StationInfo] = {
     "KG-RAT": StationInfo(
         id="KG-RAT",
@@ -193,30 +196,39 @@ OPEN_METEO_BASE_URL = "https://api.open-meteo.com/v1/forecast"
 OPEN_METEO_HISTORICAL_URL = "https://archive-api.open-meteo.com/v1/archive"
 OPEN_ELEVATION_URL = "https://api.open-elevation.com/api/v1/lookup"
 
-# Official NBRO (National Building Research Organisation) Rainfall Thresholds
-# Standard criteria for Sri Lanka landslide alerts (issued in 24h cumulative mm)
+# NBRO (National Building Research Organisation) Reference Rainfall Criteria
+# Source: NBRO Landslide Early Warning System (Sri Lanka)
+# Criteria: >75 mm/24h (Level 1), >100 mm/24h (Level 2), >150 mm/24h OR >75 mm/1h (Level 3).
+# NOTE: ClimateGuard AI evaluates these as informational threshold indicators only
+# and NEVER issues independent evacuation orders.
 NBRO_THRESHOLDS = {
     "LEVEL_1_YELLOW": {
-        "name_en": "Alert Level 1 (Watch / Yellow)",
-        "name_si": "අවධානය යොමුකිරීමේ නිවේදනය (කහ)",
-        "name_ta": "எச்சரிக்கை நிலை 1 (மஞ்சள்)",
+        "name_en": "Reference Criterion Level 1 (Watch / Yellow)",
+        "name_si": "විමර්ශන මට්ටම 1 (අවධානය / කහ)",
+        "name_ta": "குறிப்பு நிலை 1 (கவனம் / மஞ்சள்)",
         "rainfall_24h_mm": 75.0,
-        "action_en": "Be vigilant. Pay attention to cracks in soil, tilting trees, or sudden muddy water springs.",
+        "operator": ">=",
+        "source": "National Building Research Organisation (NBRO), Sri Lanka",
+        "action_en": "Informational indicator: 24h rainfall meets/exceeds 75 mm reference criterion. Monitor official NBRO/DMC advisories.",
     },
     "LEVEL_2_AMBER": {
-        "name_en": "Alert Level 2 (Warning / Amber)",
-        "name_si": "අවවාදාත්මක නිවේදනය (ඇම්බර්)",
-        "name_ta": "எச்சரிக்கை நிலை 2 (அம்பர்)",
+        "name_en": "Reference Criterion Level 2 (Alert / Amber)",
+        "name_si": "විමර්ශන මට්ටම 2 (අවවාදය / ඇම්බර්)",
+        "name_ta": "குறிப்பு நிலை 2 (எச்சரிக்கை / அம்பர்)",
         "rainfall_24h_mm": 100.0,
-        "action_en": "Prepare to evacuate if living near steep cut-slopes or designated high-hazard areas.",
+        "operator": ">=",
+        "source": "National Building Research Organisation (NBRO), Sri Lanka",
+        "action_en": "Informational indicator: 24h rainfall meets/exceeds 100 mm reference criterion. Follow official NBRO/DMC advisories closely.",
     },
     "LEVEL_3_RED": {
-        "name_en": "Alert Level 3 (Evacuate / Red)",
-        "name_si": "ඉවත්වීමේ නිවේදනය (රතු)",
-        "name_ta": "வெளியேற்றல் நிலை 3 (சிவப்பு)",
+        "name_en": "Reference Criterion Level 3 (Critical Threshold / Red)",
+        "name_si": "විමර්ශන මට්ටම 3 (ඉහළ අවදානම් සීමාව / රතු)",
+        "name_ta": "குறிப்பு நிலை 3 (உயர் அபாய வரம்பு / சிவப்பு)",
         "rainfall_24h_mm": 150.0,
-        "rainfall_72h_mm": 200.0,
-        "action_en": "Immediate evacuation to pre-designated safe locations as directed by NBRO and DMC.",
+        "rainfall_1h_mm": 75.0,
+        "operator": ">=",
+        "source": "National Building Research Organisation (NBRO), Sri Lanka",
+        "action_en": "Informational indicator: rainfall meets/exceeds 150 mm/24h or 75 mm/1h reference criterion. Check official NBRO and DMC directives immediately.",
     },
 }
 

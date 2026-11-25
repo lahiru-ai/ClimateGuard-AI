@@ -1,34 +1,35 @@
 # Architecture Specification: ClimateGuard AI
 
 ## 1. System Vision
-ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lanka, focusing on the flood- and landslide-vulnerable **Kalu Ganga (කළු ගඟ)** basin spanning Ratnapura and Kalutara districts.
+ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lanka, focusing on selected areas of the **Kalu Ganga (කළු ගඟ)** basin spanning Ratnapura and Kalutara districts.
 
 ## 2. Core Modules
 1. **Environmental Data Collection & Preprocessing**:
-   - Live & historical precipitation and soil moisture via Open-Meteo API.
-   - Fallback offline calibrated baselines.
-   - Rigorous data catalog with SHA-256 audit hashes and 4-tier data classification.
+   - Live NWP weather estimates (precipitation, soil moisture, temperature) via Open-Meteo Forecast API (`precipitation_unit=mm`, `timezone=Asia/Colombo`).
+   - Strict separation between live NWP remote estimates (`remote_estimate`) and explicitly labelled `SYNTHETIC` test fixtures (`is_synthetic=True`).
+   - Rigorous data catalog with SHA-256 audit hashes, CC-BY 4.0 attribution, and 4-tier data classification.
 2. **Geographical Data Processing**:
-   - Digital Elevation Models (Copernicus DEM GLO-30 / SRTM).
-   - Topographic Wetness Index (TWI), Slope gradient, aspect, and river distance.
-   - Vector catchment boundary and gauge locations.
+   - Digital Elevation Models (Copernicus DEM GLO-30 / SRTM) — scheduled for Day 2 raster ingestion.
+   - Day 1 includes an analytical terrain proxy (`is_synthetic_proxy=True`) and schematic AOI polygon (`is_verified_watershed=False`), to be replaced by verified HydroSHEDS/Survey Dept geometries and DEM rasters in Day 2.
+   - WGS84 (`EPSG:4326`) coordinate validation and point-to-segment river distance calculations.
 3. **Flood Risk Assessment Engine**:
-   - Hydrological accumulation proxy modeling upstream-to-downstream.
+   - Hydrological accumulation proxy modeling upstream-to-downstream (Day 4).
    - River gauge threshold comparison (Minor, Major, Critical).
 4. **Landslide Risk Assessment Engine**:
-   - Integration of official National Building Research Organisation (NBRO) rainfall criteria (75mm/100mm/150mm/200mm).
-   - Combined slope susceptibility and multi-depth antecedent soil moisture index.
+   - Integration of NBRO reference rainfall criteria (`>=75 mm/24h`, `>=100 mm/24h`, `>=150 mm/24h` or `>=75 mm/1h`) as **informational threshold indicators only**.
+   - Combined slope susceptibility and multi-depth antecedent soil moisture index (Day 5).
 5. **Model Evaluation & Uncertainty Reporting**:
-   - Quantified prediction intervals and explicit confidence metrics.
-   - Zero fabricated accuracy claims; explicit separation of measured vs estimated vs predicted vs official advisory data.
+   - Quantified prediction intervals and explicit confidence metrics (Day 6).
+   - Zero fabricated accuracy claims; explicit separation of measured vs remote estimate vs model prediction vs official advisory data.
 6. **FastAPI Backend**:
-   - Clean modular REST API servicing spatial layers, risk evaluations, and advisory feeds.
+   - Modular REST API servicing spatial layers, risk evaluations, and advisory feeds (Day 7).
+   - Note: Recommended runtime is **Python 3.11 or 3.12** for full C-extension compatibility (`pydantic-core`, `geopandas`, `rasterio`).
 7. **Interactive GIS Dashboard**:
-   - Leaflet + OpenStreetMap client with layer toggling, risk choropleths, and gauge status.
+   - Leaflet + OpenStreetMap client with layer toggling, risk choropleths, and gauge status (Days 8–9).
 8. **Multilingual AI Assistant**:
-   - Local Ollama LLM (Qwen 2.5 3B) providing localized conversational intelligence in Sinhala, Tamil, and English.
+   - Local Ollama LLM (Qwen 2.5 3B) providing localized conversational intelligence in Sinhala, Tamil, and English (Day 12).
 9. **Official Disaster Warning Information Centre**:
-   - Dedicated panel showing official DMC / NBRO / Met Dept bulletins.
-   - Clear advisory disclaimers.
+   - Dedicated panel showing official DMC / NBRO / Met Dept bulletins (Day 10).
+   - The platform **never** issues independent evacuation orders.
 10. **Notification Interface**:
-    - Threshold-based alert simulation for community preparedness.
+    - Threshold-based informational alert simulation for community preparedness (Day 11).

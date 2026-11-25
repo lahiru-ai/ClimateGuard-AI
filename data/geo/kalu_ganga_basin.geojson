@@ -9,12 +9,12 @@
     {
       "type": "Feature",
       "properties": {
-        "feature_type": "basin_boundary",
-        "name": "Kalu Ganga Catchment Area",
-        "name_si": "කළු ගඟ ද්‍රෝණිය",
-        "name_ta": "களு கங்கை வடிநிலம்",
-        "area_km2": 2719,
-        "source": "Irrigation Department Sri Lanka / HydroSHEDS Baseline"
+        "feature_type": "approximate_aoi_polygon",
+        "name": "Kalu Ganga Approximate Area of Interest (Schematic Placeholder)",
+        "name_si": "කළු ගඟ ආසන්න ව්‍යාපෘති කලාපය (ආදර්ශ සීමාව)",
+        "name_ta": "களு கங்கை தோராயமான வடிநில எல்லை",
+        "is_verified_watershed": false,
+        "source": "APPROXIMATE_SCHEMATIC_AOI_PLACEHOLDER (Not an official HydroSHEDS or Irrigation Dept watershed boundary)"
       },
       "geometry": {
         "type": "Polygon",

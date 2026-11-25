@@ -48,5 +48,5 @@ Thumbs.db
 *.geotiff
 *.tif
 *.nc
-backend/data/raw/*.json
-!backend/data/raw/.gitkeep
+backend/src/data/raw/*.json
+!backend/src/data/raw/.gitkeep

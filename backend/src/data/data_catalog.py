@@ -103,9 +103,9 @@ class DataCatalog:
             license_type="Official Sri Lanka Public Advisory Data",
             spatial_coverage="Ratnapura and Kalutara Districts",
             spatial_resolution="Divisional Secretariat Division (DSD) level",
-            temporal_resolution="Daily / Real-time issuance",
+            temporal_resolution="24-hour and 1-hour rainfall criteria",
             is_official_warning=True,
-            description="Official 24-hour and 72-hour rainfall thresholds (Level 1 Yellow: 75mm, Level 2 Amber: 100mm, Level 3 Red: 150mm)."
+            description="Reference landslide rainfall thresholds (Level 1: >=75mm/24h, Level 2: >=100mm/24h, Level 3: >=150mm/24h or >=75mm/1h)."
         ))
 
         # 4. Irrigation Department River Gauge Stages
