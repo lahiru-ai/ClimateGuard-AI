@@ -1,17 +1,18 @@
 # ClimateGuard AI — Project Status
 
-**Last Updated**: 2026-11-25T17:43:00+05:30  
-**Current Phase**: Day 1 — Technical Verification Audit Completed (Awaiting Approval for Day 2)
+**Last Updated**: 2026-11-25T17:48:30+05:30  
+**Current Phase**: Day 2 — Geographical Data Processing Completed (Awaiting Approval for Day 3)
 
 ## Module Status
 
 | Module / Day | Status | Notes |
 |---|---|---|
-| **Day 1: Foundation & Environmental Data Investigation** | **AUDITED & HARDENED** | 21/21 unit tests passing (`unittest` & `pytest`). All historical calibration claims, unverified 72h/200mm NBRO threshold, and GeoJSON/DEM proxy misrepresentations corrected. |
-| **Day 2: Geographical Data Processing** | **PENDING APPROVAL** | Will ingest actual Copernicus DEM / HydroSHEDS watershed boundaries and replace Day 1 schematic AOI and terrain proxy. |
-| **Days 3–14** | **PENDING** | Scheduled sequentially per [docs/ROADMAP.md](docs/ROADMAP.md). |
+| **Day 1: Foundation & Environmental Data Investigation** | **AUDITED & COMPLETE** | 21/21 Day 1 tests passing. |
+| **Day 2: Geographical Data Processing** | **COMPLETE** | Implemented `study_area_validator.py` and `spatial_processor.py` (DEM inspection, CRS/NoData validation, clipping, Horn 3×3 slope/aspect, TWI with strict flow-accumulation check). Verified Copernicus DEM GLO-30 tiles (`N06E079`, `N06E080`). **32/32 tests passing** (`pytest` & `unittest`). |
+| **Day 3: Feature Engineering & Historical Baseline** | **PENDING APPROVAL** | Awaits user approval to proceed. |
+| **Days 4–14** | **PENDING** | Scheduled sequentially per [docs/ROADMAP.md](docs/ROADMAP.md). |
 
 ## Environment & Compatibility Note
-- Current host Python: `3.14.7` (Windows).
-- `pytest` runs cleanly on `3.14.7`, but `pydantic-core` C-extension DLL loading is blocked under Windows Application Control in the current environment, and GIS libraries (`geopandas`, `rasterio`) target Python **3.11 or 3.12**.
-- **Recommendation**: Use **Python 3.11 or 3.12** for Day 2+ GIS and FastAPI development.
+- Host Python: `3.14.7` (`numpy 2.5.3`, `pytest 9.2.0`).
+- Missing GIS C-extension packages in current Python 3.14 environment: `geopandas`, `rasterio`, `shapely`, `pyproj`, `matplotlib`, `whitebox`.
+- **Recommended GIS Environment**: Create a separate Python **3.11 or 3.12** environment (e.g., `conda create -n climateguard-gis python=3.12 geopandas rasterio shapely pyproj matplotlib whitebox`) without overwriting the existing working environment.

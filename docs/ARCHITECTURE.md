@@ -8,10 +8,11 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
    - Live NWP weather estimates (precipitation, soil moisture, temperature) via Open-Meteo Forecast API (`precipitation_unit=mm`, `timezone=Asia/Colombo`).
    - Strict separation between live NWP remote estimates (`remote_estimate`) and explicitly labelled `SYNTHETIC` test fixtures (`is_synthetic=True`).
    - Rigorous data catalog with SHA-256 audit hashes, CC-BY 4.0 attribution, and 4-tier data classification.
-2. **Geographical Data Processing**:
-   - Digital Elevation Models (Copernicus DEM GLO-30 / SRTM) — scheduled for Day 2 raster ingestion.
-   - Day 1 includes an analytical terrain proxy (`is_synthetic_proxy=True`) and schematic AOI polygon (`is_verified_watershed=False`), to be replaced by verified HydroSHEDS/Survey Dept geometries and DEM rasters in Day 2.
-   - WGS84 (`EPSG:4326`) coordinate validation and point-to-segment river distance calculations.
+2. **Geographical Data Processing (`backend/src/gis/`)**:
+   - `study_area_validator.py`: GeoJSON geometry validation (ring closure, self-intersection, CRS, WGS84 bounds, geodesic area via PyProj/Shapely or spherical excess).
+   - `spatial_processor.py`: Reproducible DEM inspection, CRS & NoData validation, polygon clipping, Horn (1981) 3×3 slope (degrees) and aspect (azimuth), and Topographic Wetness Index ($\text{TWI} = \ln(a / \tan\beta)$) requiring explicit flow accumulation input.
+   - Supports Rasterio/GeoTIFF in Python 3.11/3.12 GIS environments and ESRI ASCII Grid (`.asc`) + JSON sidecar metadata via NumPy.
+   - Day 2 verified Copernicus DEM GLO-30 tile coverage (`N06E079`, `N06E080`); real GeoTIFF rasters remain to be downloaded via Copernicus Data Space Ecosystem.
 3. **Flood Risk Assessment Engine**:
    - Hydrological accumulation proxy modeling upstream-to-downstream (Day 4).
    - River gauge threshold comparison (Minor, Major, Critical).

@@ -20,13 +20,17 @@
 - **Temporal Resolution**: Hourly (`past_days=3`, `forecast_days=2`, `timezone=Asia/Colombo`, normalized to `+05:30`)
 - **Variables**: `precipitation` (mm), `rain` (mm), `soil_moisture_0_to_1cm`, `soil_moisture_1_to_3cm`, `soil_moisture_3_to_9cm`, `soil_moisture_9_to_27cm` (m³/m³), `temperature_2m` (°C).
 
-### 2. Copernicus DEM GLO-30 / SRTM 30m *(Pending Day 2 Ingestion)*
-- **Provider**: European Space Agency (ESA) / Airbus / NASA
-- **URL**: https://spacedata.copernicus.eu/
-- **License**: Copernicus Open Access License
-- **Tier**: `remote_estimate`
-- **Spatial Resolution**: 30 meters
-- **Current Day 1 Status**: Not yet ingested locally. Day 1 `ElevationService` uses an explicit analytical terrain proxy (`is_synthetic_proxy=True`) until Day 2 DEM raster processing.
+### 2. Copernicus DEM GLO-30 (1 arc-second / ~30m)
+- **Provider**: European Space Agency (ESA) / Airbus — Copernicus Data Space Ecosystem (`https://dataspace.copernicus.eu/`)
+- **License & Attribution**: Copernicus Open Access License (free and open; user registration required for Copernicus Data Space API/Browser; also mirrored on AWS Open Data `copernicus-dem-30m`).
+- **Tier**: `remote_estimate` (Digital Surface Model — includes canopy/structures, not bare-earth DTM)
+- **Horizontal CRS**: `EPSG:4326` (WGS 84)
+- **Vertical Datum**: `EPSG:3855` (EGM2008 geoid, meters)
+- **Spatial Resolution**: 1 arc-second (~30 meters at the equator), 1°×1° tiles
+- **Tiles Covering Study Area (`6.40°N–6.95°N`, `79.90°E–80.70°E`)**:
+  - `N06E079` (`Copernicus_DSM_10_N06_00_E079_00`, covers `6°N–7°N, 79°E–80°E`)
+  - `N06E080` (`Copernicus_DSM_10_N06_00_E080_00`, covers `6°N–7°N, 80°E–81°E`)
+- **Current Day 2 Status**: Specifications and tile IDs verified. GeoTIFF tiles are **not yet downloaded** into the workspace; terrain processing pipeline is verified against clearly labelled `SYNTHETIC` ASCII Grid test rasters.
 
 ### 3. NBRO Landslide Early Warning Rainfall Criteria
 - **Provider**: National Building Research Organisation (NBRO), Sri Lanka
