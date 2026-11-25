@@ -169,6 +169,12 @@ class DataAvailabilityResponse(BaseModel):
     limitations: List[str]
 
 
+class StudyAreaResponse(BaseModel):
+    """Validated study-area GeoJSON and provenance report."""
+    geojson: Dict[str, Any]
+    validation_report: Dict[str, Any]
+
+
 class ErrorResponse(BaseModel):
     """Safe client-facing error response without internal stack traces."""
     error: str

@@ -5,6 +5,7 @@ risk, GIS, data-quality, or uncertainty calculations.
 """
 
 from datetime import datetime
+import json
 from pathlib import Path
 from typing import Any, Dict, Optional
 import uuid
@@ -248,4 +249,15 @@ class AssessmentService:
             "missing_datasets": missing_datasets,
             "registered_catalog_sources": catalog_sources,
             "limitations": manifest.limitations,
+        }
+
+    def get_study_area_geojson(self) -> Dict[str, Any]:
+        """Load and validate the Kalu Ganga approximate study-area GeoJSON."""
+        geojson_path = Path(GEO_DIR) / "kalu_ganga_basin.geojson"
+        report = self.study_area_validator.validate_geojson_file(geojson_path)
+        with open(geojson_path, "r", encoding="utf-8") as f:
+            gj = json.load(f)
+        return {
+            "geojson": gj,
+            "validation_report": report.to_dict(),
         }

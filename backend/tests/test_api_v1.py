@@ -178,6 +178,15 @@ class TestClimateGuardAPIv1(unittest.TestCase):
         self.assertTrue(any("Copernicus DEM" in n for n in missing_names))
         self.assertTrue(any("Historical Rainfall" in n for n in missing_names))
 
+    def test_gis_study_area_endpoint_preserves_unverified_flag(self):
+        """Study-area GIS endpoint must return valid GeoJSON with is_verified_watershed=False."""
+        sc, _, body = _asgi_request("GET", "/api/v1/gis/study-area")
+        self.assertEqual(sc, 200)
+        data = json.loads(body)
+        self.assertEqual(data["geojson"]["type"], "FeatureCollection")
+        self.assertFalse(data["validation_report"]["is_verified_watershed"])
+        self.assertTrue(data["validation_report"]["is_valid_geometry"])
+
     def test_validation_and_security_rejections(self):
         """Reject invalid coordinates, negative rainfall, extra fields, bad timestamps, and malformed JSON."""
         sc_lat, _, _ = _asgi_request("POST", "/api/v1/assessments/flood", json_body=self._synthetic_payload(latitude=95.0))

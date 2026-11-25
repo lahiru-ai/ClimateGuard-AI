@@ -21,6 +21,7 @@ from backend.src.api.schemas import (
     LandslideAssessmentRequest,
     LandslideAssessmentResponse,
     ProjectInfoResponse,
+    StudyAreaResponse,
 )
 
 router = APIRouter(prefix="/api/v1", tags=["ClimateGuard AI v1"])
@@ -113,3 +114,13 @@ async def assess_combined(payload: CombinedAssessmentRequest) -> CombinedAssessm
 )
 async def get_data_availability() -> DataAvailabilityResponse:
     return DataAvailabilityResponse(**_service.get_data_availability())
+
+
+@router.get(
+    "/gis/study-area",
+    response_model=StudyAreaResponse,
+    summary="Study-Area GeoJSON & Validation Report",
+    description="Returns the approximate Kalu Ganga study-area GeoJSON and its geometry/provenance validation report.",
+)
+async def get_study_area() -> StudyAreaResponse:
+    return StudyAreaResponse(**_service.get_study_area_geojson())

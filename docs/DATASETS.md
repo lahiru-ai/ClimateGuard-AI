@@ -137,3 +137,9 @@
 ## Day 6 NBRO Reference Criteria & Evaluation Provenance Update
 - Updated NBRO reference threshold checks across `backend/config.py`, `data/reference/official_thresholds.json`, `open_meteo_collector.py`, and `landslide_risk_engine.py` to use **strict greater-than (`>`)** comparisons (`>75 mm/24h` Level 1, `>100 mm/24h` Level 2, `>150 mm/24h` or `>75 mm/1h` Level 3) and preserve `source_url` (`https://www.nbro.gov.lk/`).
 - No real historical disaster evaluation datasets exist locally; predictive performance remains **UNVALIDATED**.
+
+---
+
+## Day 9 Interactive GIS Basemap Provenance
+- **OpenStreetMap Standard Tiles**: `https://tile.openstreetmap.org/{z}/{x}/{y}.png` (`© OpenStreetMap contributors`, ODbL). Used strictly under OSM tile usage policy with visible map attribution.
+- **Study-Area Endpoint**: `GET /api/v1/gis/study-area` serves `data/geo/kalu_ganga_basin.geojson` alongside its `StudyAreaValidator` report (`is_verified_watershed: false`), ensuring the frontend renders it with a dashed outline and explicit unverified labels.
