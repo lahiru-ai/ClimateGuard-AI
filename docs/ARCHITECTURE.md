@@ -39,8 +39,9 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
    - `src/components/LeafletRiskMap.tsx` & `src/app/risk-map/page.tsx`: Interactive OpenStreetMap basemap with zoom/pan/fullscreen/zoom-to-study-area, dashed unverified AOI GeoJSON polygon, unverified reference markers, honest disabled layer controls (River Network, DEM Elevation, Slope), neutral map legend, and single-point flood/landslide assessment panel.
 8. **Multilingual AI Assistant**:
    - Local Ollama LLM (Qwen 2.5 3B) providing localized conversational intelligence in Sinhala, Tamil, and English (Day 12).
-9. **Official Disaster Warning Information Centre**:
-   - Dedicated panel showing official DMC / NBRO / Met Dept bulletins (Day 10).
-   - The platform **never** issues independent evacuation orders.
+9. **Official Disaster Warning Information Centre (`backend/src/services/warning_service.py`, `frontend/src/app/warning-centre/page.tsx`)**:
+   - Normalized `OfficialWarningRecord` model preserving issuing authority, hazard type, original language (`en`, `si`, `ta`), original bulletin URL, validity window, and explicit status (`active`, `expired`, `withdrawn`, `unknown`).
+   - FastAPI endpoints: `GET /api/v1/warnings`, `GET /api/v1/warnings/summary`, `GET /api/v1/warnings/sources`, `GET /api/v1/warnings/{warning_id}`.
+   - Frontend `/warning-centre` with status overview counts, hazard/authority/district/status filters, DMC `117` hotline, and strict separation from ClimateGuard AI prototype assessments.
 10. **Notification Interface**:
     - Threshold-based informational alert simulation for community preparedness (Day 11).

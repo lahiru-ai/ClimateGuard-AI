@@ -143,3 +143,12 @@
 ## Day 9 Interactive GIS Basemap Provenance
 - **OpenStreetMap Standard Tiles**: `https://tile.openstreetmap.org/{z}/{x}/{y}.png` (`© OpenStreetMap contributors`, ODbL). Used strictly under OSM tile usage policy with visible map attribution.
 - **Study-Area Endpoint**: `GET /api/v1/gis/study-area` serves `data/geo/kalu_ganga_basin.geojson` alongside its `StudyAreaValidator` report (`is_verified_watershed: false`), ensuring the frontend renders it with a dashed outline and explicit unverified labels.
+
+---
+
+## Day 10 Official Disaster Warning Sources
+- **DMC (`https://www.dmc.gov.lk/`)**: Flood (`report_type_id=8`) & Landslide (`report_type_id=5`) Joomla PDF archives (`en`, `si`, `ta`), hotline `117`.
+- **Department of Irrigation (`https://irrigation.gov.lk/web/index.php?lang=en`)**: Flood warning PDF notices (`Itemid=206&id=35`), `en`/`si`/`ta`, no public JSON API.
+- **Department of Meteorology (`https://meteo.gov.lk/`, `https://was.meteo.gov.lk/`)**: CAP 1.2 XML/RSS feeds (`/cap/rss.xml`, `/cap/{lang}/rss.xml`), read-only JSON endpoint (`/api/warnings?lang={lang}`), and PDFs (`en`/`si`/`ta`).
+- **NBRO (`https://www.nbro.gov.lk/`)**: District/DSD landslide early-warning PDFs via NBRO & DMC portals (`en`/`si`/`ta`).
+- **Current Workspace Status**: `0` verified bulletins stored locally; `GET /api/v1/warnings` returns `[]` honestly until verified bulletins are ingested.

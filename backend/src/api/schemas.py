@@ -175,6 +175,31 @@ class StudyAreaResponse(BaseModel):
     validation_report: Dict[str, Any]
 
 
+class WarningsListResponse(BaseModel):
+    """Official warnings listing response (returns empty list when no verified records exist)."""
+    warnings: List[Dict[str, Any]]
+    total_returned: int
+    sources: List[Dict[str, Any]]
+    disclaimer: str
+
+
+class WarningsSummaryResponse(BaseModel):
+    """Summary of official warning counts and emergency hotline."""
+    total_records: int
+    status_counts: Dict[str, int]
+    kalu_ganga_relevant_count: int
+    latest_retrieval_timestamp: Optional[str]
+    emergency_hotline: str
+    official_sources_count: int
+    note: str
+
+
+class WarningSourcesResponse(BaseModel):
+    """Official Sri Lankan disaster warning authority directory."""
+    sources: List[Dict[str, Any]]
+    emergency_hotline: str
+
+
 class ErrorResponse(BaseModel):
     """Safe client-facing error response without internal stack traces."""
     error: str
