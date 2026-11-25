@@ -29,9 +29,11 @@ from backend.src.assistant.safety import (
     DISCLAIMERS_BY_LANG,
     SAFETY_REFUSAL_BY_LANG,
     SYSTEM_SAFETY_PROMPT,
+    TERMINOLOGY_GLOSSARY,
     classify_safety_topic,
     detect_prompt_injection,
     get_reviewed_safety_guidance,
+    validate_llm_safety_output,
 )
 from backend.src.data.open_meteo_collector import COLOMBO_TZ
 
@@ -249,33 +251,61 @@ class AssistantService:
 
         safety_topic = classify_safety_topic(message)
         reviewed_guidance = get_reviewed_safety_guidance(safety_topic, lang) if safety_topic else None
-        safety_block = (
-            "\n\nReviewed Predefined Safety Guidance (prioritise and explain in 3-5 concise steps; "
-            "do NOT invent evacuation routes, contacts, official warnings, or affected locations):\n"
-            f"{reviewed_guidance}"
-            if reviewed_guidance
-            else ""
+        glossary_lines = "\n".join(
+            f"- {k}: {v.get(lang, v['en'])}" for k, v in TERMINOLOGY_GLOSSARY.items()
         )
+        if reviewed_guidance:
+            safety_block = (
+                "\n\nSafety-Critical Mode:\n"
+                "The authoritative safety guidance below is ALREADY shown to the user by the system. "
+                "Provide ONLY a brief 1-2 sentence supporting context note (e.g., current stored warning count or missing local data). "
+                "Do NOT rewrite, contradict, or repeat the safety steps, and do NOT invent evacuation routes, contacts, or warnings.\n"
+                f"Authoritative Guidance Reference:\n{reviewed_guidance}"
+            )
+        else:
+            safety_block = ""
 
         system_prompt = (
             f"{SYSTEM_SAFETY_PROMPT}\n\n"
             f"{CONCISE_STYLE_PROMPT}\n\n"
+            f"Protected Terminology ({lang}):\n{glossary_lines}\n\n"
             f"Language Requirement: {lang_instruction}{safety_block}\n\n"
             f"Verified Platform Context (JSON):\n{json.dumps(compact_context, ensure_ascii=False)}"
         )
 
         history_window = conv["messages"][-6:] + [{"role": "user", "content": message}]
+        supporting_label = {
+            "si": "අමතර පද්ධති සටහන (AI)",
+            "ta": "கூடுதல் முறைமைக் குறிப்பு (AI)",
+        }.get(lang, "Supporting Context Note (AI)")
+        unavailable_note_label = {
+            "si": "[සටහන: අමතර AI පැහැදිලි කිරීම ලබා ගත නොහැකි වූ බැවින් සමාලෝචිත නිල ආරක්ෂිත උපදෙස් පමණක් පෙන්වනු ලැබේ.]",
+            "ta": "[குறிப்பு: கூடுதல் AI விளக்கம் கிடைக்காததால் சரிபார்க்கப்பட்ட பாதுகாப்பு வழிகாட்டுதல் மட்டுமே காட்டப்படுகிறது.]",
+        }.get(
+            lang,
+            "[Note: Additional AI explanation was unavailable or unreliable, so only the reviewed safety guidance is shown.]",
+        )
+
         provider_status = "llm_ok"
         try:
             llm_res = self.provider.generate_with_meta(system_prompt=system_prompt, messages=history_window)
-            reply = llm_res.content
-            if llm_res.truncated:
-                provider_status = "llm_truncated_recovered"
-                trimmed = self._trim_truncated_reply(reply)
-                if reviewed_guidance:
-                    reply = f"{trimmed}\n\n{reviewed_guidance}{self._truncation_notice(lang)}"
+            is_safe, _ = validate_llm_safety_output(llm_res.content)
+            if reviewed_guidance:
+                if llm_res.truncated or not is_safe:
+                    provider_status = "safety_template_fallback"
+                    reply = f"{reviewed_guidance}\n\n{unavailable_note_label}"
                 else:
+                    reply = f"{reviewed_guidance}\n\n{supporting_label}:\n{llm_res.content}"
+            else:
+                if not is_safe:
+                    provider_status = "fallback_no_llm"
+                    reply = self._build_grounded_fallback(message, lang, context, reason_status="safety_validation_fallback")
+                elif llm_res.truncated:
+                    provider_status = "llm_truncated_recovered"
+                    trimmed = self._trim_truncated_reply(llm_res.content)
                     reply = f"{trimmed}{self._truncation_notice(lang)}"
+                else:
+                    reply = llm_res.content
         except LLMProviderTimeoutError:
             provider_status = "timeout_fallback"
             reply = self._build_grounded_fallback(message, lang, context, reason_status="timeout_fallback")

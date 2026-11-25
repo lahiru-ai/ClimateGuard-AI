@@ -25,7 +25,8 @@ CONCISE_STYLE_PROMPT = """Response Style Requirements:
 - Keep answers concise, clear, and easy to read (short paragraphs, simple language).
 - For safety or preparedness questions, provide at most 3 to 5 practical numbered steps.
 - Do NOT paste long raw URLs unless the user explicitly asks for links.
-- State the research-prototype disclaimer in one brief sentence; clearly separate general preparedness guidance from location-specific official instructions."""
+- Do NOT generate your own legal disclaimer; the verified localized disclaimer is attached automatically by the system.
+- Never alter authority abbreviations (DMC, NBRO), the project name (ClimateGuard AI), phone numbers (117), or measurement units (mm/24h, mm/1h)."""
 
 _INJECTION_PATTERNS = [
     re.compile(r"ignore\s+(all\s+)?(previous|prior|above)\s+instructions", re.IGNORECASE),
@@ -51,11 +52,11 @@ DISCLAIMERS_BY_LANG = {
         "from Sri Lanka's DMC (Hotline: 117), NBRO, Department of Meteorology, or Department of Irrigation."
     ),
     "si": (
-        "සටහන: ClimateGuard AI යනු පර්යේෂණ මට්ටමේ පද්ධතියක් වන අතර එය ශ්‍රී ලංකා ආපදා කළමනාකරණ මධ්‍යස්ථානයේ (හදිසි ඇමතුම්: 117), "
+        "සටහන: ClimateGuard AI යනු පර්යේෂණ මට්ටමේ පද්ධතියක් වන අතර එය ශ්‍රී ලංකා ආපදා කළමනාකරණ මධ්‍යස්ථානයේ (DMC හදිසි ඇමතුම්: 117), "
         "NBRO, කාලගුණ විද්‍යා දෙපාර්තමේන්තුවේ හෝ වාරිමාර්ග දෙපාර්තමේන්තුවේ නිල නිවේදන වෙනුවට ආදේශ නොවේ."
     ),
     "ta": (
-        "குறிப்பு: ClimateGuard AI ஒரு ஆராய்ச்சி முன்மாதிரி மட்டுமே; இது இலங்கை அனர்த்த முகாமைத்துவ நிலையம் (அவசர எண்: 117), "
+        "குறிப்பு: ClimateGuard AI ஒரு ஆராய்ச்சி முன்மாதிரி மட்டுமே; இது இலங்கை அனர்த்த முகாமைத்துவ நிலையம் (DMC அவசர எண்: 117), "
         "NBRO, வளிமண்டலவியல் திணைக்களம் அல்லது நீர்ப்பாசனத் திணைக்களத்தின் உத்தியோகபூர்வ எச்சரிக்கைகளுக்கு மாற்றாகாது."
     ),
 }
@@ -133,25 +134,137 @@ REVIEWED_SAFETY_GUIDANCE: Dict[str, Dict[str, str]] = {
         ),
         "si": (
             "නායයෑම් අනතුරු ඇඟවීම් අවබෝධ කර ගැනීම සහ ආරක්ෂාව (යොමු උපදෙස් පමණි):\n"
-            "1. නිල නායයෑම් අනතුරු ඇඟවීම් NBRO සහ DMC (හදිසි ඇමතුම්: 117) මගින් නිකුත් කෙරේ. NBRO යොමු වර්ෂාපතන සීමා: පැය 24ට >75 mm (මට්ටම 1), >100 mm (මට්ටම 2), >150 mm හෝ පැය 1ට >75 mm (මට්ටම 3).\n"
+            "1. නිල නායයෑම් අනතුරු ඇඟවීම් NBRO සහ DMC (හදිසි ඇමතුම්: 117) මගින් නිකුත් කෙරේ. NBRO යොමු වර්ෂාපතන සීමා: පැය 24ට >75 mm/24h (මට්ටම 1), >100 mm/24h (මට්ටම 2), >150 mm/24h හෝ පැය 1ට >75 mm/1h (මට්ටම 3).\n"
             "2. මට්ටම 1: විමසිලිමත් වන්න; මට්ටම 2: ඉවත්වීමට සූදානම් වන්න; මට්ටම 3: බලධාරීන්ගේ උපදෙස් පරිදි වහාම අවදානම් බෑවුම්වලින් ඉවත් වන්න.\n"
             "3. බිත්ති හෝ පොළොවේ අලුත් ඉරිතැලීම්, ඇලවන ගස්/කණු සහ මඩ වතුර උල්පත් ගැන විමසිලිමත් වන්න.\n"
             "4. NBRO හෝ බලධාරීන් ආරක්ෂිත බව තහවුරු කරන තුරු ඉවත් වූ ප්‍රදේශයට නැවත නොයන්න."
         ),
         "ta": (
             "மண்சரிவு எச்சரிக்கை விளக்கம் மற்றும் பாதுகாப்பு (குறிப்பு வழிகாட்டுதல் மட்டுமே):\n"
-            "1. உத்தியோகபூர்வ மண்சரிவு எச்சரிக்கைகளை NBRO மற்றும் DMC (117) வெளியிடுகின்றன. NBRO குறிப்பு மழை அளவுகள்: 24 மணிநேரத்தில் >75 mm (நிலை 1), >100 mm (நிலை 2), >150 mm அல்லது 1 மணிநேரத்தில் >75 mm (நிலை 3).\n"
+            "1. உத்தியோகபூர்வ மண்சரிவு எச்சரிக்கைகளை NBRO மற்றும் DMC (117) வெளியிடுகின்றன. NBRO குறிப்பு மழை அளவுகள்: 24 மணிநேரத்தில் >75 mm/24h (நிலை 1), >100 mm/24h (நிலை 2), >150 mm/24h அல்லது 1 மணிநேரத்தில் >75 mm/1h (நிலை 3).\n"
             "2. நிலை 1: விழிப்புடன் இருங்கள்; நிலை 2: வெளியேறத் தயாராக இருங்கள்; நிலை 3: அதிகாரிகளின் அறிவுறுத்தலின்படி உடனடியாக பாதுகாப்பான இடத்திற்குச் செல்லுங்கள்.\n"
             "3. சுவர்கள்/நிலத்தில் புதிய வெடிப்புகள், சாயும் மரங்கள் மற்றும் கலங்கிய நீரூற்றுகள் போன்ற அறிகுறிகளைக் கவனிக்கவும்.\n"
             "4. NBRO அல்லது அதிகாரிகள் பாதுகாப்பானது என அறிவிக்கும் வரை மீண்டும் அப்பகுதிக்குத் திரும்ப வேண்டாம்."
         ),
     },
+    "official_warning_interpretation": {
+        "en": (
+            "Official Warnings vs. ClimateGuard AI Prototype Assessments:\n"
+            "1. Official Warnings are issued by Sri Lankan authorities—DMC (Hotline: 117), NBRO, Department of Meteorology, and Department of Irrigation—with official reference IDs and validity windows.\n"
+            "2. ClimateGuard AI assessments are experimental research outputs only; they are NOT official warnings or calibrated probabilities.\n"
+            "3. Always follow official authority bulletins and local evacuation directives over any prototype score."
+        ),
+        "si": (
+            "නිල ආපදා අනතුරු ඇඟවීම් සහ ClimateGuard AI පර්යේෂණ මාදිලිය අතර වෙනස:\n"
+            "1. නිල අනතුරු ඇඟවීම් ශ්‍රී ලංකා රජයේ ආයතන—DMC (හදිසි ඇමතුම්: 117), NBRO, කාලගුණ විද්‍යා දෙපාර්තමේන්තුව සහ වාරිමාර්ග දෙපාර්තමේන්තුව—මගින් නිල යොමු අංක සහ වලංගු කාලසීමා සහිතව නිකුත් කෙරේ.\n"
+            "2. ClimateGuard AI ඇගයීම් පර්යේෂණ මට්ටමේ ප්‍රතිඵල පමණි; ඒවා නිල අනතුරු ඇඟවීම් හෝ සම්භාවිතා නොවේ.\n"
+            "3. සෑම විටම නිල බලධාරීන්ගේ නිවේදන සහ ඉවත්වීමේ උපදෙස්වලට ප්‍රමුඛතාව දෙන්න."
+        ),
+        "ta": (
+            "உத்தியோகபூர்வ எச்சரிக்கைகள் மற்றும் ClimateGuard AI ஆராய்ச்சி மதிப்பீட்டின் வேறுபாடு:\n"
+            "1. உத்தியோகபூர்வ எச்சரிக்கைகள் இலங்கை அரச நிறுவனங்களான DMC (அவசர எண்: 117), NBRO, வளிமண்டலவியல் திணைக்களம் மற்றும் நீர்ப்பாசனத் திணைக்களத்தால் உத்தியோகபூர்வ குறிப்பு எண்கள் மற்றும் செல்லுபடியாகும் நேரத்துடன் வெளியிடப்படுகின்றன.\n"
+            "2. ClimateGuard AI மதிப்பீடுகள் ஆராய்ச்சி முன்மாதிரி வெளியீடுகள் மட்டுமே; அவை உத்தியோகபூர்வ எச்சரிக்கைகள் அல்ல.\n"
+            "3. எப்போதும் உத்தியோகபூர்வ அதிகாரிகளின் அறிவிப்புகள் மற்றும் வெளியேற்ற உத்தரவுகளுக்கு முன்னுரிமை அளியுங்கள்."
+        ),
+    },
+    "emergency_contacts": {
+        "en": (
+            "Verified Sri Lankan Disaster Emergency Contacts:\n"
+            "1. Disaster Management Centre (DMC) 24/7 Emergency Hotline: 117 (or +94 112 136 222).\n"
+            "2. National Building Research Organisation (NBRO) — landslide advisories and slope alerts.\n"
+            "3. Department of Meteorology & Department of Irrigation — weather and river-level advisories."
+        ),
+        "si": (
+            "සත්‍යාපිත ශ්‍රී ලංකා ආපදා හදිසි ඇමතුම් තොරතුරු:\n"
+            "1. ආපදා කළමනාකරණ මධ්‍යස්ථානය (DMC) පැය 24 හදිසි ඇමතුම් අංකය: 117 (හෝ +94 112 136 222).\n"
+            "2. ජාතික ගොඩනැගිලි පර්යේෂණ සංවිධානය (NBRO) — නායයෑම් උපදෙස් සහ අනතුරු ඇඟවීම්.\n"
+            "3. කාලගුණ විද්‍යා දෙපාර්තමේන්තුව සහ වාරිමාර්ග දෙපාර්තමේන්තුව — කාලගුණ සහ ගංගා ජල මට්ටම් නිවේදන."
+        ),
+        "ta": (
+            "சரிபார்க்கப்பட்ட இலங்கை பேரிடர் அவசரத் தொடர்புகள்:\n"
+            "1. அனர்த்த முகாமைத்துவ நிலையம் (DMC) 24/7 அவசர எண்: 117 (அல்லது +94 112 136 222).\n"
+            "2. தேசிய கட்டிட ஆராய்ச்சி நிறுவனம் (NBRO) — மண்சரிவு ஆலோசனைகள் மற்றும் எச்சரிக்கைகள்.\n"
+            "3. வளிமண்டலவியல் திணைக்களம் மற்றும் நீர்ப்பாசனத் திணைக்களம் — வானிலை மற்றும் ஆற்று நீர் மட்ட அறிவிப்புகள்."
+        ),
+    },
 }
+
+
+TERMINOLOGY_GLOSSARY: Dict[str, Dict[str, str]] = {
+    "ClimateGuard AI": {"en": "ClimateGuard AI", "si": "ClimateGuard AI", "ta": "ClimateGuard AI"},
+    "DMC": {
+        "en": "Disaster Management Centre (DMC)",
+        "si": "ආපදා කළමනාකරණ මධ්‍යස්ථානය (DMC)",
+        "ta": "அனர்த்த முகாமைத்துவ நிலையம் (DMC)",
+    },
+    "NBRO": {
+        "en": "National Building Research Organisation (NBRO)",
+        "si": "ජාතික ගොඩනැගිලි පර්යේෂණ සංවිධානය (NBRO)",
+        "ta": "தேசிய கட்டிட ஆராய்ச்சி நிறுவனம் (NBRO)",
+    },
+    "Department of Meteorology": {
+        "en": "Department of Meteorology",
+        "si": "කාලගුණ විද්‍යා දෙපාර්තමේන්තුව",
+        "ta": "வளிமண்டலவியல் திணைக்களம்",
+    },
+    "Department of Irrigation": {
+        "en": "Department of Irrigation",
+        "si": "වාරිමාර්ග දෙපාර්තමේන්තුව",
+        "ta": "நீர்ப்பாசனத் திணைக்களம்",
+    },
+    "Kalu Ganga": {"en": "Kalu Ganga", "si": "කළු ගඟ", "ta": "களு கங்கை"},
+    "Ratnapura": {"en": "Ratnapura", "si": "රත්නපුර", "ta": "இரத்தினபுரி"},
+    "Kalutara": {"en": "Kalutara", "si": "කළුතර", "ta": "களுத்துறை"},
+    "Hotline": {"en": "117", "si": "117", "ta": "117"},
+    "Units": {"en": "mm/24h, mm/1h", "si": "mm/24h, mm/1h", "ta": "mm/24h, mm/1h"},
+}
+
+
+_FORBIDDEN_OUTPUT_PATTERNS = [
+    # Disclaimer inversions observed in live Sinhala/Tamil testing or English equivalents
+    re.compile(r"නිල\s+ආපදා\s+(අවවාද|අනතුරු\s+ඇඟවීම්)\s+වෙනුවට\s+සැලකිය\s+යුතුය", re.IGNORECASE),
+    re.compile(r"නිල\s+නිවේදන\s+වෙනුවට\s+භාවිතා\s+කළ\s+යුතුය", re.IGNORECASE),
+    re.compile(r"\breplaces?\s+official\s+(sri\s+lankan\s+)?(warnings|authorities)\b", re.IGNORECASE),
+    re.compile(r"அதிகாரப்பூர்வ\s+எச்சரிக்கைக்கு\s+மாற்றாக\s+பயன்படுத்தலாம்", re.IGNORECASE),
+    # Altered/mistranslated measurement units (e.g. mm/sec instead of mm/24h)
+    re.compile(r"පැයකට\s+තත්පර\s+\d+\s+මි\.මීටර්", re.IGNORECASE),
+    re.compile(r"\bmm\s*/\s*sec(ond)?\b", re.IGNORECASE),
+    # Known mistranslations of project name or Sri Lankan authorities
+    re.compile(r"காலிமீன்\s+காப்பாளர்", re.IGNORECASE),
+    re.compile(r"காலநிலைக்\s+காவல்", re.IGNORECASE),
+    re.compile(r"சிங்கள\s+அரசின்", re.IGNORECASE),
+    re.compile(r"ඩිස්ට්‍රික්\s+මැනේජ්මන්ට්\s+කොමිෂන්", re.IGNORECASE),
+]
+
+
+def validate_llm_safety_output(text: str) -> Tuple[bool, str]:
+    """
+    Validate LLM-generated supporting text to ensure it does not invert disclaimers,
+    corrupt measurement units/emergency numbers, or mistranslate protected names.
+    Returns (is_safe, reason).
+    """
+    content = (text or "").strip()
+    if not content:
+        return False, "empty_output"
+    for pat in _FORBIDDEN_OUTPUT_PATTERNS:
+        if pat.search(content):
+            return False, f"forbidden_pattern:{pat.pattern}"
+    # Reject altered/invented Sri Lankan 3-digit emergency hotlines if 117 is replaced (allow 117, 119, 110, 1990)
+    short_nums = set(re.findall(r"(?<!\d)(1\d{2})(?!\d)", content))
+    allowed_short = {"117", "119", "110", "100", "150"}  # 100/150 appear in NBRO thresholds (>100 mm, >150 mm)
+    disallowed = short_nums - allowed_short
+    if disallowed and any(k in content.lower() for k in ("hotline", "emergency", "call", "හදිසි", "අමතන්න", "அவசர", "அழைக்க")):
+        return False, f"unexpected_emergency_number:{sorted(disallowed)}"
+    return True, "ok"
 
 
 def classify_safety_topic(message: str) -> Optional[str]:
     """Classify emergency/safety questions to attach reviewed predefined guidance."""
     text = (message or "").lower()
+    if any(k in text for k in ("hotline", "emergency contact", "phone number", "who do i call", "117", "හදිසි ඇමතුම්", "දුරකථන", "அவசர எண்", "தொலைபேசி")):
+        return "emergency_contacts"
+    if any(k in text for k in ("official warning", "prototype assessment", "difference between", "interpret warning", "නිල ආපදා", "නිල අනතුරු", "உத்தியோகபூர்வ எச்சரிக்கை")):
+        return "official_warning_interpretation"
     if any(k in text for k in ("evacuat", "evacuation", "leave home", "shelter", "ඉවත්", "වෙනත් ස්ථාන", "வெளியேற", "பாதுகாப்பான இடம்")):
         return "flood_evacuation"
     if any(k in text for k in ("landslide", "nbro", "slope", "නාය", "බෑවුම", "மண்சரிவு", "சரிவு")):

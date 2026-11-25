@@ -86,8 +86,26 @@ Because of these model-level translation errors, **reviewed predefined EN/SI/TA 
   3. Output truncation (`done_reason="length"`) $\rightarrow$ `llm_truncated_recovered` (live tested 3x + unit tested).
   4. Empty model response (`"   "`) $\rightarrow$ `fallback_no_llm` (unit tested via mocked `urlopen`).
   5. Invalid JSON / missing `message.content` $\rightarrow$ `fallback_no_llm` (unit tested via mocked `urlopen`).
-- **Backend Automated Suite** (`python -m pytest backend/tests`): **95 passed in 3.32s** (includes new tests for truncation recovery, empty/invalid payloads, concise safety prompts, EN/SI/TA emergency fallbacks, `.env` shell override, and prompt-injection resistance).
+- **Backend Automated Suite** (`python -m pytest backend/tests`): **96 passed in 1.19s** (includes 12+ assistant safety, disclaimer, protected-term, unit, truncation, fallback, and prompt-injection tests in [`test_assistant.py`](file:///d:/ClimateGuard%20AI/backend/tests/test_assistant.py), plus GIS/point-in-polygon, flood/landslide API, warning lifecycle, notification dedup/read-unread/user-isolation, and `.env` precedence tests).
 - **Frontend Checks** (`npm --prefix frontend run typecheck`, `lint`, `build`):
   - `tsc --noEmit`: **exit code 0**
   - `next lint`: **No ESLint warnings or errors**
-  - `next build`: **Compiled in 6.5s**, **13/13 static pages** (`/assistant` `5.66 kB`, `109 kB` First Load JS).
+  - `next build`: **Compiled in 2.4s**, **13/13 static pages** (`/assistant` `5.66 kB`, `109 kB` First Load JS).
+
+---
+
+## 7. Day 13 Final Safety Remediation & Full Integration Summary
+
+### Safety Remediation Implemented
+- **Safety-Critical Template Separation** ([`safety.py`](file:///d:/ClimateGuard%20AI/backend/src/assistant/safety.py), [`service.py`](file:///d:/ClimateGuard%20AI/backend/src/assistant/service.py)): Covered all 5 safety-critical categories (`heavy_rainfall`, `flood_evacuation`, `landslide_warning`, `official_warning_interpretation`, `emergency_contacts`) with reviewed EN/SI/TA `REVIEWED_SAFETY_GUIDANCE` as the authoritative primary content; the LLM provides only an optional 1–2 sentence supporting context note.
+- **Protected Information & Disclaimer Handling**: Added `TERMINOLOGY_GLOSSARY` and `validate_llm_safety_output()` to protect `ClimateGuard AI`, `DMC`, `NBRO`, `117`, `mm/24h`, and `mm/1h`, and to block disclaimer inversions or mistranslations. `DISCLAIMERS_BY_LANG` is attached directly by `AssistantService` (the LLM is instructed not to generate disclaimers).
+- **Safety-Critical Truncation Recovery**: When a safety-critical LLM note is truncated (`done_reason="length"`) or fails `validate_llm_safety_output()`, it is discarded rather than appended, returning the complete reviewed template with a localized disclosure (`provider_status="safety_template_fallback"`).
+
+### Post-Remediation Live Ollama Verification (`qwen3.5:9b`, `180s` / `480` tokens)
+- **Sinhala `flood_evacuation`**: `165.57s`, `llm_ok` (1037 chars) — authoritative reviewed Sinhala steps displayed first (`DMC`, `117` preserved), no disclaimer inversion, `DISCLAIMERS_BY_LANG["si"]` intact.
+- **Tamil `landslide_warning`**: `120.92s`, `llm_ok` (1546 chars) — authoritative reviewed Tamil steps displayed first (`mm/24h`, `mm/1h`, `NBRO`, `DMC`, `117` preserved), `DISCLAIMERS_BY_LANG["ta"]` intact. *Remaining limitation*: the Tamil AI supporting note conflated NBRO reference criteria with official NBRO warnings (*"NBRO வெளியிடும் மண்சரிவு எச்சரிக்கைகள் உத்தியோகபூர்வ எச்சரிக்கை அல்ல"*), confirming human linguistic review remains mandatory and automated tests do not prove production-ready translation quality.
+
+### Browser Smoke Test (`http://localhost:3000`) & Remaining Limitations
+- **Routes Checked**: `/`, `/flood-assessment`, `/landslide-assessment`, `/risk-map`, `/warning-centre`, `/notifications`, `/assistant`, `/data-sources`, `/about`.
+- **Observed Results**: All 9 routes returned HTTP 200 SSR HTML with expected headings, forms, language selector (`Auto-detect`, `English`, `සිංහල`, `தமிழ்`), 6 suggested prompts, and prototype notices (after an initial HTTP 500 on `/` caused by a pre-existing `next dev` server on `:3000` sharing `.next/` with `npm run build`). Because that pre-existing `:3000` process held stale asset hashes, `/_next/static/css/app/layout.css` and `main-app.js` returned 404 during the smoke test (leaving pages unstyled/unhydrated and API polling stuck on `"Checking API..."`); a pre-existing backend process on `:8000` also lacked the Day 12+ `/api/v1/assistant/health` route. Restarting both servers cleanly from the current commit resolves this.
+- **Known Security Limitations**: Notification user isolation currently uses the temporary development-only `X-User-Id` header (must not be exposed as production authentication). No credentials or `.env` files are committed.

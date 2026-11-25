@@ -200,7 +200,7 @@ class TestMultilingualAssistant(unittest.TestCase):
                 self.assertIn("117", res["assistant_message"])
 
     def test_truncated_output_handling_and_concise_safety_guidance(self):
-        """Truncated responses (done_reason=length) must trim cleanly and attach reviewed safety guidance."""
+        """Truncated safety-critical output must be discarded in favor of complete reviewed template."""
         captured_prompts: List[str] = []
 
         class _MockTruncatedProvider(LLMProvider):
@@ -213,18 +213,68 @@ class TestMultilingualAssistant(unittest.TestCase):
             def generate_with_meta(self, system_prompt: str, messages: List[Dict[str, str]], timeout_seconds=None):
                 captured_prompts.append(system_prompt)
                 return LLMGenerationResult(
-                    content="Follow official DMC warnings. Move early to higher ground if water",
+                    content="Potentially contradictory cut-off text if water",
                     truncated=True,
                     done_reason="length",
                 )
 
         svc = AssistantService(provider=_MockTruncatedProvider())
         res = svc.chat("What flood evacuation guidance should I follow?", preferred_language="en")
-        self.assertEqual(res["provider_status"], "llm_truncated_recovered")
-        self.assertTrue(res["assistant_message"].startswith("Follow official DMC warnings.\n\n"))
+        self.assertEqual(res["provider_status"], "safety_template_fallback")
+        self.assertNotIn("Potentially contradictory cut-off text", res["assistant_message"])
         self.assertIn("General Flood Preparedness & Evacuation Guidance", res["assistant_message"])
         self.assertIn("117", res["assistant_message"])
         self.assertTrue(captured_prompts and "3 to 5 practical numbered steps" in captured_prompts[0])
+
+    def test_disclaimers_protected_terms_units_and_unverified_warnings(self):
+        """Verify EN/SI/TA disclaimers, protected units/numbers/abbreviations, and missing/unverified warnings."""
+        from backend.src.assistant.safety import (
+            DISCLAIMERS_BY_LANG,
+            REVIEWED_SAFETY_GUIDANCE,
+            TERMINOLOGY_GLOSSARY,
+            validate_llm_safety_output,
+        )
+
+        # 1, 2, 3: Exact meaning of SI, TA, EN disclaimers
+        self.assertIn("ආදේශ නොවේ", DISCLAIMERS_BY_LANG["si"])
+        self.assertIn("117", DISCLAIMERS_BY_LANG["si"])
+        self.assertIn("மாற்றாகாது", DISCLAIMERS_BY_LANG["ta"])
+        self.assertIn("117", DISCLAIMERS_BY_LANG["ta"])
+        self.assertIn("does NOT replace", DISCLAIMERS_BY_LANG["en"])
+        self.assertIn("117", DISCLAIMERS_BY_LANG["en"])
+        for lang in ("en", "si", "ta"):
+            for abbr in ("ClimateGuard AI", "DMC", "NBRO"):
+                self.assertIn(abbr, DISCLAIMERS_BY_LANG[lang])
+
+        # 4, 5, 6: Measurement units, phone numbers, and authority abbreviations protected
+        self.assertTrue(validate_llm_safety_output("NBRO threshold is >75 mm/24h. Call DMC 117.")[0])
+        self.assertFalse(validate_llm_safety_output("Threshold is 75 mm/sec.")[0])
+        self.assertFalse(validate_llm_safety_output("24 පැයකට තත්පර 75 මි.මීටර්")[0])
+        self.assertFalse(validate_llm_safety_output("For emergency call hotline 199.")[0])
+        self.assertFalse(validate_llm_safety_output("காலிமீன் காப்பாளர் AI")[0])
+        self.assertFalse(validate_llm_safety_output("නිල ආපදා අවවාද වෙනුවට සැලකිය යුතුය")[0])
+        self.assertEqual(TERMINOLOGY_GLOSSARY["ClimateGuard AI"]["si"], "ClimateGuard AI")
+        self.assertEqual(TERMINOLOGY_GLOSSARY["ClimateGuard AI"]["ta"], "ClimateGuard AI")
+        self.assertIn("DMC", TERMINOLOGY_GLOSSARY["DMC"]["si"])
+        self.assertIn("NBRO", TERMINOLOGY_GLOSSARY["NBRO"]["ta"])
+
+        # 7, 8, 9, 11, 12: All 5 safety-critical topics fallback cleanly in EN/SI/TA and preserve unverified/missing status
+        for topic in (
+            "heavy_rainfall",
+            "flood_evacuation",
+            "landslide_warning",
+            "official_warning_interpretation",
+            "emergency_contacts",
+        ):
+            for lang in ("en", "si", "ta"):
+                self.assertIn("117", REVIEWED_SAFETY_GUIDANCE[topic][lang])
+
+        svc_down = AssistantService(provider=_MockUnavailableProvider())
+        r_missing = svc_down.chat("Are there any official warnings for Kalu Ganga right now?", preferred_language="en")
+        self.assertEqual(r_missing["provider_status"], "fallback_no_llm")
+        self.assertIn("Official Warnings vs. ClimateGuard AI Prototype Assessments", r_missing["assistant_message"])
+        self.assertGreater(len(r_missing["data_availability"]["missing_datasets"]), 0)
+        self.assertEqual(r_missing["disclaimer"], DISCLAIMERS_BY_LANG["en"])
 
     def test_multilingual_fallback_emergency_guidance_and_prompt_injection(self):
         """Verify EN/SI/TA emergency guidance fallbacks and expanded prompt-injection blocking."""
