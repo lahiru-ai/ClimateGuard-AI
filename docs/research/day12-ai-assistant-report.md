@@ -8,12 +8,12 @@
 
 ## 1. Architecture & Local LLM Choice
 
-- **Local LLM Provider**: Zero-cost **Ollama** (`OLLAMA_BASE_URL=http://127.0.0.1:11434`, `OLLAMA_MODEL=qwen2.5:3b`) via modular `LLMProvider` ABC ([llm_provider.py](file:///d:/ClimateGuard%20AI/backend/src/assistant/llm_provider.py)).
-- **Environment Check**: `ollama` CLI (`0.33.2`) is installed on the host, while the local Ollama server was not running during sandbox verification. When Ollama is offline or times out, `AssistantService` returns an honest trilingual grounded fallback (`fallback_no_llm` / `timeout_fallback`) without pretending an AI completion was generated.
+- **Local LLM Provider**: Zero-cost **Ollama** (`OLLAMA_BASE_URL=http://127.0.0.1:11434`, `OLLAMA_MODEL=qwen3.5:9b`, `OLLAMA_TIMEOUT_SECONDS=120`, `OLLAMA_NUM_PREDICT=300`) via modular `LLMProvider` ABC ([llm_provider.py](file:///d:/ClimateGuard%20AI/backend/src/assistant/llm_provider.py)). All provider settings remain configurable via environment variables.
+- **Environment Check & Live Verification**: `ollama` CLI (`0.33.2`) with `qwen3.5:9b` (6.6 GB, `Q4_K_M`, `thinking` capability; invoked with `think: false` for lower latency) was verified live against `http://127.0.0.1:11434`. When Ollama is offline or times out, `AssistantService` returns an honest trilingual grounded fallback (`fallback_no_llm` / `timeout_fallback`) without pretending an AI completion was generated.
 - **Startup Commands**:
   ```bash
   ollama serve
-  ollama pull qwen2.5:3b
+  ollama pull qwen3.5:9b
   python -m uvicorn backend.src.api.main:app --host 127.0.0.1 --port 8000 --reload
   ```
 
@@ -50,9 +50,14 @@
   ```
   `/assistant` built at `5.66 kB` (`109 kB` First Load JS).
 
+- **Live Ollama `qwen3.5:9b` Verification**:
+  - Connectivity & availability (`/api/tags`): `available=True` for `qwen3.5:9b` (6.6 GB).
+  - Live inference (`OLLAMA_NUM_PREDICT=220`, `think=False`): English `18.67s` (`llm_ok`), Sinhala `55.63s` (`llm_ok`), Tamil `23.81s` (`llm_ok`).
+  - Fallback checks: `0.05s` timeout triggered `timeout_fallback`; unreachable port (`127.0.0.1:11439`) triggered `fallback_no_llm`.
+
 ---
 
 ## 5. Known Limitations & Future Improvements
 1. Conversations are stored in-memory in `AssistantService` (no sensitive personal data stored) and reset on backend restart.
-2. Live Ollama `qwen2.5:3b` inference was not executed inside the offline sandbox; tested via mocked `LLMProvider` and live ASGI fallback tests.
+2. **Local LLM latency & Sinhala generation**: `qwen3.5:9b` (6.6 GB) takes ~19–24s for English/Tamil and ~56s+ for Sinhala on this host (and timed out at 120s when `num_predict` was unbounded). Sinhala output can also truncate at low `OLLAMA_NUM_PREDICT` limits and occasionally exhibits minor phrasing artifacts.
 3. Future improvement: persist conversation turns in Supabase PostgreSQL with user-scoped RLS and add streaming responses.

@@ -11,6 +11,7 @@ from backend.src.assistant.llm_provider import (
     LLMProvider,
     LLMProviderTimeoutError,
     LLMProviderUnavailableError,
+    OllamaLLMProvider,
     ProviderHealth,
 )
 from backend.src.assistant.service import AssistantService
@@ -21,9 +22,9 @@ class _MockSuccessProvider(LLMProvider):
     """Deterministic mock LLM returning language-appropriate grounded replies."""
 
     def check_health(self) -> ProviderHealth:
-        return ProviderHealth("mock_ollama", "qwen2.5:3b", True, "Mock LLM ready.")
+        return ProviderHealth("mock_ollama", "qwen3.5:9b", True, "Mock LLM ready.")
 
-    def generate(self, system_prompt: str, messages: List[Dict[str, str]], timeout_seconds: float = 15.0) -> str:
+    def generate(self, system_prompt: str, messages: List[Dict[str, str]], timeout_seconds: float = 60.0) -> str:
         if "Sinhala" in system_prompt:
             return "කළු ගඟ අධ්‍යයන කලාපය සඳහා මෙය පර්යේෂණ මට්ටමේ තොරතුරු පිළිතුරකි. (Mock LLM)"
         if "Tamil" in system_prompt:
@@ -33,17 +34,17 @@ class _MockSuccessProvider(LLMProvider):
 
 class _MockUnavailableProvider(LLMProvider):
     def check_health(self) -> ProviderHealth:
-        return ProviderHealth("mock_ollama", "qwen2.5:3b", False, "Not running.")
+        return ProviderHealth("mock_ollama", "qwen3.5:9b", False, "Not running.")
 
-    def generate(self, system_prompt: str, messages: List[Dict[str, str]], timeout_seconds: float = 15.0) -> str:
+    def generate(self, system_prompt: str, messages: List[Dict[str, str]], timeout_seconds: float = 60.0) -> str:
         raise LLMProviderUnavailableError("Ollama offline")
 
 
 class _MockTimeoutProvider(LLMProvider):
     def check_health(self) -> ProviderHealth:
-        return ProviderHealth("mock_ollama", "qwen2.5:3b", True, "Ready")
+        return ProviderHealth("mock_ollama", "qwen3.5:9b", True, "Ready")
 
-    def generate(self, system_prompt: str, messages: List[Dict[str, str]], timeout_seconds: float = 15.0) -> str:
+    def generate(self, system_prompt: str, messages: List[Dict[str, str]], timeout_seconds: float = 60.0) -> str:
         raise LLMProviderTimeoutError("Timed out")
 
 
@@ -132,6 +133,25 @@ class TestMultilingualAssistant(unittest.TestCase):
         # Oversized message (> 1500 chars) -> 422
         sc_big, _, _ = _asgi_request("POST", "/api/v1/assistant/chat", json_body={"message": "a" * 1501})
         self.assertEqual(sc_big, 422)
+
+    def test_ollama_provider_env_configurability(self):
+        """OllamaLLMProvider must respect OLLAMA_BASE_URL, OLLAMA_MODEL, and OLLAMA_TIMEOUT_SECONDS."""
+        import os
+        from unittest.mock import patch
+
+        with patch.dict(
+            os.environ,
+            {
+                "OLLAMA_BASE_URL": "http://127.0.0.1:19999/",
+                "OLLAMA_MODEL": "custom-model:latest",
+                "OLLAMA_TIMEOUT_SECONDS": "42.5",
+            },
+            clear=False,
+        ):
+            provider = OllamaLLMProvider()
+            self.assertEqual(provider.base_url, "http://127.0.0.1:19999")
+            self.assertEqual(provider.model_name, "custom-model:latest")
+            self.assertEqual(provider.default_timeout_seconds, 42.5)
 
 
 if __name__ == "__main__":

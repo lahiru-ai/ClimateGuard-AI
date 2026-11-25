@@ -41,7 +41,7 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
    - `language.py`: Unicode script detection (`en`, `si`, `ta`), manual override, and conversation language consistency.
    - `safety.py`: Enforces 10 mandatory disaster-information safety rules, prompt-injection defense, DMC `117` guidance, and trilingual disclaimers.
    - `context_retriever.py`: Grounds responses in verified `WarningService`, `AssessmentService`, `HistoricalBaselinePipeline`, and `NBRO_THRESHOLDS` without inventing missing data.
-   - `llm_provider.py` & `service.py`: Modular `LLMProvider` + `OllamaLLMProvider` (`qwen2.5:3b` at `http://127.0.0.1:11434`), with honest trilingual `fallback_no_llm` / `timeout_fallback` when Ollama is unavailable.
+   - `llm_provider.py` & `service.py`: Modular `LLMProvider` + `OllamaLLMProvider` (configurable via `OLLAMA_MODEL` / `OLLAMA_BASE_URL` / `OLLAMA_TIMEOUT_SECONDS`, default `qwen3.5:9b` at `http://127.0.0.1:11434`), with honest trilingual `fallback_no_llm` / `timeout_fallback` when Ollama is unavailable.
    - FastAPI endpoints: `POST /api/v1/assistant/chat`, `GET /api/v1/assistant/health`, `GET /api/v1/assistant/suggestions`.
 9. **Official Disaster Warning Information Centre (`backend/src/services/warning_service.py`, `frontend/src/app/warning-centre/page.tsx`)**:
    - Normalized `OfficialWarningRecord` model preserving issuing authority, hazard type, original language (`en`, `si`, `ta`), original bulletin URL, validity window, and explicit status (`active`, `expired`, `withdrawn`, `unknown`).

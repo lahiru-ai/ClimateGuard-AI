@@ -1,7 +1,7 @@
 """
 ClimateGuard AI - Multilingual Assistant Service (Day 12)
 Coordinates language detection, prompt-injection defense, grounded context
-retrieval, local LLM invocation (Ollama Qwen 2.5 3B), and honest trilingual
+retrieval, local LLM invocation (Ollama, configurable via OLLAMA_MODEL), and honest trilingual
 FAQ/context fallback when the local LLM is unavailable.
 
 Conversation persistence note: Conversations are stored in-memory per

@@ -1,6 +1,6 @@
 """
 ClimateGuard AI - Modular LLM Provider Abstraction & Ollama Client (Day 12)
-Zero-cost local LLM integration using Ollama (default: qwen2.5:3b).
+Zero-cost local LLM integration using Ollama (configurable via OLLAMA_MODEL, default: qwen3.5:9b).
 Keeps provider swappable and handles unavailability/timeouts cleanly.
 """
 
@@ -41,21 +41,36 @@ class LLMProvider(ABC):
         self,
         system_prompt: str,
         messages: List[Dict[str, str]],
-        timeout_seconds: float = 15.0,
+        timeout_seconds: Optional[float] = None,
     ) -> str:
         """Generate an assistant completion given system prompt and message history."""
 
 
 class OllamaLLMProvider(LLMProvider):
-    """Local Ollama REST client (default model: qwen2.5:3b)."""
+    """Local Ollama REST client (configurable via OLLAMA_MODEL, default: qwen3.5:9b)."""
 
     def __init__(
         self,
         base_url: Optional[str] = None,
         model_name: Optional[str] = None,
+        default_timeout_seconds: Optional[float] = None,
     ):
         self.base_url = (base_url or os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")).rstrip("/")
-        self.model_name = (model_name or os.getenv("OLLAMA_MODEL", "qwen2.5:3b")).strip()
+        self.model_name = (model_name or os.getenv("OLLAMA_MODEL", "qwen3.5:9b")).strip()
+        if default_timeout_seconds is not None:
+            self.default_timeout_seconds = float(default_timeout_seconds)
+        else:
+            raw_timeout = os.getenv("OLLAMA_TIMEOUT_SECONDS", "120.0").strip()
+            try:
+                self.default_timeout_seconds = max(1.0, float(raw_timeout))
+            except ValueError:
+                self.default_timeout_seconds = 120.0
+
+        raw_num_predict = os.getenv("OLLAMA_NUM_PREDICT", "300").strip()
+        try:
+            self.num_predict = max(64, int(raw_num_predict))
+        except ValueError:
+            self.num_predict = 300
 
     def check_health(self) -> ProviderHealth:
         url = f"{self.base_url}/api/tags"
@@ -90,13 +105,17 @@ class OllamaLLMProvider(LLMProvider):
         self,
         system_prompt: str,
         messages: List[Dict[str, str]],
-        timeout_seconds: float = 15.0,
+        timeout_seconds: Optional[float] = None,
     ) -> str:
+        effective_timeout = (
+            float(timeout_seconds) if timeout_seconds is not None else self.default_timeout_seconds
+        )
         payload = {
             "model": self.model_name,
             "stream": False,
+            "think": False,
             "messages": [{"role": "system", "content": system_prompt}, *messages],
-            "options": {"temperature": 0.2},
+            "options": {"temperature": 0.2, "num_predict": self.num_predict},
         }
         req = urllib.request.Request(
             f"{self.base_url}/api/chat",
@@ -105,14 +124,14 @@ class OllamaLLMProvider(LLMProvider):
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
+            with urllib.request.urlopen(req, timeout=effective_timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 content = data.get("message", {}).get("content", "").strip()
                 if not content:
                     raise LLMProviderUnavailableError("Ollama returned an empty response.")
                 return content
         except TimeoutError as e:
-            raise LLMProviderTimeoutError(f"Ollama request timed out after {timeout_seconds}s.") from e
+            raise LLMProviderTimeoutError(f"Ollama request timed out after {effective_timeout}s.") from e
         except (urllib.error.URLError, OSError, json.JSONDecodeError) as e:
             if "timed out" in str(e).lower():
                 raise LLMProviderTimeoutError(f"Ollama request timed out: {e}") from e

@@ -8,7 +8,7 @@
 
 - **Flood & Landslide Risk Assessment**: Evaluates catchment rainfall, slope steepness, elevation, and soil saturation against official NBRO and Irrigation Department thresholds.
 - **Strict Data Lineage & Provenance**: Enforces a 4-tier data classification (Measured, Remote Estimate, Model Prediction, Official Advisory) with SHA-256 audit hashes to prevent fabricated data.
-- **Trilingual AI Assistant**: Powered by local Ollama (Qwen 2.5 3B) supporting **Sinhala (සිංහල)**, **Tamil (தமிழ்)**, and **English**.
+- **Trilingual AI Assistant**: Powered by local Ollama (configurable via `OLLAMA_MODEL`, default `qwen3.5:9b`) supporting **Sinhala (සිංහල)**, **Tamil (தமிழ்)**, and **English**.
 - **Official Disaster Warning Information Centre**: Displays government-verified advisories from the Disaster Management Centre (DMC) and National Building Research Organisation (NBRO).
 - **Interactive GIS Map**: Interactive Leaflet interface featuring basin boundaries, river gauge stations, and risk choropleths.
 
@@ -20,7 +20,7 @@
 - Python 3.10+
 - Node.js 18+ (Node 20+ recommended)
 - Git
-- Optional for local AI assistant: [Ollama](https://ollama.com/) with `ollama run qwen2.5:3b`
+- Optional for local AI assistant: [Ollama](https://ollama.com/) with `OLLAMA_MODEL=qwen3.5:9b` (or any installed Ollama model)
 
 ### Setup Instructions
 
@@ -41,11 +41,12 @@
    python -m pytest tests
    ```
 
-3. **Local LLM Setup (Ollama + Qwen 2.5 3B for Multilingual Assistant)**:
+3. **Local LLM Setup (Ollama for Multilingual Assistant)**:
    ```bash
    # Install Ollama from https://ollama.com/
    ollama serve
-   ollama pull qwen2.5:3b
+   ollama pull qwen3.5:9b
+   # Configure OLLAMA_BASE_URL, OLLAMA_MODEL, and OLLAMA_TIMEOUT_SECONDS in .env
    ```
    *(If Ollama is offline, the assistant automatically uses a grounded, verified-context FAQ fallback without fabricating AI completions.)*
 
