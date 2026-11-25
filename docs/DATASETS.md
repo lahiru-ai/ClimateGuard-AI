@@ -59,3 +59,45 @@
 - **License**: CC BY-IGO
 - **Tier**: `remote_estimate`
 - **Current Day 1 Status**: `data/geo/kalu_ganga_basin.geojson` currently holds an approximate schematic AOI polygon (`is_verified_watershed=false`), NOT an official watershed boundary.
+
+---
+
+## Historical Rainfall & Disaster Record Sources (Day 3 Investigation)
+
+### 6. CHIRPS (Climate Hazards Group InfraRed Precipitation with Station Data)
+- **Provider**: Climate Hazards Center (CHC), UC Santa Barbara (`https://chc.ucsb.edu/`)
+- **Historical Coverage**: 1981 to near-present (CHIRPS v3: 60°N–60°S land; v2: 50°N–50°S)
+- **Spatial / Temporal Resolution**: $0.05^\circ \times 0.05^\circ$ (~5 km), Daily / Pentad / Dekad / Monthly
+- **Units**: `mm/day` (or `mm/timestep`)
+- **License & Attribution**: Public Domain / CC0; cite Funk et al. (2015)
+- **Registration**: None required for direct UCSB CHC HTTP/AWS S3 downloads; Google Earth Engine requires free account.
+- **Limitations**: Daily temporal resolution cannot resolve sub-daily flash-flood or 1-hour NBRO landslide intensity spikes; gauge sparsity in upper Kalu Ganga hills increases uncertainty.
+- **Workspace Status**: Not yet downloaded locally.
+
+### 7. NASA GPM IMERG (V07)
+- **Provider**: NASA GES DISC / Precipitation Processing System (`https://gpm.nasa.gov/`)
+- **Historical Coverage**: June 2000 to present (TRMM-era extension back to Jan 1998)
+- **Spatial / Temporal Resolution**: $0.1^\circ \times 0.1^\circ$ (~10 km), Half-hourly, Daily, Monthly (Early ~4h, Late ~14h, Final ~3.5 months)
+- **Units**: `mm/hr` (half-hourly rate) or `mm/day`
+- **License & Attribution**: Open / Public Domain (NASA Earth Science Data Policy); citation required.
+- **Registration**: Free **NASA Earthdata Login** (`https://urs.earthdata.nasa.gov/`) required.
+- **Limitations**: Satellite retrievals can underestimate orographic rainfall in steep terrain like Ratnapura/Sinharaja.
+- **Workspace Status**: Not yet downloaded locally.
+
+### 8. Open-Meteo Historical Weather API (ERA5 / ERA5-Land)
+- **Provider**: Open-Meteo / Copernicus ECMWF Reanalysis (`https://archive-api.open-meteo.com/v1/archive`)
+- **Historical Coverage**: 1940 to 5 days prior to present
+- **Spatial / Temporal Resolution**: ~9–25 km (ERA5-Land / ERA5), Hourly & Daily
+- **Units**: `mm`
+- **License & Attribution**: CC-BY 4.0 (*Weather data by Open-Meteo.com*)
+- **Registration**: None required for non-commercial research.
+- **Limitations**: Reanalysis grid cells smooth localized convective storm peaks.
+- **Workspace Status**: Not yet downloaded locally.
+
+### 9. Sri Lanka Historical Disaster Records (DMC / DesInventar / NBRO / Irrigation Dept)
+- **Sources**:
+  - **DMC / UNDP DesInventar Sri Lanka** (`https://www.desinventar.lk/`): Historical disaster impacts (1974–present) by District, DSD, date, and hazard type.
+  - **NBRO** (`https://www.nbro.gov.lk/`): Slope-failure archives and DSD/GN hazard zonation maps.
+  - **Department of Irrigation** (`https://irrigation.gov.lk/`): River gauge water-level logs and flood inundation maps for Kalu Ganga.
+- **Limitations**: Public portals are often HTML/PDF situation reports rather than standardized machine-readable hourly tables; missing entries represent *unrecorded/unknown* status and must **never** be treated as confirmed negative ("no-disaster") events.
+- **Workspace Status**: No local historical disaster files exist in `data/historical/`.

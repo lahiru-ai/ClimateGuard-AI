@@ -13,7 +13,12 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
    - `spatial_processor.py`: Reproducible DEM inspection, CRS & NoData validation, polygon clipping, Horn (1981) 3×3 slope (degrees) and aspect (azimuth), and Topographic Wetness Index ($\text{TWI} = \ln(a / \tan\beta)$) requiring explicit flow accumulation input.
    - Supports Rasterio/GeoTIFF in Python 3.11/3.12 GIS environments and ESRI ASCII Grid (`.asc`) + JSON sidecar metadata via NumPy.
    - Day 2 verified Copernicus DEM GLO-30 tile coverage (`N06E079`, `N06E080`); real GeoTIFF rasters remain to be downloaded via Copernicus Data Space Ecosystem.
-3. **Flood Risk Assessment Engine**:
+3. **Feature Engineering & Historical Baseline (`backend/src/features/`, `backend/src/data/historical_baseline.py`)**:
+   - `feature_schema.py`: Documented feature schema registry (`FEATURE_SCHEMA_REGISTRY`), 5 provenance labels (`observed`, `satellite_estimated`, `model_estimated`, `historical_event_record`, `synthetic_test_data`), and strict structural separation between `FeatureVector` (model inputs) and `HistoricalEventRecord` (labels).
+   - `data_quality.py`: Timestamp normalization (`+05:30`), unit conversion (`mm`), physical bounds checks, duplicate detection, resolution consistency, and `assert_no_feature_leakage` temporal/field safeguards.
+   - `feature_engineer.py`: Strictly causal rolling rainfall windows (`1h`, `3h`, `6h`, `24h`, `72h`), 7-day Antecedent Precipitation Index (`api_7d_mm`), and gated `twi` (populated only when valid slope and positive flow accumulation exist).
+   - `historical_baseline.py`: Reproducible historical rainfall and disaster-record ingestion structure (`BaselineManifest`), never inventing records or converting missing archives into negative events.
+4. **Flood Risk Assessment Engine**:
    - Hydrological accumulation proxy modeling upstream-to-downstream (Day 4).
    - River gauge threshold comparison (Minor, Major, Critical).
 4. **Landslide Risk Assessment Engine**:
