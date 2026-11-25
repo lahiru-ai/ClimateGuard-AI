@@ -29,9 +29,10 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
    - `ModelEvaluator`: Binary classification & event-detection metrics (`confusion_matrix`, `precision`, `recall`, `f1_score`, `specificity`, `balanced_accuracy`, `false_alarm_rate`, `missed_event_rate`, `detection_lead_time_hours`), gating probabilistic metrics (`NOT_APPLICABLE`) until calibrated probabilities exist.
    - `ValidationSplitter`: Chronological, rolling-origin, event-grouped, and spatial-holdout splitters preventing leakage.
    - `UncertaintyReporter`: Structured uncertainty reports separating evidence quality, model uncertainty, prediction probability status, operational warning status, and 7 evaluation dimensions; plus cross-engine consistency checks across flood and landslide outputs.
-6. **FastAPI Backend**:
-   - Modular REST API servicing spatial layers, risk evaluations, and advisory feeds (Day 7).
-   - Note: Recommended runtime is **Python 3.11 or 3.12** for full C-extension compatibility (`pydantic-core`, `geopandas`, `rasterio`).
+7. **FastAPI Core Backend (`backend/src/api/`, `backend/src/services/assessment_service.py`)**:
+   - `main.py`: FastAPI entry point with OpenAPI (`/docs`, `/redoc`), environment-driven CORS (`config.py`), and safe exception handlers (never exposing stack traces).
+   - `schemas.py`: Strict Pydantic v2 request/response models (`extra="forbid"`, coordinate/unit/numeric-bound validation, preventing client-side spoofing of server verification flags).
+   - `v1/routes.py` & `assessment_service.py`: Thin routes delegating to `AssessmentService` (`/api/v1/health`, `/api/v1/info`, `/api/v1/assessments/flood`, `/api/v1/assessments/landslide`, `/api/v1/assessments/combined`, `/api/v1/data/availability`).
 7. **Interactive GIS Dashboard**:
    - Leaflet + OpenStreetMap client with layer toggling, risk choropleths, and gauge status (Days 8–9).
 8. **Multilingual AI Assistant**:
