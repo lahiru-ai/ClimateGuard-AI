@@ -22,9 +22,9 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
    - `FloodRiskEngine`: Explainable, confidence-aware flood risk prototype evaluating 4 separate indicators (`rainfall_intensity`, `accumulated_rainfall`, `terrain_drainage_context`, `historical_flood_evidence`) with configurable `ProvisionalFloodWeights` (`PROVISIONAL_RESEARCH_ASSUMPTION`).
    - Runs in reduced-capability mode when real DEM or verified river geometry is absent, and strictly distinguishes `EvidenceQuality` (`Insufficient`, `Low`, `Moderate`, `High`) from flood probability.
    - Internal prototype categories (`Insufficient Data`, `Low`, `Moderate`, `Elevated`, `High`) with `is_official_warning=False` and mandatory disclaimer.
-4. **Landslide Risk Assessment Engine**:
-   - Integration of NBRO reference rainfall criteria (`>=75 mm/24h`, `>=100 mm/24h`, `>=150 mm/24h` or `>=75 mm/1h`) as **informational threshold indicators only**.
-   - Combined slope susceptibility and multi-depth antecedent soil moisture index (Day 5).
+5. **Landslide Risk Assessment Engine (`backend/src/models/landslide_risk_engine.py`)**:
+   - `LandslideRiskEngine`: Explainable, confidence-aware landslide risk prototype evaluating 6 separate indicators (`rainfall_intensity`, `antecedent_rainfall_wetness`, `slope_and_terrain`, `soil_and_geological_context`, `land_cover_context`, `historical_landslide_evidence`) with configurable `ProvisionalLandslideWeights`.
+   - Includes separate informational `NBROReferenceCheck` (`is_official_warning=False`), reduced-capability mode when DEM/soil/geology/land-cover are absent, and strict separation of `EvidenceQuality` from landslide probability.
 5. **Model Evaluation & Uncertainty Reporting**:
    - Quantified prediction intervals and explicit confidence metrics (Day 6).
    - Zero fabricated accuracy claims; explicit separation of measured vs remote estimate vs model prediction vs official advisory data.

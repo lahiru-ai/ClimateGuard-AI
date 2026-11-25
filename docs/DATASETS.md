@@ -107,3 +107,27 @@
 ## Day 4 Flood Risk Engine Provenance Note
 - The Day 4 `FloodRiskEngine` consumes `FeatureVector` (rainfall/terrain) and `HistoricalEventRecord` (verified prior flood records only) without introducing any external unverified dataset.
 - All provisional reference scales (`intensity_1h_ref_mm=50.0`, `intensity_3h_ref_mm=90.0`, `accum_24h_ref_mm=150.0`, `accum_72h_ref_mm=250.0`, `api_7d_ref_mm=200.0`) and indicator weights (`0.30 / 0.40 / 0.20 / 0.10`) are **uncalibrated provisional research assumptions**—not official Irrigation Department flood thresholds or NBRO landslide criteria.
+
+---
+
+## Landslide-Relevant Datasets (Day 5 Investigation)
+
+### 10. ISRIC SoilGrids 250m (v2.0)
+- **Provider**: ISRIC — World Soil Information (`https://soilgrids.org/`)
+- **Spatial / Temporal**: 250 m global grid; static soil property predictions (clay, sand, silt, bulk density, depth to bedrock)
+- **License**: CC-BY 4.0
+- **Access**: REST API (fair-use ~5 calls/min) or WebDAV/VRT tiles
+- **Limitations**: Macro-scale digital soil mapping; ISRIC explicitly advises against local slope/farm-level decisions without ground-truthing. *Not yet downloaded locally.*
+
+### 11. Geological Survey and Mines Bureau (GSMB) Sri Lanka Maps
+- **Provider**: GSMB Sri Lanka (`https://www.gsmb.gov.lk/`)
+- **Coverage**: 1:100,000 Sheet 16 (Colombo–Ratnapura) & 1:250,000 South-West Quadrant; Highland Complex (charnockites, garnet-sillimanite gneisses/khondalites, quartzites, marbles)
+- **License / Access**: Physical/digital purchase via GSMB Cartography Unit (not an open public vector download)
+- **Limitations**: Not freely downloadable via open API. *Not locally available in workspace.*
+
+### 12. ESA WorldCover 10m (v100 / v200)
+- **Provider**: European Space Agency (`https://esa-worldcover.org/`)
+- **Spatial / Temporal**: 10 m global grid; annual baseline years 2020 (v100) and 2021 (v200), 11 UN-FAO land-cover classes
+- **License**: CC-BY 4.0
+- **Access**: AWS Open Data COGs, Google Earth Engine, Zenodo (`10.5281/zenodo.7254221`)
+- **Limitations**: 2020 vs 2021 algorithm differences complicate change detection; 10m grid may miss recent small road-cut clearings. *Not yet downloaded locally.*
