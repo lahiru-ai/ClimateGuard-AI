@@ -41,7 +41,20 @@
    python -m pytest tests
    ```
 
-3. **Frontend Setup**:
+3. **Local LLM Setup (Ollama + Qwen 2.5 3B for Multilingual Assistant)**:
+   ```bash
+   # Install Ollama from https://ollama.com/
+   ollama serve
+   ollama pull qwen2.5:3b
+   ```
+   *(If Ollama is offline, the assistant automatically uses a grounded, verified-context FAQ fallback without fabricating AI completions.)*
+
+4. **Run FastAPI Backend** (from repository root):
+   ```bash
+   python -m uvicorn backend.src.api.main:app --host 127.0.0.1 --port 8000 --reload
+   ```
+
+5. **Frontend Setup**:
    ```bash
    cd frontend
    copy .env.example .env.local

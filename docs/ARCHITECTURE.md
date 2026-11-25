@@ -37,8 +37,12 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
    - Next.js 15 App Router, TypeScript, Tailwind CSS, Lucide icons, and Leaflet / React Leaflet (`ssr: false` dynamic import).
    - `src/lib/types.ts` & `src/lib/api-client.ts`: Strictly typed Fetch client using `NEXT_PUBLIC_API_BASE_URL` for `/health`, `/info`, `/data/availability`, `/gis/study-area`, `/assessments/flood`, `/assessments/landslide`, and `/assessments/combined`.
    - `src/components/LeafletRiskMap.tsx` & `src/app/risk-map/page.tsx`: Interactive OpenStreetMap basemap with zoom/pan/fullscreen/zoom-to-study-area, dashed unverified AOI GeoJSON polygon, unverified reference markers, honest disabled layer controls (River Network, DEM Elevation, Slope), neutral map legend, and single-point flood/landslide assessment panel.
-8. **Multilingual AI Assistant**:
-   - Local Ollama LLM (Qwen 2.5 3B) providing localized conversational intelligence in Sinhala, Tamil, and English (Day 12).
+8. **Multilingual AI Assistant (`backend/src/assistant/`, `frontend/src/app/assistant/page.tsx`)**:
+   - `language.py`: Unicode script detection (`en`, `si`, `ta`), manual override, and conversation language consistency.
+   - `safety.py`: Enforces 10 mandatory disaster-information safety rules, prompt-injection defense, DMC `117` guidance, and trilingual disclaimers.
+   - `context_retriever.py`: Grounds responses in verified `WarningService`, `AssessmentService`, `HistoricalBaselinePipeline`, and `NBRO_THRESHOLDS` without inventing missing data.
+   - `llm_provider.py` & `service.py`: Modular `LLMProvider` + `OllamaLLMProvider` (`qwen2.5:3b` at `http://127.0.0.1:11434`), with honest trilingual `fallback_no_llm` / `timeout_fallback` when Ollama is unavailable.
+   - FastAPI endpoints: `POST /api/v1/assistant/chat`, `GET /api/v1/assistant/health`, `GET /api/v1/assistant/suggestions`.
 9. **Official Disaster Warning Information Centre (`backend/src/services/warning_service.py`, `frontend/src/app/warning-centre/page.tsx`)**:
    - Normalized `OfficialWarningRecord` model preserving issuing authority, hazard type, original language (`en`, `si`, `ta`), original bulletin URL, validity window, and explicit status (`active`, `expired`, `withdrawn`, `unknown`).
    - FastAPI endpoints: `GET /api/v1/warnings`, `GET /api/v1/warnings/summary`, `GET /api/v1/warnings/sources`, `GET /api/v1/warnings/{warning_id}`.

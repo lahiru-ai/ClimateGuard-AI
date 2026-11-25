@@ -45,10 +45,8 @@ const NAV_ITEMS: NavItem[] = [
   { label: "About ClimateGuard AI", href: "/about", icon: Info },
   {
     label: "AI Assistant",
-    href: "#",
+    href: "/assistant",
     icon: Bot,
-    disabled: true,
-    badge: "Coming Soon",
   },
 ];
 
