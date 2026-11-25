@@ -101,3 +101,9 @@
   - **Department of Irrigation** (`https://irrigation.gov.lk/`): River gauge water-level logs and flood inundation maps for Kalu Ganga.
 - **Limitations**: Public portals are often HTML/PDF situation reports rather than standardized machine-readable hourly tables; missing entries represent *unrecorded/unknown* status and must **never** be treated as confirmed negative ("no-disaster") events.
 - **Workspace Status**: No local historical disaster files exist in `data/historical/`.
+
+---
+
+## Day 4 Flood Risk Engine Provenance Note
+- The Day 4 `FloodRiskEngine` consumes `FeatureVector` (rainfall/terrain) and `HistoricalEventRecord` (verified prior flood records only) without introducing any external unverified dataset.
+- All provisional reference scales (`intensity_1h_ref_mm=50.0`, `intensity_3h_ref_mm=90.0`, `accum_24h_ref_mm=150.0`, `accum_72h_ref_mm=250.0`, `api_7d_ref_mm=200.0`) and indicator weights (`0.30 / 0.40 / 0.20 / 0.10`) are **uncalibrated provisional research assumptions**—not official Irrigation Department flood thresholds or NBRO landslide criteria.
