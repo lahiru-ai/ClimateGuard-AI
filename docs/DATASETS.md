@@ -152,3 +152,11 @@
 - **Department of Meteorology (`https://meteo.gov.lk/`, `https://was.meteo.gov.lk/`)**: CAP 1.2 XML/RSS feeds (`/cap/rss.xml`, `/cap/{lang}/rss.xml`), read-only JSON endpoint (`/api/warnings?lang={lang}`), and PDFs (`en`/`si`/`ta`).
 - **NBRO (`https://www.nbro.gov.lk/`)**: District/DSD landslide early-warning PDFs via NBRO & DMC portals (`en`/`si`/`ta`).
 - **Current Workspace Status**: `0` verified bulletins stored locally; `GET /api/v1/warnings` returns `[]` honestly until verified bulletins are ingested.
+
+---
+
+## Day 11 Official API Connector Investigation (`was.meteo.gov.lk`)
+- **Department of Meteorology Weather Advisory System (WAS)**: `https://was.meteo.gov.lk/api` (`https://was.meteo.gov.lk/api-docs`).
+- **Endpoints**: `GET /api/warnings?lang={en|si|ta}` and `GET /api/warnings/changes`.
+- **Authentication & Rate Limit**: Backend-only `X-API-Key` header (`METEO_WAS_API_KEY` env var); documented rate limit `120 requests / 60 seconds`; timestamps in `UTC+05:30`.
+- **Error Policy**: Missing keys or 401/5xx/network errors raise `MeteoAPIError` and are never treated as evidence that no warnings exist.

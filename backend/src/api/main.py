@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 
 from backend.src.api.config import load_api_settings
 from backend.src.api.v1.routes import router as v1_router
+from backend.src.api.v1.notifications_routes import router as notifications_router
 from backend.src.data.open_meteo_collector import COLOMBO_TZ
 from backend.src.features.data_quality import DataQualityError
 
@@ -37,8 +38,8 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_allowed_origins,
         allow_credentials=False,
-        allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "Accept"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+        allow_headers=["Content-Type", "Accept", "X-User-Id"],
     )
 
     @app.exception_handler(DataQualityError)
@@ -91,6 +92,7 @@ def create_app() -> FastAPI:
         )
 
     app.include_router(v1_router)
+    app.include_router(notifications_router)
     return app
 
 

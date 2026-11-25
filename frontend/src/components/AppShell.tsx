@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Activity,
+  Bell,
   BellRing,
   Bot,
   CloudRain,
@@ -39,6 +40,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Landslide Assessment", href: "/landslide-assessment", icon: Mountain },
   { label: "Rainfall Analytics", href: "/rainfall-analytics", icon: CloudRain },
   { label: "Warning Centre", href: "/warning-centre", icon: BellRing },
+  { label: "Notifications", href: "/notifications", icon: Bell },
   { label: "Data Sources", href: "/data-sources", icon: Database },
   { label: "About ClimateGuard AI", href: "/about", icon: Info },
   {

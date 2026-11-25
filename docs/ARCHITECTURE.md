@@ -43,5 +43,7 @@ ClimateGuard AI is an AI-powered disaster risk intelligence platform for Sri Lan
    - Normalized `OfficialWarningRecord` model preserving issuing authority, hazard type, original language (`en`, `si`, `ta`), original bulletin URL, validity window, and explicit status (`active`, `expired`, `withdrawn`, `unknown`).
    - FastAPI endpoints: `GET /api/v1/warnings`, `GET /api/v1/warnings/summary`, `GET /api/v1/warnings/sources`, `GET /api/v1/warnings/{warning_id}`.
    - Frontend `/warning-centre` with status overview counts, hazard/authority/district/status filters, DMC `117` hotline, and strict separation from ClimateGuard AI prototype assessments.
-10. **Notification Interface**:
-    - Threshold-based informational alert simulation for community preparedness (Day 11).
+10. **Notification Interface & Alert Delivery Foundation (`backend/src/notifications/`, `frontend/src/app/notifications/page.tsx`)**:
+    - `models.py` & `service.py`: Separates notification generation (strictly from verified `OfficialWarningRecord`s; blocks prototype assessments and synthetic fixtures) from channel delivery (`InAppDeliveryAdapter`, `EmailDeliveryAdapter`, `WebPushDeliveryAdapter`, `WhatsAppDeliveryAdapter`), with SHA-256 idempotency keys and explicit opt-in preferences.
+    - `meteo_connector.py`: Backend-only connector for `https://was.meteo.gov.lk/api` (`X-API-Key` via `METEO_WAS_API_KEY` env var, rate-limited `>=60s`).
+    - `notifications_routes.py`: User-scoped endpoints (`/api/v1/notifications`, `/unread-count`, `/{id}/read`, `/notification-preferences`, `/notification-subscriptions`) guarded by `X-User-Id`.
