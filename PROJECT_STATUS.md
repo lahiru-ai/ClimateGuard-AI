@@ -1,13 +1,13 @@
 # ClimateGuard AI — Project Status
 
-**Last Updated**: 2026-11-25T19:46:00+05:30  
-**Current Phase**: Day 12 — Multilingual AI Assistant Completed (Awaiting Approval for Day 13)
+**Last Updated**: 2026-11-26T20:15:00+05:30  
+**Current Phase**: Day 14 of 14 — **COMPLETE** (Research & Demonstration Prototype)
 
 ## Module Status
 
 | Module / Day | Status | Notes |
 |---|---|---|
-| **Day 1–11: Core, GIS, Engines, Evaluation, FastAPI, Next.js, Leaflet, Warning Centre, Notifications** | **COMPLETE** | 85 backend tests + frontend build passed (`8f99c11`). |
-| **Day 12: Multilingual AI Assistant** | **COMPLETE** | Implemented `backend/src/assistant/` (`language.py`, `safety.py`, `context_retriever.py`, `llm_provider.py`, `service.py`), `/api/v1/assistant/*` routes, and `/assistant` trilingual chat UI (`en`, `si`, `ta`). **90/90 backend tests**, `typecheck`, `lint`, and `next build` all passed. |
-| **Day 13: End-to-End Integration & Automated QA** | **PENDING APPROVAL** | Awaits user approval to proceed. |
-| **Day 14: Deployment & Release Hardening** | **PENDING** | Scheduled per [docs/ROADMAP.md](docs/ROADMAP.md). |
+| **Day 1–11: Core, GIS, Engines, Evaluation, FastAPI, Next.js, Leaflet, Warning Centre, Notifications** | **COMPLETE** | Provenance catalog, Open-Meteo collector, DEM/TWI/slope pipeline, flood & landslide engines, evaluation/uncertainty reporting, FastAPI REST API, Next.js + Leaflet GIS dashboard, Official Warning Centre, and Notification inbox/preferences. |
+| **Day 12: Multilingual AI Assistant** | **COMPLETE** | `backend/src/assistant/` (`language.py`, `safety.py`, `context_retriever.py`, `llm_provider.py`, `service.py`), `/api/v1/assistant/*`, and `/assistant` trilingual UI (`en`, `si`, `ta`). |
+| **Day 13: Integration Testing & Safety Remediation** | **COMPLETE** | Verified live Ollama `qwen3.5:9b`, cold/warm benchmarks, EN/SI/TA safety templates, disabled SI/TA LLM supporting notes on safety-critical topics (`safety_template_only`), and verified all 9 routes in a real browser (`0` console/404 errors). |
+| **Day 14: Final Deployment, Security Hardening & Project Completion** | **COMPLETE** | Production hardening (`CG_ENV=production` disables `/docs`/`/redoc`/`/openapi.json` and blocks `X-User-Id` demo auth with `403`), zero-cost Vercel + Render/Docker configs ([docs/DEPLOYMENT.md](file:///d:/ClimateGuard%20AI/docs/DEPLOYMENT.md)), **98/98 backend tests**, `tsc --noEmit`, `next lint`, and `next build` passed. |

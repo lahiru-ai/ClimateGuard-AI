@@ -4,6 +4,7 @@ Enforces user-scoped authorization via X-User-Id (temporary development identity
 guard until JWT/Supabase Auth is integrated; prevents cross-user data access).
 """
 
+import os
 import re
 from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
@@ -22,9 +23,16 @@ async def get_authenticated_user(
 ) -> str:
     """
     Temporary development-only user identity guard.
-    Requires X-User-Id header; returns 401 Unauthorized if missing or invalid.
-    Prevents cross-user access to notifications, preferences, and subscriptions.
+    Disabled in production (CG_ENV=production) until proper JWT/Supabase Auth is integrated.
     """
+    if os.getenv("CG_ENV", "development").strip().lower() == "production":
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                "Notification user data is restricted in production until proper authentication "
+                "is configured. X-User-Id is a development-only demonstration header."
+            ),
+        )
     if not x_user_id or not _USER_ID_RE.match(x_user_id.strip()):
         raise HTTPException(
             status_code=401,

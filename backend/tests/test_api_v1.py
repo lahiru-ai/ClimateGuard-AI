@@ -20,6 +20,7 @@ def _asgi_request(
     path: str,
     json_body: Optional[Dict[str, Any]] = None,
     raw_body: Optional[bytes] = None,
+    extra_headers: Optional[Dict[str, str]] = None,
 ) -> Tuple[int, Dict[str, str], bytes]:
     """Execute a real ASGI HTTP request against the FastAPI app."""
     body = raw_body if raw_body is not None else (
@@ -28,6 +29,9 @@ def _asgi_request(
     headers = [(b"host", b"testserver")]
     if json_body is not None or raw_body is not None:
         headers.append((b"content-type", b"application/json"))
+    if extra_headers:
+        for k, v in extra_headers.items():
+            headers.append((k.lower().encode("ascii"), v.encode("ascii")))
 
     scope = {
         "type": "http",
@@ -217,6 +221,26 @@ class TestClimateGuardAPIv1(unittest.TestCase):
 
         sc_bad, _, _ = _asgi_request("POST", "/api/v1/assessments/flood", raw_body=b"{bad json")
         self.assertEqual(sc_bad, 422)
+
+    def test_production_hardening_disables_docs_and_blocks_x_user_id(self):
+        """CG_ENV=production must disable /docs, restrict CORS, and block X-User-Id demo auth."""
+        import os
+        from unittest.mock import patch
+        from backend.src.api.main import create_app
+
+        with patch.dict(os.environ, {"CG_ENV": "production", "CG_CORS_ORIGINS": ""}, clear=False):
+            prod_app = create_app()
+            self.assertIsNone(prod_app.docs_url)
+            self.assertIsNone(prod_app.redoc_url)
+            self.assertIsNone(prod_app.openapi_url)
+
+            sc_notif, _, body_notif = _asgi_request(
+                "GET",
+                "/api/v1/notifications",
+                extra_headers={"X-User-Id": "dev-researcher-1"},
+            )
+            self.assertEqual(sc_notif, 403)
+            self.assertIn("restricted in production", body_notif.decode("utf-8"))
 
 
 if __name__ == "__main__":

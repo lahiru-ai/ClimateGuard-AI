@@ -1,0 +1,20 @@
+# ClimateGuard AI — Zero-Cost Render Blueprint (Backend API)
+# Deploy frontend separately on Vercel (Root Directory: frontend) with NEXT_PUBLIC_API_BASE_URL.
+# Note: Free-tier web services sleep on inactivity (~30-60s cold start).
+# Local Ollama (qwen3.5:9b) is NOT exposed publicly; cloud assistant falls back to verified FAQ/templates.
+services:
+  - type: web
+    name: climateguard-ai-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: CG_ENV
+        value: production
+      - key: CG_APP_NAME
+        value: ClimateGuard AI Research API
+      - key: CG_CORS_ORIGINS
+        sync: false
+      - key: METEO_WAS_API_KEY
+        sync: false

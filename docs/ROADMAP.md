@@ -14,5 +14,5 @@
 | **Day 10** | **Official Warning Information Centre** | Verified NBRO / DMC bulletin feed, alert level badges, official disclaimer display | Pending |
 | **Day 11** | **Notification Interface** | Alert threshold triggers, simulated SMS/WhatsApp alert dispatch, siren status | Pending |
 | **Day 12** | **Multilingual AI Assistant** | Local Ollama integration (configurable via `OLLAMA_MODEL`), prompt templates (SI/TA/EN), advisory RAG | Complete |
-| **Day 13** | **End-to-End Integration & E2E Testing** | Integration tests, cross-tier validation, pipeline stress tests | Pending |
-| **Day 14** | **Deployment & Release Hardening** | Vercel frontend config, backend container config, User guide & Architecture sign-off | Pending |
+| **Day 13** | **End-to-End Integration & E2E Testing** | Integration tests, safety remediation, SI/TA template-only guard, 9-route browser QA | Complete |
+| **Day 14** | **Deployment & Release Hardening** | Vercel + Render/Docker zero-cost configs, `CG_ENV=production` security hardening, Deployment & Completion docs | Complete |

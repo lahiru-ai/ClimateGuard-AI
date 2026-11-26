@@ -22,6 +22,8 @@ def create_app() -> FastAPI:
     """Create and configure the ClimateGuard AI FastAPI application."""
     settings = load_api_settings()
 
+    is_prod = settings.environment == "production"
+
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
@@ -30,17 +32,18 @@ def create_app() -> FastAPI:
             "selected areas of the Kalu Ganga basin, Sri Lanka. "
             "NOT an official public warning service."
         ),
-        docs_url="/docs",
-        redoc_url="/redoc",
-        openapi_url="/openapi.json",
+        docs_url=None if is_prod else "/docs",
+        redoc_url=None if is_prod else "/redoc",
+        openapi_url=None if is_prod else "/openapi.json",
     )
 
+    allow_headers = ["Content-Type", "Accept"] if is_prod else ["Content-Type", "Accept", "X-User-Id"]
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_allowed_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-        allow_headers=["Content-Type", "Accept", "X-User-Id"],
+        allow_headers=allow_headers,
     )
 
     @app.exception_handler(DataQualityError)
