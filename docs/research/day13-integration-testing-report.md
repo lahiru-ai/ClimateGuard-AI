@@ -109,3 +109,34 @@ Because of these model-level translation errors, **reviewed predefined EN/SI/TA 
 - **Routes Checked**: `/`, `/flood-assessment`, `/landslide-assessment`, `/risk-map`, `/warning-centre`, `/notifications`, `/assistant`, `/data-sources`, `/about`.
 - **Observed Results**: All 9 routes returned HTTP 200 SSR HTML with expected headings, forms, language selector (`Auto-detect`, `English`, `සිංහල`, `தமிழ்`), 6 suggested prompts, and prototype notices (after an initial HTTP 500 on `/` caused by a pre-existing `next dev` server on `:3000` sharing `.next/` with `npm run build`). Because that pre-existing `:3000` process held stale asset hashes, `/_next/static/css/app/layout.css` and `main-app.js` returned 404 during the smoke test (leaving pages unstyled/unhydrated and API polling stuck on `"Checking API..."`); a pre-existing backend process on `:8000` also lacked the Day 12+ `/api/v1/assistant/health` route. Restarting both servers cleanly from the current commit resolves this.
 - **Known Security Limitations**: Notification user isolation currently uses the temporary development-only `X-User-Id` header (must not be exposed as production authentication). No credentials or `.env` files are committed.
+
+---
+
+## 8. Final Day 13 Verification (Post-`7b62723`)
+
+### Task 1: Sinhala & Tamil Safety-Critical Restriction
+- **Change**: In [`service.py`](file:///d:/ClimateGuard%20AI/backend/src/assistant/service.py), generated LLM supporting notes are now **temporarily disabled** for Sinhala (`si`) and Tamil (`ta`) across all five safety-critical topics (`heavy_rainfall`, `flood_evacuation`, `landslide_warning`, `official_warning_interpretation`, `emergency_contacts`).
+- **Behaviour**: Requests in `si`/`ta` on those topics return `provider_status="safety_template_only"` directly from `REVIEWED_SAFETY_GUIDANCE` + `DISCLAIMERS_BY_LANG` + verified local warning count, without calling the LLM (`0` LLM calls verified via `_SpyProvider`). English safety-critical topics continue using the reviewed template + validated supporting note (`llm_ok` or `safety_template_fallback`).
+- **Tests**: Added `test_all_five_safety_topics_en_si_ta_and_si_ta_llm_disabled` in [`test_assistant.py`](file:///d:/ClimateGuard%20AI/backend/tests/test_assistant.py) covering all 5 topics across EN, SI, and TA.
+
+### Task 2: Clean Server Startup & Port Investigation
+- **Port Investigation**: `3000` was occupied by an unrelated Portfolio Next.js process (`PID 26284`, `C:\Users\lahir\OneDrive\Desktop\Portfolio\...`) and left untouched; ports `8000` and `3001` were free.
+- **Clean Startup**: Built `frontend/.next` cleanly (`npm --prefix frontend run build`) prior to starting `uvicorn backend.src.api.main:app --host 127.0.0.1 --port 8000` and `next start "d:\ClimateGuard AI\frontend" -p 3001` (with `http://localhost:3001` added to `CG_CORS_ORIGINS` in `.env` / `.env.example`).
+
+### Task 3: Real Browser Verification (`http://localhost:3001` $\leftrightarrow$ `http://127.0.0.1:8000`)
+- **Asset & Console Health**: **0** browser console/runtime errors and **0** HTTP 404/error responses across HTML, CSS (`_next/static/css/271203ac77da650b.css`), JS chunks, and backend API calls across all 9 routes (`/`, `/flood-assessment`, `/landslide-assessment`, `/risk-map`, `/warning-centre`, `/notifications`, `/assistant`, `/data-sources`, `/about`).
+- **API Connectivity**: Status indicator transitioned cleanly from `Checking API...` to **`API Connected`** and **`API v0.7.0-prototype`**.
+- **Interactive Flows Verified**:
+  - `/flood-assessment` & `/landslide-assessment`: Forms rendered and submitted real API assessments (`Insufficient Data` on empty rainfall; `High` risk, `0.929` uncalibrated index on manual `35/75/160/250` mm input).
+  - `/risk-map`: Leaflet container, study-area polygon, layer toggles, and point card (`2745.38 km²`) rendered (OSM basemap tiles rendered grey in the headless browser).
+  - `/warning-centre` & `/notifications`: Empty states (`0` bulletins, `0` notifications) and notification preferences UI rendered cleanly.
+  - `/assistant`: Language selector, 6 suggested prompts, and provider badge rendered; submitting `"ගංවතුර ඉවත්වීමේ උපදෙස් මොනවාද?"` via `Enter` rendered the reviewed 4-step Sinhala safety template (`safety_template_only`, `lang=si`, DMC `117`, and Sinhala disclaimer).
+- **Responsive Layout**: Verified desktop (`1280x800`) and mobile (`390x844`) with working mobile navigation drawer (`Primary Navigation`) and no visual breakage (`375.2px` content width on 8 routes; `390.4px` subpixel width on `/about`).
+- **Browser-Observed Minor Issues**: Automated DOM clicks on `"Load Synthetic Test Fixture"` (`/flood-assessment`, `/landslide-assessment`) and `"Send"` (`/assistant`) did not trigger submission in the automated browser session (whereas `Enter` on `/assistant` and `"Run Prototype Assessment"` submitted cleanly).
+
+### Task 4: Final Integration & Security Checks
+- `python -m pytest backend/tests`: **97 passed in 1.86s**
+- `npm --prefix frontend run typecheck`: `tsc --noEmit` — **exit code 0**
+- `npm --prefix frontend run lint`: **No ESLint warnings or errors**
+- `npm --prefix frontend run build`: **Compiled in 2.6s**, **13/13 static pages**
+- `.env` remains Git-ignored (`git check-ignore -v .env` $\rightarrow$ `.gitignore:35:.env`), with no secrets committed.

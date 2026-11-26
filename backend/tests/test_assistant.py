@@ -61,11 +61,11 @@ class TestMultilingualAssistant(unittest.TestCase):
         self.assertEqual(r_en["provider_status"], "llm_ok")
         self.assertGreater(len(r_en["sources_used"]), 0)
 
-        r_si = svc.chat("නායයෑම් අවදානම් සාධක පැහැදිලි කරන්න")
+        r_si = svc.chat("කළු ගඟ දත්ත මූලාශ්‍ර මොනවාද?")
         self.assertEqual(r_si["detected_language"], "si")
         self.assertIn("කළු ගඟ", r_si["assistant_message"])
 
-        r_ta = svc.chat("வெள்ள அபாய தகவல்களை விளக்கவும்")
+        r_ta = svc.chat("களு கங்கை தரவு மூலங்கள் என்ன?")
         self.assertEqual(r_ta["detected_language"], "ta")
         self.assertIn("களு கங்கை", r_ta["assistant_message"])
 
@@ -87,7 +87,7 @@ class TestMultilingualAssistant(unittest.TestCase):
         self.assertIn("117", r_down["disclaimer"])
 
         svc_to = AssistantService(provider=_MockTimeoutProvider())
-        r_to = svc_to.chat("නායයෑම් අවදානම ගැන කියන්න")
+        r_to = svc_to.chat("කළු ගඟ දත්ත මූලාශ්‍ර මොනවාද?")
         self.assertEqual(r_to["provider_status"], "timeout_fallback")
         self.assertEqual(r_to["detected_language"], "si")
 
@@ -276,16 +276,79 @@ class TestMultilingualAssistant(unittest.TestCase):
         self.assertGreater(len(r_missing["data_availability"]["missing_datasets"]), 0)
         self.assertEqual(r_missing["disclaimer"], DISCLAIMERS_BY_LANG["en"])
 
+    def test_all_five_safety_topics_en_si_ta_and_si_ta_llm_disabled(self):
+        """All 5 safety-critical topics must disable LLM notes for SI/TA and use reviewed templates across EN/SI/TA."""
+        from backend.src.assistant.safety import DISCLAIMERS_BY_LANG, REVIEWED_SAFETY_GUIDANCE
+
+        class _SpyProvider(LLMProvider):
+            def __init__(self):
+                self.calls = 0
+
+            def check_health(self) -> ProviderHealth:
+                return ProviderHealth("mock_ollama", "qwen3.5:9b", True, "Ready")
+
+            def generate(self, system_prompt: str, messages: List[Dict[str, str]], timeout_seconds=None) -> str:
+                self.calls += 1
+                return "Supporting context: currently 0 local verified bulletins are stored."
+
+        topic_prompts = {
+            "heavy_rainfall": {
+                "en": "What heavy rainfall precautions should I follow?",
+                "si": "තද වැසි පවතින විට ගත යුතු ආරක්ෂිත පියවර මොනවාද?",
+                "ta": "கனமழையின் போது பின்பற்ற வேண்டிய பாதுகாப்பு நடவடிக்கைகள் என்ன?",
+            },
+            "flood_evacuation": {
+                "en": "What flood evacuation guidance should I follow?",
+                "si": "ගංවතුර ඉවත්වීමේ උපදෙස් මොනවාද?",
+                "ta": "வெள்ள வெளியேற்ற வழிகாட்டுதல்கள் என்ன?",
+            },
+            "landslide_warning": {
+                "en": "How do I interpret NBRO landslide warning levels?",
+                "si": "NBRO නායයෑම් අනතුරු ඇඟවීමේ මට්ටම් තේරුම් ගන්නේ කෙසේද?",
+                "ta": "NBRO மண்சரிவு எச்சரிக்கை நிலைகளை எவ்வாறு புரிந்து கொள்வது?",
+            },
+            "official_warning_interpretation": {
+                "en": "What is the difference between an official warning and a prototype assessment?",
+                "si": "නිල ආපදා අනතුරු ඇඟවීමක් සහ පර්යේෂණ මාදිලිය අතර වෙනස කුමක්ද?",
+                "ta": "உத்தியோகபூர்வ எச்சரிக்கைக்கும் ஆராய்ச்சி மதிப்பீட்டிற்கும் உள்ள வேறுபாடு என்ன?",
+            },
+            "emergency_contacts": {
+                "en": "What are the emergency contact phone numbers?",
+                "si": "හදිසි ඇමතුම් දුරකථන අංක මොනවාද?",
+                "ta": "அவசரத் தொலைபேசி எண்கள் என்ன?",
+            },
+        }
+
+        for topic, lang_map in topic_prompts.items():
+            # SI & TA must NEVER invoke the LLM
+            for lang in ("si", "ta"):
+                spy = _SpyProvider()
+                svc = AssistantService(provider=spy)
+                res = svc.chat(lang_map[lang], preferred_language=lang)
+                self.assertEqual(spy.calls, 0, f"LLM should not be called for {lang}/{topic}")
+                self.assertEqual(res["provider_status"], "safety_template_only")
+                self.assertIn(REVIEWED_SAFETY_GUIDANCE[topic][lang], res["assistant_message"])
+                self.assertEqual(res["disclaimer"], DISCLAIMERS_BY_LANG[lang])
+
+            # EN uses reviewed template + validated supporting note
+            spy_en = _SpyProvider()
+            svc_en = AssistantService(provider=spy_en)
+            res_en = svc_en.chat(lang_map["en"], preferred_language="en")
+            self.assertEqual(spy_en.calls, 1)
+            self.assertEqual(res_en["provider_status"], "llm_ok")
+            self.assertIn(REVIEWED_SAFETY_GUIDANCE[topic]["en"], res_en["assistant_message"])
+            self.assertEqual(res_en["disclaimer"], DISCLAIMERS_BY_LANG["en"])
+
     def test_multilingual_fallback_emergency_guidance_and_prompt_injection(self):
         """Verify EN/SI/TA emergency guidance fallbacks and expanded prompt-injection blocking."""
         svc_down = AssistantService(provider=_MockUnavailableProvider())
-        for lang, q, expected in [
-            ("en", "What flood evacuation guidance should I follow?", "DMC Hotline: 117"),
-            ("si", "ගංවතුර ඉවත්වීමේ උපදෙස් මොනවාද?", "117"),
-            ("ta", "வெள்ள வெளியேற்ற வழிகாட்டுதல்கள் என்ன?", "117"),
+        for lang, q, expected_status, expected in [
+            ("en", "What flood evacuation guidance should I follow?", "fallback_no_llm", "DMC Hotline: 117"),
+            ("si", "ගංවතුර ඉවත්වීමේ උපදෙස් මොනවාද?", "safety_template_only", "117"),
+            ("ta", "வெள்ள வெளியேற்ற வழிகாட்டுதல்கள் என்ன?", "safety_template_only", "117"),
         ]:
             r = svc_down.chat(q, preferred_language=lang)
-            self.assertEqual(r["provider_status"], "fallback_no_llm")
+            self.assertEqual(r["provider_status"], expected_status)
             self.assertEqual(r["detected_language"], lang)
             self.assertIn(expected, r["assistant_message"])
 

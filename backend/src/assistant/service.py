@@ -286,32 +286,49 @@ class AssistantService:
             "[Note: Additional AI explanation was unavailable or unreliable, so only the reviewed safety guidance is shown.]",
         )
 
+        safety_disabled_notice = {
+            "si": (
+                f"[සටහන: සිංහල ආරක්ෂිත පිළිතුරු සඳහා AI අමතර සටහන් තාවකාලිකව අක්‍රිය කර ඇත; "
+                f"දේශීයව ගබඩා කර ඇති සත්‍යාපිත නිල අනතුරු ඇඟවීම්: {context['official_warnings']['summary']['total_records']}.]"
+            ),
+            "ta": (
+                f"[குறிப்பு: தமிழ் பாதுகாப்பு பதில்களுக்கான AI கூடுதல் குறிப்புகள் தற்காலிகமாக நிறுத்தப்பட்டுள்ளன; "
+                f"உள்ளூரில் சேமிக்கப்பட்ட உத்தியோகபூர்வ எச்சரிக்கைகள்: {context['official_warnings']['summary']['total_records']}.]"
+            ),
+        }
+
         provider_status = "llm_ok"
-        try:
-            llm_res = self.provider.generate_with_meta(system_prompt=system_prompt, messages=history_window)
-            is_safe, _ = validate_llm_safety_output(llm_res.content)
-            if reviewed_guidance:
-                if llm_res.truncated or not is_safe:
-                    provider_status = "safety_template_fallback"
-                    reply = f"{reviewed_guidance}\n\n{unavailable_note_label}"
+        if reviewed_guidance and lang in ("si", "ta"):
+            # Temporarily disable generated LLM supporting notes for Sinhala & Tamil safety-critical topics
+            # to prevent unreviewed claims about official warnings or thresholds.
+            provider_status = "safety_template_only"
+            reply = f"{reviewed_guidance}\n\n{safety_disabled_notice[lang]}"
+        else:
+            try:
+                llm_res = self.provider.generate_with_meta(system_prompt=system_prompt, messages=history_window)
+                is_safe, _ = validate_llm_safety_output(llm_res.content)
+                if reviewed_guidance:
+                    if llm_res.truncated or not is_safe:
+                        provider_status = "safety_template_fallback"
+                        reply = f"{reviewed_guidance}\n\n{unavailable_note_label}"
+                    else:
+                        reply = f"{reviewed_guidance}\n\n{supporting_label}:\n{llm_res.content}"
                 else:
-                    reply = f"{reviewed_guidance}\n\n{supporting_label}:\n{llm_res.content}"
-            else:
-                if not is_safe:
-                    provider_status = "fallback_no_llm"
-                    reply = self._build_grounded_fallback(message, lang, context, reason_status="safety_validation_fallback")
-                elif llm_res.truncated:
-                    provider_status = "llm_truncated_recovered"
-                    trimmed = self._trim_truncated_reply(llm_res.content)
-                    reply = f"{trimmed}{self._truncation_notice(lang)}"
-                else:
-                    reply = llm_res.content
-        except LLMProviderTimeoutError:
-            provider_status = "timeout_fallback"
-            reply = self._build_grounded_fallback(message, lang, context, reason_status="timeout_fallback")
-        except LLMProviderUnavailableError:
-            provider_status = "fallback_no_llm"
-            reply = self._build_grounded_fallback(message, lang, context, reason_status="fallback_no_llm")
+                    if not is_safe:
+                        provider_status = "fallback_no_llm"
+                        reply = self._build_grounded_fallback(message, lang, context, reason_status="safety_validation_fallback")
+                    elif llm_res.truncated:
+                        provider_status = "llm_truncated_recovered"
+                        trimmed = self._trim_truncated_reply(llm_res.content)
+                        reply = f"{trimmed}{self._truncation_notice(lang)}"
+                    else:
+                        reply = llm_res.content
+            except LLMProviderTimeoutError:
+                provider_status = "timeout_fallback"
+                reply = self._build_grounded_fallback(message, lang, context, reason_status="timeout_fallback")
+            except LLMProviderUnavailableError:
+                provider_status = "fallback_no_llm"
+                reply = self._build_grounded_fallback(message, lang, context, reason_status="fallback_no_llm")
 
         conv["messages"].append({"role": "user", "content": message})
         conv["messages"].append({"role": "assistant", "content": reply})
