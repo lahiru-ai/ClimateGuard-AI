@@ -1,0 +1,338 @@
+{
+  "dataset_id": "isric-soilgrids-v2-national-sri-lanka",
+  "dataset_title": "ISRIC SoilGrids 250m v2.0 National Sri Lanka",
+  "publisher": "ISRIC - World Soil Information",
+  "official_source_url": "https://maps.isric.org/",
+  "retrieved_at_utc": "2026-12-05T17:22:57.606392+00:00",
+  "license": "CC BY 4.0",
+  "crs": "EPSG:4326",
+  "resolution": "0.00225 deg (~250 m)",
+  "acquisition_status": "PARTIALLY_DOWNLOADED",
+  "layers_target": 150,
+  "layers_acquired": 32,
+  "layers_missing": 118,
+  "blocker": "maps.isric.org WCS throughput throttled to ~2.2 KB/s on current network; remaining 118 layers deferred",
+  "summary_csv": "data/processed/national/soil/sri_lanka_soilgrids_summary.csv",
+  "files": [
+    {
+      "coverage": "clay_0-5cm_mean",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_0-5cm_mean_lka_raw.tif",
+      "raw_size_bytes": 1023542,
+      "raw_sha256": "31dceb8eafbe99377288dac507d47f271b3323a71d7599c08a4ef74e27030b35",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_0-5cm_mean_250m.tif",
+      "processed_size_bytes": 1079971,
+      "processed_sha256": "648f3cb3ea430c27577609ca95a52c58e3b01946584002fc96678ca13004735d",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_0-5cm_Q0.05",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_0-5cm_Q0.05_lka_raw.tif",
+      "raw_size_bytes": 699486,
+      "raw_sha256": "fba872de9efe0f0296c6510c63af3276061e1405f7e043abc198c287a1861522",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_0-5cm_Q0.05_250m.tif",
+      "processed_size_bytes": 636771,
+      "processed_sha256": "59528777de0dbbf77149d99d60aea4625e7f6b1862696ce8ff6171d458d70843",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_0-5cm_Q0.5",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_0-5cm_Q0.5_lka_raw.tif",
+      "raw_size_bytes": 1107525,
+      "raw_sha256": "af2ed3718d581b5ea42cc14a685a171485619151664523f2dd90a059dd50aa2c",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_0-5cm_Q0.5_250m.tif",
+      "processed_size_bytes": 1160965,
+      "processed_sha256": "15fb032c02900f7f614000b0fa29475fbcd975ee0aab2edb4f551f4bc7fc7b0b",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_0-5cm_Q0.95",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_0-5cm_Q0.95_lka_raw.tif",
+      "raw_size_bytes": 1049748,
+      "raw_sha256": "8c49bbe72a3489022a4a7006eeefa59dc441e9469f472dbeca1e63807609a8e6",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_0-5cm_Q0.95_250m.tif",
+      "processed_size_bytes": 1008381,
+      "processed_sha256": "5d3faff1e351f9f3b104593361cbba2cd4c9d510c249b98b5fed88eb28ea09ba",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_0-5cm_uncertainty",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_0-5cm_uncertainty_lka_raw.tif",
+      "raw_size_bytes": 703399,
+      "raw_sha256": "f55a09eb6ac708a91cc05c0b9740c8739b8e3399b5367f674b4baf441a0ce0de",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_0-5cm_uncertainty_250m.tif",
+      "processed_size_bytes": 644645,
+      "processed_sha256": "a5ef31139fe33f1a094228d1e49be3be86e3725f34074d9099ad4bec662a9088",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_15-30cm_mean",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_15-30cm_mean_lka_raw.tif",
+      "raw_size_bytes": 1036345,
+      "raw_sha256": "14226d4c4acb94f8466c6fdf4acb23a0a0809f0dbda546536c5bed5d397a6c64",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_15-30cm_mean_250m.tif",
+      "processed_size_bytes": 1083440,
+      "processed_sha256": "a2452b78a21aa904dd28e1d40282f0ef010c8dbdfd4194fc31460a2b4bbb6a14",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_15-30cm_Q0.05",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_15-30cm_Q0.05_lka_raw.tif",
+      "raw_size_bytes": 705912,
+      "raw_sha256": "6fb9f313a6a495d3e07f23508b55b7ca1a12f0ced9c83529660dd0d2bdf43280",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_15-30cm_Q0.05_250m.tif",
+      "processed_size_bytes": 651291,
+      "processed_sha256": "4c5921299139f1eb0206b77ffab2084dd452577c7c0df232b1cda254524fb891",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_15-30cm_Q0.5",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_15-30cm_Q0.5_lka_raw.tif",
+      "raw_size_bytes": 1131592,
+      "raw_sha256": "21246974403c97e1c6965e7a86e974ef9e045a6eac9b496e7a66dbfbdee7a5a3",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_15-30cm_Q0.5_250m.tif",
+      "processed_size_bytes": 1172894,
+      "processed_sha256": "3140e1fdf27da9ee8c5189b951d4ee7486d87bacbb013c64d1cb723ef6e66032",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_15-30cm_Q0.95",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_15-30cm_Q0.95_lka_raw.tif",
+      "raw_size_bytes": 1034305,
+      "raw_sha256": "aedf5e35d9b0699cfeb9b19bc752bfb0cae46c3f1fe9ab60dc59d0d97c5a4065",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_15-30cm_Q0.95_250m.tif",
+      "processed_size_bytes": 982226,
+      "processed_sha256": "3099ea3577a1283a8a2458f80ba2ed35d93f530f160291fd467653267f0a7cae",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_15-30cm_uncertainty",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_15-30cm_uncertainty_lka_raw.tif",
+      "raw_size_bytes": 655646,
+      "raw_sha256": "01b9bd3fbf8194361e37be0a9c334856b594d5d859b62b6660860ca6c43c4416",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_15-30cm_uncertainty_250m.tif",
+      "processed_size_bytes": 585258,
+      "processed_sha256": "60a5a2872a2da2b85ea4ef7f6f813c189bb05e0c5f665bebfde4f5cad481dd64",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_30-60cm_Q0.05",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_30-60cm_Q0.05_lka_raw.tif",
+      "raw_size_bytes": 723353,
+      "raw_sha256": "19348ba6f9c31e9b722ac4b66f1028fe20200842d8d723927d5d34df05fba89f",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_30-60cm_Q0.05_250m.tif",
+      "processed_size_bytes": 666144,
+      "processed_sha256": "532a98b0a132a7c4100ff40d0840907e6deb38860a347e2933b519a3fb6671e7",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_30-60cm_Q0.5",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_30-60cm_Q0.5_lka_raw.tif",
+      "raw_size_bytes": 1143615,
+      "raw_sha256": "59e2cc78bdfa54db0bb133b9059ebf936e46b189c597aadf671ee5153b5316b7",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_30-60cm_Q0.5_250m.tif",
+      "processed_size_bytes": 1183326,
+      "processed_sha256": "c5de5a1caed2712235f1d652ec437d54bc0bdc59762a62d1a827ca7997a8ad42",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_30-60cm_Q0.95",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_30-60cm_Q0.95_lka_raw.tif",
+      "raw_size_bytes": 980167,
+      "raw_sha256": "832c42322cde51c485ac9a1e9acd845af5e8ed713c4c4e1936e9499ba05bc142",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_30-60cm_Q0.95_250m.tif",
+      "processed_size_bytes": 930223,
+      "processed_sha256": "4d2469accf0bb2067f9c6659adb3187649acde3defec2cfdd7b1b5cf609b12da",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_30-60cm_uncertainty",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_30-60cm_uncertainty_lka_raw.tif",
+      "raw_size_bytes": 622639,
+      "raw_sha256": "ff32af202150ff52fa59bf25fe50a61645fc1e20795dfc0c2344067129495b06",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_30-60cm_uncertainty_250m.tif",
+      "processed_size_bytes": 546864,
+      "processed_sha256": "f152d6637cd952a27d0e6af49e719647f36e25878d791a02f6a757425490d44a",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_5-15cm_mean",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_5-15cm_mean_lka_raw.tif",
+      "raw_size_bytes": 1024406,
+      "raw_sha256": "12dd169fb87867bd2190048a4e89dcc0999aa2fc84e38e1baf736a7065aa5d35",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_5-15cm_mean_250m.tif",
+      "processed_size_bytes": 1078541,
+      "processed_sha256": "44d05a06837018e46a5e60f1b2fb21b11725d2b253cf1743f0aa5238196237ba",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_5-15cm_Q0.05",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_5-15cm_Q0.05_lka_raw.tif",
+      "raw_size_bytes": 703001,
+      "raw_sha256": "eb3b62e9dbaf9668e766f20932acce60ea20032b18e69cd783f4196ea2d48c74",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_5-15cm_Q0.05_250m.tif",
+      "processed_size_bytes": 646523,
+      "processed_sha256": "b7fbaffcbd1bf4748d14b777614b48d47804b89898ddaf76c626a4c98a5d9451",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_5-15cm_Q0.5",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_5-15cm_Q0.5_lka_raw.tif",
+      "raw_size_bytes": 1114123,
+      "raw_sha256": "f34fc74e451bbd31033c17d27f565dac4cfaeeed3dca9af6a53a21daf9e14dda",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_5-15cm_Q0.5_250m.tif",
+      "processed_size_bytes": 1168256,
+      "processed_sha256": "e4c70c351819c29c0fb3bada1c72ba378b83538ffc961690705759d8cb458ae7",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_5-15cm_Q0.95",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_5-15cm_Q0.95_lka_raw.tif",
+      "raw_size_bytes": 1041268,
+      "raw_sha256": "40596d54034a6f2ea353d7bc6b620077cfc6318963e01acaca2195d62d04a56d",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_5-15cm_Q0.95_250m.tif",
+      "processed_size_bytes": 997179,
+      "processed_sha256": "402e515a43c224660a4b293021bee583ff1f3f1ae21ac6bb8a039538e1260b45",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_5-15cm_uncertainty",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_5-15cm_uncertainty_lka_raw.tif",
+      "raw_size_bytes": 692786,
+      "raw_sha256": "da843db624abb72259115eb1f3583a3247131e67a68a7580c6d99d318960fb94",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_5-15cm_uncertainty_250m.tif",
+      "processed_size_bytes": 635108,
+      "processed_sha256": "e6b7d99d14c12e8594d14022fcda89c67077d617deb9cafdc979a2521688dde8",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_60-100cm_mean",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_60-100cm_mean_lka_raw.tif",
+      "raw_size_bytes": 1045097,
+      "raw_sha256": "431f21392f2f821906631bf0b8768c54f393f8ab435609096575c943f8550569",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_60-100cm_mean_250m.tif",
+      "processed_size_bytes": 1097537,
+      "processed_sha256": "4c5674ccb01c2599a10ce1a5f6fff04217b41e7c4d1de1e39fe3bfeade7990ea",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_60-100cm_Q0.05",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_60-100cm_Q0.05_lka_raw.tif",
+      "raw_size_bytes": 726338,
+      "raw_sha256": "c8a4bd7d38b1a5a63d0fb45bb0a106e49aff1b625deb324f5a68ca0350699efd",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_60-100cm_Q0.05_250m.tif",
+      "processed_size_bytes": 668055,
+      "processed_sha256": "811735258e6ac799246d928ae7a319fbc971738d2e1f5b2996a9bd8c5d6b598a",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_60-100cm_Q0.5",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_60-100cm_Q0.5_lka_raw.tif",
+      "raw_size_bytes": 1138234,
+      "raw_sha256": "a437197957f76842ec02e91ba2ea2a163539b9a451f7e5eb00baf9b502b850f7",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_60-100cm_Q0.5_250m.tif",
+      "processed_size_bytes": 1182712,
+      "processed_sha256": "773b040c7399b5519b6f55aeb0351015916b2b4c7af586caab690bece24c0b49",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_60-100cm_Q0.95",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_60-100cm_Q0.95_lka_raw.tif",
+      "raw_size_bytes": 997225,
+      "raw_sha256": "66d8d4f2ba854a87ce86555939e3f8a9e9586f98e5ef8b962ffb057db633e23a",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_60-100cm_Q0.95_250m.tif",
+      "processed_size_bytes": 945251,
+      "processed_sha256": "46bbf0b0998d98e446d37851444af7bf3bf3c1d9d9e6638f01ccaf99a8ec2509",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "clay_60-100cm_uncertainty",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_clay_60-100cm_uncertainty_lka_raw.tif",
+      "raw_size_bytes": 620069,
+      "raw_sha256": "3424cdd5cddb5af1a60d94648851f7be58abfb5012f9c14dca3e74394d00a177",
+      "processed_path": "data/processed/national/soil/sri_lanka_clay_60-100cm_uncertainty_250m.tif",
+      "processed_size_bytes": 545875,
+      "processed_sha256": "5e62a0ca1e8a0de386e0cc015b02b78e339231704f08ad648282448be249f054",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "sand_0-5cm_mean",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_sand_0-5cm_mean_lka_raw.tif",
+      "raw_size_bytes": 1000582,
+      "raw_sha256": "8a60f65fe70c4b219429ea08ec8f015fe652a26b0b7a42e7b6f9c4ab76bbb6d5",
+      "processed_path": "data/processed/national/soil/sri_lanka_sand_0-5cm_mean_250m.tif",
+      "processed_size_bytes": 1083895,
+      "processed_sha256": "3dfa2992d55a590f75a553ccf09dacb3900c9186ac31f7a65e5cafd094277f65",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "sand_0-5cm_Q0.05",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_sand_0-5cm_Q0.05_lka_raw.tif",
+      "raw_size_bytes": 754611,
+      "raw_sha256": "e5b04ccf996b72fae618ba0f39d652212b58acbaaf9dfb985b4bb1affa26fe18",
+      "processed_path": "data/processed/national/soil/sri_lanka_sand_0-5cm_Q0.05_250m.tif",
+      "processed_size_bytes": 693604,
+      "processed_sha256": "28dce7372adcbd9d454266990f948cbea9e68b4d54c9513ef87abd0e58634236",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "sand_0-5cm_Q0.95",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_sand_0-5cm_Q0.95_lka_raw.tif",
+      "raw_size_bytes": 1047993,
+      "raw_sha256": "bcf3875860c1eb23c527adfe4fa63a19157e6e77677f58151dad02fe055242cf",
+      "processed_path": "data/processed/national/soil/sri_lanka_sand_0-5cm_Q0.95_250m.tif",
+      "processed_size_bytes": 1047740,
+      "processed_sha256": "2b6ad01ed890acc1fdde3f3435afda51c6ca954ad7e079b824ad90520f5e904a",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "sand_0-5cm_uncertainty",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_sand_0-5cm_uncertainty_lka_raw.tif",
+      "raw_size_bytes": 506964,
+      "raw_sha256": "705336d6babbbeee7dfee8502ed1422477e504b1695d212ecd6b2ae818936b23",
+      "processed_path": "data/processed/national/soil/sri_lanka_sand_0-5cm_uncertainty_250m.tif",
+      "processed_size_bytes": 435330,
+      "processed_sha256": "6e08c4b7a1e34037e1b922a840ec58820f4bb153261141a17019b064c2e59c31",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "sand_5-15cm_mean",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_sand_5-15cm_mean_lka_raw.tif",
+      "raw_size_bytes": 998213,
+      "raw_sha256": "8e4b83a874495a573a990a743c337682547648c988cc29329ab94a637f256603",
+      "processed_path": "data/processed/national/soil/sri_lanka_sand_5-15cm_mean_250m.tif",
+      "processed_size_bytes": 1083931,
+      "processed_sha256": "7135977d1fe736475d269cb53ce7600c2ea211541fdb6f1677e841a183017a71",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "sand_5-15cm_Q0.05",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_sand_5-15cm_Q0.05_lka_raw.tif",
+      "raw_size_bytes": 756877,
+      "raw_sha256": "67760d9343d0fd3f8243c47032eb306f28caefed4eaf6db4a97eb17d62aa9580",
+      "processed_path": "data/processed/national/soil/sri_lanka_sand_5-15cm_Q0.05_250m.tif",
+      "processed_size_bytes": 694779,
+      "processed_sha256": "87758ede7524d8c141f98c7e26091b728a55aed358195d80c908b1b7d2ff467a",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "sand_5-15cm_Q0.5",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_sand_5-15cm_Q0.5_lka_raw.tif",
+      "raw_size_bytes": 1083627,
+      "raw_sha256": "d25261d71fe2a75062236c79e93592ab914a30b79d0e08523a4137bce5409324",
+      "processed_path": "data/processed/national/soil/sri_lanka_sand_5-15cm_Q0.5_250m.tif",
+      "processed_size_bytes": 1161746,
+      "processed_sha256": "bb2abeb115fcf942a05a8b5830f4e67d1201b12cdc24842e5f51f52bf89085b5",
+      "coverage_pct": 94.484
+    },
+    {
+      "coverage": "sand_5-15cm_uncertainty",
+      "raw_path": "data/raw/soilgrids_national/soilgrids_sand_5-15cm_uncertainty_lka_raw.tif",
+      "raw_size_bytes": 509611,
+      "raw_sha256": "8d27eddd514bc3a422b64c1f4030a91787adf101fffa2b2823b3db8d5ab1a087",
+      "processed_path": "data/processed/national/soil/sri_lanka_sand_5-15cm_uncertainty_250m.tif",
+      "processed_size_bytes": 438260,
+      "processed_sha256": "27e8b30e7c65c307754c5d75e925c97a3072e3423d74ace2b4312370c46e994f",
+      "coverage_pct": 94.484
+    }
+  ]
+}

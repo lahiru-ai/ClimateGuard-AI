@@ -1,0 +1,50 @@
+{
+  "audit_id": "national-risk-map-acceptance-audit",
+  "audit_date": "2026-12-05T19:49:00+05:30",
+  "overall_status": "PASSED_WITH_MINOR_NON_BLOCKING_OBSERVATIONS",
+  "geographic_correctness": {
+    "adm0_bbox": [79.52187, 5.91875, 81.87903, 9.83562],
+    "default_viewport_bounds": [[5.85, 79.45], [9.9, 81.95]],
+    "viewport_encloses_complete_island": true,
+    "districts_count": 25,
+    "districts_match_raw_adm2": true,
+    "all_25_districts_inside_viewport": true,
+    "kalu_ganga_datasets_strictly_restricted_to_coverage": true,
+    "ocean_coordinates_rejected_status": 422
+  },
+  "backend_consistency": {
+    "district_filter_kandy_status": 200,
+    "district_filter_unknown_status": 404,
+    "basins_national_available": false,
+    "basin_filter_unknown_status": 404,
+    "kandy_point_scope": "regional_exploratory_outside_kalu_ganga",
+    "kandy_dem_available": false,
+    "kandy_flood_reduced_capability": true,
+    "kandy_is_official_warning": false
+  },
+  "ui_acceptance_checks": {
+    "title_and_subtitle": "PASS",
+    "persistent_disclaimer": "PASS",
+    "default_sri_lanka_viewport_and_layers": "PASS",
+    "geographic_navigation_national_regional_local": "PASS",
+    "layer_toggles": "PASS",
+    "mobile_390x844_layout_no_overflow": "PASS (after min-w-0 fix)",
+    "console_errors": 0,
+    "api_4xx_5xx_errors": 0,
+    "latest_screenshot": "C:/Users/lahir/.gemini/antigravity/brain/7c4bea63-baa6-4e52-9e30-d19bf70cade1/browser_evidence/53bc4f3d-e232-44ba-895b-437d6e8885ce/final_step_32.png"
+  },
+  "discrepancies_discovered_and_resolved": [
+    {
+      "issue": "Stale port-3000 Next.js process served pre-expansion build on initial browser pass",
+      "resolution": "Stopped stale process and started fresh `next start` production server."
+    },
+    {
+      "issue": "Mobile 390x844 horizontal overflow (~622px) caused by Temporal Assessment table inside CSS Grid column without min-w-0",
+      "resolution": "Added `min-w-0` to both grid columns in `frontend/src/app/risk-map/page.tsx` and rebuilt cleanly."
+    }
+  ],
+  "minor_non_blocking_observations": [
+    "Global AppShell top header bar still displays `Kalu Ganga Basin (Ratnapura & Kalutara) • Research Prototype` above the Risk Map page header card.",
+    "Pre-existing `lka_admin0_simplified.geojson` renders one straight diagonal chord line across western Sri Lanka toward Jaffna due to Douglas-Peucker ring simplification."
+  ]
+}

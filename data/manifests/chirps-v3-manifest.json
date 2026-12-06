@@ -1,0 +1,255 @@
+{
+  "dataset_id": "chirps-v3-0-daily-final-and-monthly",
+  "dataset_title": "CHIRPS v3.0 Daily Final (`rnl` ERA5-disaggregated & `sat` IMERG-disaggregated) and Monthly AOI Extracts",
+  "publisher": "Climate Hazards Center (CHC), University of California Santa Barbara (UCSB)",
+  "official_source_url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+  "download_urls": [
+    "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/cogs/",
+    "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/rnl/cogs/",
+    "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat/cogs/"
+  ],
+  "retrieved_at_utc": "2026-11-29T08:50:43.747804+00:00",
+  "version": "CHIRPS v3.0 Final (released 2025-01-01, operational updates through 2026-10)",
+  "license": "Public domain / CC0-equivalent open scientific distribution by UCSB CHC (with citation requested)",
+  "attribution": "Funk et al. / Climate Hazards Center, UC Santa Barbara - CHIRPS v3.0 (`rnl` and `sat` Final)",
+  "files": [
+    {
+      "path": "data/raw/chirps_v3/README-CHIRPSv3.0.txt",
+      "size_bytes": 7585,
+      "sha256": "8957c7b9136be9ad40595515d0444c63e39c55a3ad36ad9b9eebfdac8eb1d495",
+      "format": "TXT"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_final_readme.txt",
+      "size_bytes": 6481,
+      "sha256": "1bf517c4db1b348cf32b4f452a35c798027ea0ed454ebc0ec4d755c766dc6f1f",
+      "format": "TXT"
+    },
+    {
+      "path": "data/raw/chirps_v3/monthly_aoi/chirps_v3_monthly_1981_2026_aoi.npz",
+      "size_bytes": 635993,
+      "sha256": "e57f15d4d2bb771a662ef1815fbd6e4072907660c1bfa8d5db356f22ae6bf340",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2003_aoi.npz",
+      "size_bytes": 398986,
+      "sha256": "a77b9d3ba53c8d043a7d9db5735bfddedc20eb8e954e9b49ec3cc03ac9a4b7a3",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2016_aoi.npz",
+      "size_bytes": 394212,
+      "sha256": "d85edf2a8ae8e3a3c8d5ff38d2af64b65459566c8f7a4a9557efb1fd5f94f42d",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2017_aoi.npz",
+      "size_bytes": 386119,
+      "sha256": "455ca2fbfa2a99b14ef23d8d6bbb2afe095b17d753f1be4e5107d23e02d90fd1",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2018_aoi.npz",
+      "size_bytes": 410076,
+      "sha256": "fa3226452153ecfa66040dbaaf83a5145f9ce3628f7b0cb45912a03b90626af2",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2019_aoi.npz",
+      "size_bytes": 404671,
+      "sha256": "003edfd259d491578b5a4cd283590f568a7339f5a4d9b5c54443de550893c794",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2020_aoi.npz",
+      "size_bytes": 402546,
+      "sha256": "eb0b74ffc0323a922daf90fb4cd6f0ced092000f0ce073b4cfaf52a22c88bdb4",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2021_aoi.npz",
+      "size_bytes": 408803,
+      "sha256": "86143fa6de956d54ffa2d67ca479e9996bbefa3b012ee4d3e950f1d275215a38",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2022_aoi.npz",
+      "size_bytes": 410484,
+      "sha256": "beb6cb384eeb3d733aa9d07249772ab2f56546513c156b1d847d1e0281528519",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2023_aoi.npz",
+      "size_bytes": 407388,
+      "sha256": "8a07b5ad7bcbe7b813ac0003b937a5edf51accbb15d23d35951f1522ab9c420e",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2024_aoi.npz",
+      "size_bytes": 403404,
+      "sha256": "65021d85d3514b4b98b98a22d6700629444521f2c28466f1e5d048f29237daac",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2025_aoi.npz",
+      "size_bytes": 413488,
+      "sha256": "2e21d841eb66f1af8f1ec6bc9301766b78d89dd7e6774e096ad5975097657816",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2026_aoi.npz",
+      "size_bytes": 321341,
+      "sha256": "96e91c33c4441534705f90d8aa110fc8f1915ad32788bb8797bb9a2500b926f8",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2003_aoi.npz",
+      "size_bytes": 344484,
+      "sha256": "59e6d13c1b01fa16dd73d12fe5c4034e961ea0e7a474d05291e17fd44beb78ae",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2016_aoi.npz",
+      "size_bytes": 309813,
+      "sha256": "9cdf5a2cd8bd76ca42b7a568a5f9113f0020ad1127c1e57c9a7c949adedc08bf",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2017_aoi.npz",
+      "size_bytes": 324138,
+      "sha256": "fe13f4ba13d4e66db354014bf4c57e5e55f246a97287a2135dabc76a8296a1fd",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2018_aoi.npz",
+      "size_bytes": 347145,
+      "sha256": "d9dc5e594587683047699fa5e2adc5780920234a864a3a0433fcdd04202cf8f2",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2019_aoi.npz",
+      "size_bytes": 340943,
+      "sha256": "5e8390fdc338a0e30aa8526f2781c93f0d58aa232e5d9c65732acefda8ca0349",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2020_aoi.npz",
+      "size_bytes": 334611,
+      "sha256": "d14359fbb19a6e6812729ff990249ff1006a201f8d2110fba2278472661f5a5d",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2021_aoi.npz",
+      "size_bytes": 352692,
+      "sha256": "52e8242ce7b16c61deef8f2b56e0e0e416330c54a470c4d4ab82604712cc4d0a",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2022_aoi.npz",
+      "size_bytes": 347241,
+      "sha256": "a26bf617815b4e9327096e0479d29a2741a09fe9d845a9184c5db3e38f4c779f",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2023_aoi.npz",
+      "size_bytes": 361303,
+      "sha256": "669fb47ff9f63344c8fa33bde6a329d236b56271bc1a6b8a44f9a58275daa976",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2024_aoi.npz",
+      "size_bytes": 354412,
+      "sha256": "fc21bc502cc859f3a3d3103a75dcba630cfe81e335ffc4901ad32eb3acb31ec8",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2025_aoi.npz",
+      "size_bytes": 358605,
+      "sha256": "7b4c401943573954d5657715b4ddf1d6b267c221d6ef6cd225989b28afe74e08",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2026_aoi.npz",
+      "size_bytes": 287133,
+      "sha256": "921be5cb4f51a88be9ef66d7bb10bed2a1b83cba4bd931e0313c4a131378a842",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/processed/chirps_v3/chirps_v3_daily_rnl_vs_sat_aoi.csv",
+      "size_bytes": 234027,
+      "sha256": "bff183f1b28bdee8aae4adc5ea2f670a4f0d24ce504c6f98d0b583bb0ca77b45",
+      "format": "CSV"
+    },
+    {
+      "path": "data/processed/chirps_v3/chirps_v3_monthly_1981_2026_aoi.csv",
+      "size_bytes": 17053,
+      "sha256": "6127b84256654205a7afb46b35e15139be244133bdba4ed76c32cfd653f47907",
+      "format": "CSV"
+    },
+    {
+      "path": "data/processed/chirps_v3/chirps_v3_validation_summary.json",
+      "size_bytes": 5241,
+      "sha256": "f158fa477b573bf75b44fb77dbe43274e61cd7f056750708991a95e623ad9f81",
+      "format": "JSON"
+    }
+  ],
+  "crs": "EPSG:4326 (WGS 84 Geographic Grid)",
+  "resolution": "0.05 deg x 0.05 deg (~5.5 km at Kalu Ganga latitude 6.7 deg N)",
+  "spatial_extent": {
+    "padded_extract_bounds": [
+      79.8,
+      6.3,
+      80.8,
+      7.05
+    ],
+    "strict_aoi_bounds": [
+      79.9,
+      6.4,
+      80.7,
+      6.95
+    ],
+    "strict_aoi_pixels": 176
+  },
+  "temporal_extent": {
+    "monthly_full_span": "1981-01 to 2026-10 (550 months)",
+    "daily_rnl_span": "2003-01-01 to 2026-10-31 (4322 days)",
+    "daily_sat_span": "2003-01-01 to 2026-10-31 (4322 days)"
+  },
+  "variables_or_fields": [
+    "precipitation_monthly (mm/month)",
+    "precipitation_daily_rnl (mm/day, ERA5 pentadal disaggregation)",
+    "precipitation_daily_sat (mm/day, IMERG Late V07 pentadal disaggregation)"
+  ],
+  "units": {
+    "precipitation": "mm/day (daily) and mm/month (monthly)"
+  },
+  "nodata_representation": "-9999.0 (Float32 GeoTIFF NODATA)",
+  "record_or_dimension_summary": {
+    "monthly_records": 550,
+    "daily_rnl_days": 4322,
+    "daily_sat_days": 4322,
+    "strict_aoi_pixels": 176
+  },
+  "missing_value_statistics": {
+    "rnl_nodata_cells_over_aoi": 0,
+    "sat_nodata_cells_over_aoi": 0,
+    "rnl_negative_non_nodata_cells": 0,
+    "sat_negative_non_nodata_cells": 0
+  },
+  "validation_results": {
+    "overlapping_days": 4322,
+    "daily_aoi_mean_pearson_r": 0.7841,
+    "daily_aoi_mean_mae_mm": 5.515,
+    "checked_complete_months": 142,
+    "max_abs_monthly_diff_rnl_vs_monthly_product_mm": 0.0005,
+    "max_abs_monthly_diff_rnl_vs_sat_mm": 0.0006
+  },
+  "known_limitations": [
+    "Daily CHIRPS v3.0 has NO independent daily station blending (`daily/final/readme.txt`); daily values disaggregate CHIRPS v3 pentadal totals via ERA5 (`rnl`) or IMERG Late V07 (`sat`). Both products must stay separate in timing analyses.",
+    "0.05 deg (~5.5 km) resolution averages steep Kalu Ganga windward slopes (Sinharaja/Adam's Peak foothills) and is NOT an observed Sri Lanka Department of Meteorology station gauge time series.",
+    "HTTP Range extraction acquired complete 1981-2026 monthly COGs plus targeted extreme/recent daily years (2003, 2016-2026); earlier daily years (1981-2002, 2004-2015) remain fetchable cleanly per-year on UCSB COGs if full 46-year daily disaggregation is later needed."
+  ],
+  "acquisition_status": "ACQUIRED_VALIDATED",
+  "scientific_suitability_status": "ACQUIRED_WITH_LIMITATIONS"
+}

@@ -1,0 +1,49 @@
+{
+  "optimization_id": "climateguard-worldcover-downloader-optimization",
+  "generated_at_utc": "2026-12-06T00:18:00+05:30",
+  "target_script": "backend/scripts/acquire_worldcover_planetary_computer.py",
+  "measured_timings": {
+    "stac_query_ms": 8360.8,
+    "sas_token_fetch_ms": 483.1,
+    "sas_token_ttl_minutes": 15,
+    "sha256_92mb_ms": 46.7,
+    "range_probes_at_offset_655360": {
+      "128KB": {
+        "status": 206,
+        "bytes": 131072,
+        "seconds": 11.658,
+        "kbps": 10.98
+      },
+      "256KB": {
+        "status": "READ_TIMEOUT_60S",
+        "error": "ReadTimeoutError at 60s on ai4edataeuwest.blob.core.windows.net"
+      },
+      "512KB": {
+        "status": "NOT_RECOMMENDED",
+        "reason": "256KB already timed out at 60s under ~11 KB/s throughput"
+      }
+    }
+  },
+  "optimizations_applied": [
+    "Cached STAC asset href resolution via worldcover-source-comparison.json (saves ~8.36s per resume)",
+    "Added thread-safe SasTokenManager with msft:expiry parsing and 120s pre-expiry refresh + HTTP 403 fallback",
+    "Retained 128 KB HTTP Range chunks (empirical optimum vs 256 KB ReadTimeoutError)",
+    "Added strict Content-Range prefix validation, fh.flush() checkpointing, and pos == expected_len finalization guard",
+    "Added per-phase timing instrumentation (network_s, disk_write_s, hash_s, retries)"
+  ],
+  "verified_invariants": {
+    "stac_cache_zero_network_calls": true,
+    "sas_token_reused_within_ttl": true,
+    "failed_chunk_never_marks_complete": true,
+    "exact_resume_offsets_bytes": {
+      "N03E078": 655360,
+      "N06E081": 786432,
+      "N09E078": 1572864
+    }
+  },
+  "recommended_time_budgets_at_15kbps": {
+    "N03E078_remaining_1578545_bytes_s": 180,
+    "N06E081_remaining_18524326_bytes_s": 1500,
+    "N09E078_remaining_90682059_bytes_s": 6600
+  }
+}

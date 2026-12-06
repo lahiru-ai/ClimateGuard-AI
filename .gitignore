@@ -8,6 +8,7 @@ env/
 venv/
 ENV/
 .venv/
+.venv-gis/
 build/
 develop-eggs/
 dist/
@@ -49,5 +50,12 @@ Thumbs.db
 *.geotiff
 *.tif
 *.nc
+data/geo/dem/*.asc
+data/geo/dem/*.json
+data/geo/rivers/raw/
+data/geo/watersheds/raw/
+*.db
+*.db-wal
+*.db-shm
 backend/src/data/raw/*.json
 !backend/src/data/raw/.gitkeep

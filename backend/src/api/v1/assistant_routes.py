@@ -45,17 +45,17 @@ class AssistantChatResponse(BaseModel):
 
 
 @router.get("/health", summary="AI Assistant & Local LLM Health")
-async def get_assistant_health() -> Dict[str, Any]:
+def get_assistant_health() -> Dict[str, Any]:
     return _assistant_service.get_health()
 
 
 @router.get("/suggestions", summary="Suggested Assistant Questions")
-async def get_assistant_suggestions() -> Dict[str, List[str]]:
+def get_assistant_suggestions() -> Dict[str, List[str]]:
     return {"suggestions": _assistant_service.get_suggestions()}
 
 
 @router.post("/chat", response_model=AssistantChatResponse, summary="Chat with Multilingual Assistant")
-async def chat_with_assistant(payload: AssistantChatRequest) -> AssistantChatResponse:
+def chat_with_assistant(payload: AssistantChatRequest) -> AssistantChatResponse:
     pref = None if payload.preferred_language in (None, "auto") else payload.preferred_language
     res = _assistant_service.chat(
         message=payload.message,

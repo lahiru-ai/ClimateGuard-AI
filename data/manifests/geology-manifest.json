@@ -1,0 +1,134 @@
+{
+  "dataset_id": "sri-lanka-geology-gsmb-and-glim",
+  "dataset_title": "Sri Lanka Geological Context: GSMB Access Assessment & Global GLiM v1.0 (PANGAEA 788537)",
+  "publisher": "Geological Survey and Mines Bureau (GSMB) Sri Lanka (formal request); University of Hamburg / PANGAEA (GLiM v1.0)",
+  "official_source_url": "https://www.gsmb.gov.lk/index.php?option=com_content&view=article&id=141&Itemid=195&lang=en",
+  "download_urls": [
+    "https://doi.pangaea.de/10.1594/PANGAEA.788537?format=textfile",
+    "https://www.dropbox.com/s/9vuowtebp9f1iud/LiMW_GIS%202015.gdb.zip?dl=1"
+  ],
+  "retrieved_at_utc": "2026-11-29T08:28:20.221208+00:00",
+  "version": "GSMB 1:100,000 Provisional Series (1994-1999+); GLiM v1.0 (Hartmann & Moosdorf, 2012)",
+  "license": "GSMB: restricted/commercial purchase; GLiM v1.0 PANGAEA 788537: CC BY 3.0",
+  "attribution": "GSMB Sri Lanka (official mapping authority); Hartmann & Moosdorf (2012) GLiM v1.0 via PANGAEA 788537",
+  "files": [
+    {
+      "path": "data/raw/geology/PANGAEA_788537_glim_wgs84_0point5deg.zip",
+      "size_bytes": 38670,
+      "sha256": "43b4ce3276b155d804db8ff9fb227d620b4c35015a4cf564eac4d06d2b69d88e",
+      "format": "ZIP (Esri ASCII 0.5-deg + class lookup)"
+    },
+    {
+      "path": "data/processed/geology/geology_gsmb_glim_assessment.json",
+      "size_bytes": 6054,
+      "sha256": "76992982100acb3ff532408414103fb1cf800f222b224c83c62f95bbbd55136c",
+      "format": "JSON"
+    }
+  ],
+  "crs": "EPSG:4326 (GLiM 0.5-deg ASCII grid)",
+  "resolution": "0.5 deg (~55.5 km) for GLiM PANGAEA 788537 (~1:3,750,000 vector source); 1:100,000 needed from GSMB",
+  "spatial_extent": {
+    "kalu_ganga_cells_sampled": 9
+  },
+  "temporal_extent": {
+    "epoch": "Static bedrock lithology (GLiM 2012 compilation)"
+  },
+  "variables_or_fields": [
+    "glim_code",
+    "lithology_class"
+  ],
+  "units": {
+    "glim_code": "categorical lithological class ID"
+  },
+  "nodata_representation": "-9999.0",
+  "record_or_dimension_summary": {
+    "kalu_ganga_05deg_cells": 9,
+    "gsmb_public_gis_links": 0
+  },
+  "missing_value_statistics": {
+    "cells_with_nodata": 3
+  },
+  "validation_results": {
+    "kalu_ganga_window_cells": [
+      {
+        "row": 165,
+        "col": 519,
+        "cell_center_lon": 79.75,
+        "cell_center_lat": 7.25,
+        "glim_code": null,
+        "lithology_label": "NoData"
+      },
+      {
+        "row": 165,
+        "col": 520,
+        "cell_center_lon": 80.25,
+        "cell_center_lat": 7.25,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 165,
+        "col": 521,
+        "cell_center_lon": 80.75,
+        "cell_center_lat": 7.25,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 166,
+        "col": 519,
+        "cell_center_lon": 79.75,
+        "cell_center_lat": 6.75,
+        "glim_code": null,
+        "lithology_label": "NoData"
+      },
+      {
+        "row": 166,
+        "col": 520,
+        "cell_center_lon": 80.25,
+        "cell_center_lat": 6.75,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 166,
+        "col": 521,
+        "cell_center_lon": 80.75,
+        "cell_center_lat": 6.75,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 167,
+        "col": 519,
+        "cell_center_lon": 79.75,
+        "cell_center_lat": 6.25,
+        "glim_code": null,
+        "lithology_label": "NoData"
+      },
+      {
+        "row": 167,
+        "col": 520,
+        "cell_center_lon": 80.25,
+        "cell_center_lat": 6.25,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 167,
+        "col": 521,
+        "cell_center_lon": 80.75,
+        "cell_center_lat": 6.25,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      }
+    ]
+  },
+  "known_limitations": [
+    "GSMB Sri Lanka publishes 21 1:100,000 Geology (Provisional Series) sheets (1994 BGS & 1999 AusAID), with zero public downloadable GIS Shapefile/GeoJSON endpoints verified on gsmb.gov.lk.",
+    "GLiM 0.5-deg (PANGAEA 788537) resolves Kalu Ganga basin with only 2-3 ~55 km cells (primarily Metamorphic Rocks `mt` / Unconsolidated `su` / NoData coastal boundary), which is far too coarse for local Highland Complex vs Wanni/Vijayan lithological boundaries, foliation dip, fracture zones, or saprolite susceptibility.",
+    "LiMW_GIS 2015.gdb.zip (1.14 GB global FileGDB) was NOT downloaded because global 1:3.75M polygons cannot replace GSMB 1:100,000 sheets for local Sri Lankan landslide engineering and FileGDB binary drivers are blocked under OS App Control."
+  ],
+  "acquisition_status": "ACQUIRED_WITH_LIMITATIONS",
+  "scientific_suitability_status": "NOT_SCIENTIFICALLY_SUITABLE"
+}

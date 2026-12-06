@@ -1,0 +1,67 @@
+{
+  "dataset_id": "sri-lanka-official-disaster-ref-dmc-nbro",
+  "dataset_title": "Sri Lanka Official Disaster & Landslide Reference Bulletins/Inventories (DMC & NBRO)",
+  "publisher": "Disaster Management Centre (DMC); National Building Research Organisation (NBRO / NBRI)",
+  "official_source_url": "https://www.dmc.gov.lk/index.php?option=com_dmcreports&view=reports&Itemid=273&lang=en",
+  "download_urls": [
+    "https://www.dmc.gov.lk/index.php?option=com_dmcreports&view=reports&Itemid=273&lang=en",
+    "https://www.nbro.gov.lk/index.php?lang=en",
+    "https://realtimerainfallmap.nbri.lk/"
+  ],
+  "retrieved_at_utc": "2026-11-29T08:31:16.023284+00:00",
+  "version": "Live public situation report & warning portals checked 2026-11-29",
+  "license": "Government of Sri Lanka public operational bulletins (historical inventory archives require institutional request to DMC/NBRO)",
+  "attribution": "Disaster Management Centre (DMC) Sri Lanka; National Building Research Organisation (NBRO)",
+  "files": [],
+  "crs": "Admin DSD/GND or landslide site point coordinates (institutional NBRO inventory)",
+  "resolution": "Bulletin/event level (DMC situation PDFs) & point/polygon landslide inventories (NBRO formal archive)",
+  "spatial_extent": {
+    "districts": [
+      "Ratnapura",
+      "Kalutara",
+      "Kalu Ganga Basin"
+    ]
+  },
+  "temporal_extent": {
+    "operational_live_pdfs": "10 recent bulletins visible in com_dmcreports",
+    "historical_archive": "Not exposed as bulk machine-readable archive"
+  },
+  "variables_or_fields": [
+    "DMC daily Water_level_&_Rainfall PDFs",
+    "DMC Situation_Report PDFs",
+    "DMC Landslide_EW_Report PDFs",
+    "NBRO district landslide warnings & realtime automated rain-gauge map"
+  ],
+  "units": {
+    "rainfall_mm": "mm",
+    "water_level": "m",
+    "affected_families_persons": "count"
+  },
+  "nodata_representation": "Narrative / PDF operational reporting tables",
+  "record_or_dimension_summary": {
+    "dmc_recent_pdfs_listed_page1": 10,
+    "sample_pdfs": [
+      "/images/dmcreports/Water_level_&_Rainfall_2026__1795938243.pdf",
+      "/images/dmcreports/Thunderstorm_advisory_Report_at_1200hrs_on_29__1795936976.pdf",
+      "/images/dmcreports/Situation_Report_on_2026__1795932262.pdf",
+      "/images/dmcreports/Water_level_&_Rainfall_2026__1795926070.pdf",
+      "/images/dmcreports/Water_level_&_Rainfall_2026__1795921576.pdf",
+      "/images/dmcreports/Weather_report_at_0530_hrs_on_2026__1795912531.pdf"
+    ]
+  },
+  "missing_value_statistics": {
+    "status": "not_acquired_bulk_inventory_requires_request"
+  },
+  "validation_results": {
+    "dmc_status": 200,
+    "nbro_status": 200,
+    "nbri_map_status": 200
+  },
+  "known_limitations": [
+    "DMC `com_dmcreports` publishes real-time operational PDF bulletins (`Water_level_&_Rainfall`, `Situation_Report`, `Landslide_EW_Report`) \u2014 NOT an indexed bulk CSV historical database.",
+    "National DMC `desinventar.lk:8081` portal returned HTTP 500 stale MySQL JDBC errors (`CommunicationsException`) on interactive queries (documented separately in Dataset A).",
+    "NBRO (`nbro.gov.lk`) and NBRI real-time rainfall telemetry (`realtimerainfallmap.nbri.lk`) expose operational landslide warning thresholds/articles and live station statuses, while NBRO's mapped historical landslide inventory & 1:10,000/1:50,000 Landslide Hazard Zonation GIS layers require formal research request/MoU."
+  ],
+  "acquisition_status": "SOURCE_IDENTIFIED",
+  "scientific_suitability_status": "SOURCE_IDENTIFIED"
+}

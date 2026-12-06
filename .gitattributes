@@ -1,0 +1,5 @@
+/data/processed/national/rainfall/chirps_v3_rnl_daily/chirps_v3_rnl_daily_lka_adm0.npz filter=lfs diff=lfs merge=lfs -text
+/data/processed/national/rainfall/chirps_v3_sat_daily/chirps_v3_sat_daily_lka_adm0.npz filter=lfs diff=lfs merge=lfs -text
+/data/raw/administrative_boundaries/geojson_extracted/lka_admin3.geojson filter=lfs diff=lfs merge=lfs -text
+/data/raw/administrative_boundaries/geojson_extracted/lka_admin4.geojson filter=lfs diff=lfs merge=lfs -text
+/data/raw/administrative_boundaries/lka_admin_boundaries.geojson.zip filter=lfs diff=lfs merge=lfs -text

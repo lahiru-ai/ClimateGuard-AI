@@ -1,0 +1,41 @@
+{
+  "manifest_id": "climateguard-jwks-authentication-test-results",
+  "verified_at": "2026-12-06T23:01:30+05:30",
+  "libraries": {
+    "pyjwt": "2.15.1",
+    "cryptography": "51.0.1"
+  },
+  "targeted_auth_suite": {
+    "command": "python -m pytest backend/tests/test_jwks_auth.py backend/tests/test_notifications_persistence_and_auth.py -v --tb=short",
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 4.75,
+    "status": "PASS"
+  },
+  "full_backend_regression": {
+    "command": "python -m pytest backend/tests -q --tb=short",
+    "collected": 230,
+    "passed": 222,
+    "failed": 0,
+    "skipped": 8,
+    "skipped_reason": "test_postgres_live_integration.py skipped when CG_TEST_POSTGRES_URL is unset",
+    "duration_seconds": 202.67,
+    "status": "PASS"
+  },
+  "frontend_regression": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "build_routes": 15,
+    "build": "PASS"
+  },
+  "verdicts": {
+    "es256_verification": "PASS",
+    "rs256_verification": "PASS",
+    "jwks_caching": "PASS",
+    "key_rotation": "PASS",
+    "hs256_compatibility": "PASS",
+    "production_fail_closed_behaviour": "PASS",
+    "live_supabase_project_integration": "NOT_TESTED"
+  }
+}

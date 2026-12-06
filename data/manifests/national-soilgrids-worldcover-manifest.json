@@ -1,0 +1,81 @@
+{
+  "manifest_id": "climateguard-national-soilgrids-worldcover",
+  "generated_at_utc": "2026-12-05T17:24:53.880516+00:00",
+  "soilgrids": {
+    "dataset_id": "isric-soilgrids-v2-national-sri-lanka",
+    "source_url": "https://maps.isric.org/",
+    "license": "CC BY 4.0",
+    "crs": "EPSG:4326",
+    "resolution": "0.00225 deg (~250 m)",
+    "status_flags": {
+      "downloaded": "PARTIAL (32/150 layers)",
+      "integrity_validated": true,
+      "spatially_validated": true,
+      "processed": "PARTIAL (32/150 layers clipped to Sri Lanka ADM0)",
+      "scientifically_validated": false
+    },
+    "preserved_raw_count": 26,
+    "newly_acquired_raw_count": 6,
+    "newly_acquired_files": [
+      "data/raw/soilgrids_national/soilgrids_clay_15-30cm_mean_lka_raw.tif",
+      "data/raw/soilgrids_national/soilgrids_clay_5-15cm_Q0.5_lka_raw.tif",
+      "data/raw/soilgrids_national/soilgrids_sand_5-15cm_mean_lka_raw.tif",
+      "data/raw/soilgrids_national/soilgrids_sand_5-15cm_Q0.05_lka_raw.tif",
+      "data/raw/soilgrids_national/soilgrids_sand_5-15cm_Q0.5_lka_raw.tif",
+      "data/raw/soilgrids_national/soilgrids_sand_5-15cm_uncertainty_lka_raw.tif"
+    ],
+    "processed_count": 32,
+    "missing_layers_count": 118,
+    "national_land_coverage_pct_for_acquired_layers": 94.484,
+    "blocker": "maps.isric.org WCS throughput throttled to ~2.2 KB/s on current network; 118 layers deferred",
+    "summary_csv": "data/processed/national/soil/sri_lanka_soilgrids_summary.csv"
+  },
+  "worldcover": {
+    "dataset_id": "esa-worldcover-2021-v200-national-sri-lanka",
+    "source_url": "https://esa-worldcover.org/en/data-access",
+    "license": "CC BY 4.0",
+    "crs": "EPSG:4326",
+    "resolution": "10 m nominal (1/12000 deg)",
+    "status_flags": {
+      "downloaded": "PARTIAL (1/4 tiles complete, 1 partial)",
+      "integrity_validated": "PARTIAL (N06E078 valid; N03E078.part incomplete)",
+      "spatially_validated": false,
+      "processed": false,
+      "scientifically_validated": false
+    },
+    "preserved_files": [
+      {
+        "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+        "size_bytes": 34407738,
+        "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+        "tile": "N06E078",
+        "status": "COMPLETE_PRESERVED"
+      },
+      {
+        "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif.part",
+        "size_bytes": 208468,
+        "sha256": "95caf5472b0df9d64f7f9b6967ff13552bcad30e2fd8bf51b1b8fc5d7b68a3b3",
+        "tile": "N03E078",
+        "status": "PARTIAL_PRESERVED"
+      }
+    ],
+    "missing_tiles": [
+      {
+        "tile": "N03E078",
+        "expected_bytes": 2233905,
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif"
+      },
+      {
+        "tile": "N06E081",
+        "expected_bytes": 19310758,
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E081_Map.tif"
+      },
+      {
+        "tile": "N09E078",
+        "expected_bytes": 92254923,
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E078_Map.tif"
+      }
+    ],
+    "blocker": "esa-worldcover.s3.eu-central-1.amazonaws.com throughput throttled to ~6.9 KB/s on current network (~4.6 hours for remaining 113.8 MB)"
+  }
+}

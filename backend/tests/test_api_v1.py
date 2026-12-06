@@ -60,12 +60,11 @@ def _asgi_request(
     async def send(message):
         sent_messages.append(message)
 
-    coro = app(scope, receive, send)
-    try:
-        while True:
-            coro.send(None)
-    except StopIteration:
-        pass
+    async def _drive():
+        await app(scope, receive, send)
+
+    import asyncio
+    asyncio.run(_drive())
 
     status_code = 500
     resp_headers: Dict[str, str] = {}
@@ -173,14 +172,24 @@ class TestClimateGuardAPIv1(unittest.TestCase):
         self.assertEqual(data["evidence_quality"], "Insufficient")
 
     def test_data_availability_honest_inventory(self):
-        """Data availability endpoint must honestly report missing Copernicus DEM and historical archives."""
+        """Data availability endpoint must honestly report locally available vs. missing datasets."""
         sc, _, body = _asgi_request("GET", "/api/v1/data/availability")
         self.assertEqual(sc, 200)
         data = json.loads(body)
         self.assertFalse(data["geographic_coverage"]["is_verified_watershed"])
         missing_names = [m["name"] for m in data["missing_datasets"]]
-        self.assertTrue(any("Copernicus DEM" in n for n in missing_names))
+        avail_names = [a["name"] for a in data["locally_available_datasets"]]
+        self.assertTrue(any("Copernicus DEM" in n for n in (missing_names + avail_names)))
         self.assertTrue(any("Historical Rainfall" in n for n in missing_names))
+        self.assertTrue(any("In-Situ Rain & River-Stage" in n for n in missing_names))
+
+        catalog_by_id = {c["id"]: c for c in data["registered_catalog_sources"]}
+        self.assertFalse(any(c.get("tier") == "measured" and c.get("has_measured_observations") for c in catalog_by_id.values()))
+        self.assertEqual(catalog_by_id["irrigation-dept-gauge-stages"]["tier"], "official_advisory")
+        self.assertEqual(catalog_by_id["hdx-srilanka-admin-boundaries"]["acquisition_status"], "planned")
+        self.assertFalse(catalog_by_id["hdx-srilanka-admin-boundaries"]["local_files_verified"])
+        self.assertEqual(catalog_by_id["hydrosheds-hydrorivers-v10"]["verification_status"], "candidate_unverified")
+        self.assertFalse(catalog_by_id["hydrosheds-hydrorivers-v10"]["is_official_government_data"])
 
     def test_gis_study_area_endpoint_preserves_unverified_flag(self):
         """Study-area GIS endpoint must return valid GeoJSON with is_verified_watershed=False."""
@@ -221,6 +230,14 @@ class TestClimateGuardAPIv1(unittest.TestCase):
 
         sc_bad, _, _ = _asgi_request("POST", "/api/v1/assessments/flood", raw_body=b"{bad json")
         self.assertEqual(sc_bad, 422)
+
+        sc_outside_lk, _, body_out = _asgi_request(
+            "POST",
+            "/api/v1/assessments/flood",
+            json_body=self._synthetic_payload(latitude=13.08, longitude=80.27),
+        )
+        self.assertEqual(sc_outside_lk, 400)
+        self.assertIn("outside supported Sri Lanka", body_out.decode("utf-8"))
 
     def test_production_hardening_disables_docs_and_blocks_x_user_id(self):
         """CG_ENV=production must disable /docs, restrict CORS, and block X-User-Id demo auth."""

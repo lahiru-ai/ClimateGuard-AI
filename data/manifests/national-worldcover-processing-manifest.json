@@ -1,0 +1,172 @@
+{
+  "manifest_id": "climateguard-national-worldcover-processing",
+  "generated_at_utc": "2026-12-06T02:09:04.114253+00:00",
+  "source_tiles": {
+    "N03E078": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N03E078_Map.pc.tif",
+      "size_bytes": 2233905,
+      "sha256": "e6ee55a91412731880f25f33634d260a910a577ec21725aaa8cdb50062cf5b4a"
+    },
+    "N06E078": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+      "size_bytes": 34407738,
+      "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899"
+    },
+    "N06E081": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E081_Map.pc.tif",
+      "size_bytes": 19310758,
+      "sha256": "484ca627ac65c6c69e0f1a5452fc7f6cb5624ce86bf17a7be9996a14442fee92"
+    },
+    "N09E078": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N09E078_Map.pc.tif",
+      "size_bytes": 92254923,
+      "sha256": "ef5465394f62ee330bbfaaf3f42d67c87e54397e512e742c872a50ad2592fe3a"
+    }
+  },
+  "processing_method": {
+    "runtime": "Python 3.14.7",
+    "windowed_reader": "_read_tiff_window_manual (1024-row bands)",
+    "adm0_clipping_method": "Pixel-centre inclusion against lka_admin0.geojson",
+    "resampling": "None (exact 1/12000 deg grid preserved, no interpolation)",
+    "output_layout": "Tiled (1024x1024), DEFLATE (zlib) compressed GeoTIFF (not claimed as COG)",
+    "temp_uncompressed_rasters_created": 0
+  },
+  "performance": {
+    "elapsed_seconds": 35.26,
+    "peak_rss_mb": 0.0
+  },
+  "outputs": {
+    "mosaic_tif": {
+      "path": "data/processed/national/worldcover/sri_lanka_worldcover_2021_v200.tif",
+      "size_bytes": 35825580,
+      "sha256": "fb1024e5ab8d87b6f8e96a7594d8f2aaed09068348915a25c998ef910eebf9a8",
+      "shape": [
+        48600,
+        30000
+      ],
+      "dtype": "uint8",
+      "crs": "EPSG:4326",
+      "bounds_wgs84": [
+        79.45,
+        5.85,
+        81.95,
+        9.9
+      ],
+      "resolution_deg": 8.333333333333333e-05,
+      "nodata": 0,
+      "tile_shape": [
+        1024,
+        1024
+      ],
+      "compression": "ADOBE_DEFLATE"
+    },
+    "class_statistics_csv": {
+      "path": "data/processed/national/worldcover/sri_lanka_worldcover_class_statistics.csv",
+      "size_bytes": 631,
+      "sha256": "2e95d05e5e736ca59c67c794d2b1f02f8508cafc3ea04bbbc5c9ba72a34690f5"
+    }
+  },
+  "coverage_summary": {
+    "total_grid_pixels": 1458000000,
+    "adm0_land_pixels": 779523093,
+    "valid_classified_pixels": 779523093,
+    "nodata_inside_adm0": 0,
+    "nodata_outside_adm0": 678476907,
+    "adm0_valid_coverage_pct": 100.0,
+    "area_calculation_note": "Latitude-corrected WGS84 ellipsoidal cell area per 1024-row band; NoData excluded from area."
+  },
+  "class_statistics": [
+    {
+      "class_code": 10,
+      "class_name": "Tree cover",
+      "valid_pixel_count": 561485683,
+      "pct_of_valid_classified": 72.0294,
+      "approx_area_km2": 47581.06,
+      "nodata_pixel_count_total_grid": 678476907,
+      "nodata_pixel_count_inside_adm0": 0
+    },
+    {
+      "class_code": 30,
+      "class_name": "Grassland",
+      "valid_pixel_count": 91855162,
+      "pct_of_valid_classified": 11.7835,
+      "approx_area_km2": 7778.422,
+      "nodata_pixel_count_total_grid": 678476907,
+      "nodata_pixel_count_inside_adm0": 0
+    },
+    {
+      "class_code": 40,
+      "class_name": "Cropland",
+      "valid_pixel_count": 90699218,
+      "pct_of_valid_classified": 11.6352,
+      "approx_area_km2": 7679.395,
+      "nodata_pixel_count_total_grid": 678476907,
+      "nodata_pixel_count_inside_adm0": 0
+    },
+    {
+      "class_code": 80,
+      "class_name": "Permanent water bodies",
+      "valid_pixel_count": 17270246,
+      "pct_of_valid_classified": 2.2155,
+      "approx_area_km2": 1462.073,
+      "nodata_pixel_count_total_grid": 678476907,
+      "nodata_pixel_count_inside_adm0": 0
+    },
+    {
+      "class_code": 50,
+      "class_name": "Built-up",
+      "valid_pixel_count": 9440946,
+      "pct_of_valid_classified": 1.2111,
+      "approx_area_km2": 800.285,
+      "nodata_pixel_count_total_grid": 678476907,
+      "nodata_pixel_count_inside_adm0": 0
+    },
+    {
+      "class_code": 60,
+      "class_name": "Bare / sparse vegetation",
+      "valid_pixel_count": 2966289,
+      "pct_of_valid_classified": 0.3805,
+      "approx_area_km2": 250.716,
+      "nodata_pixel_count_total_grid": 678476907,
+      "nodata_pixel_count_inside_adm0": 0
+    },
+    {
+      "class_code": 90,
+      "class_name": "Herbaceous wetland",
+      "valid_pixel_count": 2490738,
+      "pct_of_valid_classified": 0.3195,
+      "approx_area_km2": 210.545,
+      "nodata_pixel_count_total_grid": 678476907,
+      "nodata_pixel_count_inside_adm0": 0
+    },
+    {
+      "class_code": 95,
+      "class_name": "Mangroves",
+      "valid_pixel_count": 1669292,
+      "pct_of_valid_classified": 0.2141,
+      "approx_area_km2": 141.118,
+      "nodata_pixel_count_total_grid": 678476907,
+      "nodata_pixel_count_inside_adm0": 0
+    },
+    {
+      "class_code": 20,
+      "class_name": "Shrubland",
+      "valid_pixel_count": 1645519,
+      "pct_of_valid_classified": 0.2111,
+      "approx_area_km2": 138.965,
+      "nodata_pixel_count_total_grid": 678476907,
+      "nodata_pixel_count_inside_adm0": 0
+    }
+  ],
+  "independent_validation": {
+    "passed": true,
+    "checks": [
+      "Output dimensions [48600, 30000], CRS EPSG:4326, origin [79.45, 9.90], resolution 1/12000 deg, uint8, NoData=0.0",
+      "Tiled (1024x1024) ADOBE_DEFLATE GeoTIFF readability verified",
+      "Tile seams (6.0N, 81.0E, 9.0N) matched raw source tiles pixel-for-pixel",
+      "Ocean windows outside ADM0 verified 100% NoData=0",
+      "Independent full-grid windowed class count matched CSV 100% (779,523,093 valid pixels)",
+      "Output SHA-256 verified"
+    ]
+  }
+}

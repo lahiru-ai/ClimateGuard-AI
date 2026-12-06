@@ -7,6 +7,8 @@ sent to external providers.
 
 from datetime import datetime, timedelta
 import json
+from pathlib import Path
+import tempfile
 import unittest
 
 from backend.src.data.open_meteo_collector import COLOMBO_TZ
@@ -16,6 +18,7 @@ from backend.src.notifications.delivery import (
 )
 from backend.src.notifications.meteo_connector import MeteoAPIError, MeteoWASConnector
 from backend.src.notifications.models import DeliveryStatus, NotificationCategory
+from backend.src.notifications.repository import SQLiteNotificationRepository
 from backend.src.notifications.service import NotificationSafetyError, NotificationService
 from backend.src.services.warning_service import (
     WarningService,
@@ -67,12 +70,11 @@ def _asgi_with_user(
     async def send(m):
         sent.append(m)
 
-    coro = app(scope, receive, send)
-    try:
-        while True:
-            coro.send(None)
-    except StopIteration:
-        pass
+    async def _drive():
+        await app(scope, receive, send)
+
+    import asyncio
+    asyncio.run(_drive())
 
     sc = 500
     chunks = []
@@ -90,7 +92,12 @@ class TestNotificationSystem(unittest.TestCase):
     def setUp(self):
         self.now = datetime(2026, 11, 25, 19, 30, tzinfo=COLOMBO_TZ)
         self.warn_svc = WarningService()
-        self.notif_svc = NotificationService()
+        self._tmp_dir = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.repo = SQLiteNotificationRepository(db_path=Path(self._tmp_dir.name) / "notif_unit.db")
+        self.notif_svc = NotificationService(repository=self.repo)
+
+    def tearDown(self):
+        self._tmp_dir.cleanup()
 
     def _make_sample_warning(self, **overrides):
         raw = {

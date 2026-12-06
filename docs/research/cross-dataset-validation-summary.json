@@ -1,0 +1,458 @@
+{
+  "protected_files_integrity": {
+    "protected_files_checked": [
+      {
+        "path": "data/weather.db",
+        "size_bytes": 430080,
+        "mtime_utc": "2026-11-26T17:06:16.707762+00:00",
+        "sha256": "98b537e2bc6635a07110479ae89e87746a78c66f3a4ea64b28b206855bb88d29",
+        "exists": true
+      },
+      {
+        "path": "data/geo/watersheds/kalu_ganga_hydrobasins_l08_candidate.geojson",
+        "size_bytes": 115441,
+        "mtime_utc": "2026-11-27T17:29:17.608561+00:00",
+        "sha256": "d71b5c0e466a45c16acf1c30ddffe35d6db964cad90610bad781cfaee4ca387b",
+        "exists": true
+      },
+      {
+        "path": "data/geo/rivers/kalu_ganga_hydrorivers_candidate.geojson",
+        "size_bytes": 488113,
+        "mtime_utc": "2026-11-27T17:29:14.166104+00:00",
+        "sha256": "ab6729e52c5ec715045f7fc19f4229c076a41feb9fed25da17531ce91ba28af2",
+        "exists": true
+      },
+      {
+        "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+        "size_bytes": 2995555,
+        "mtime_utc": "2026-11-27T10:33:32.914263+00:00",
+        "sha256": "74c8e6a977714030250e9ad9fcd6e0945494a421fb60ebb34e59b37f7aa3de8b",
+        "exists": true
+      },
+      {
+        "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+        "size_bytes": 47653237,
+        "mtime_utc": "2026-11-27T10:45:59.299814+00:00",
+        "sha256": "bfa222f4daa21161409146061c752439eefdb3c6b16264799a25dae9f8f8655f",
+        "exists": true
+      },
+      {
+        "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc",
+        "size_bytes": 43025640,
+        "mtime_utc": "2026-11-27T12:16:04.486560+00:00",
+        "sha256": "17afdcbf5618a717b1377b3c21c4551bf6dd873987d13a97f2d1c269dd5ba44f",
+        "exists": true
+      },
+      {
+        "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc.meta.json",
+        "size_bytes": 415,
+        "mtime_utc": "2026-11-27T12:16:04.507816+00:00",
+        "sha256": "11d838c741266730402295194c3853cce002ab4e2f20600607be3222db32abce",
+        "exists": true
+      },
+      {
+        "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.tif",
+        "size_bytes": 19879048,
+        "mtime_utc": "2026-11-27T12:16:01.581088+00:00",
+        "sha256": "bf084a3285bd5d6415911e1a60faff9395770b44505e7b37dcc548c475adb9ac",
+        "exists": true
+      },
+      {
+        "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c.zip",
+        "size_bytes": 34308015,
+        "mtime_utc": "2026-11-27T16:52:21.639936+00:00",
+        "sha256": "878c56bb4253a7c86273dbf5babb0b7093d344f8448d71163b88605860074c16",
+        "exists": true
+      },
+      {
+        "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.dbf",
+        "size_bytes": 3556011,
+        "mtime_utc": "2026-11-27T17:00:48.196088+00:00",
+        "sha256": "9ab3cfea88968af8958a703c9b6b28ec77386667cba06863a4fd301806faa665",
+        "exists": true
+      },
+      {
+        "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.prj",
+        "size_bytes": 219,
+        "mtime_utc": "2026-11-27T17:00:48.196088+00:00",
+        "sha256": "514d90b133d45328d2d8a70e74c01e5cddc18196b90fff7cf818f0f381a11673",
+        "exists": true
+      },
+      {
+        "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.sbn",
+        "size_bytes": 278324,
+        "mtime_utc": "2026-11-27T17:00:48.196088+00:00",
+        "sha256": "0f0e0426c53eb8f9738e21e7bcc6483583051ab948167e1efa9b975c568d0e02",
+        "exists": true
+      },
+      {
+        "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.sbx",
+        "size_bytes": 15068,
+        "mtime_utc": "2026-11-27T17:00:48.196088+00:00",
+        "sha256": "7f1eb5b1df79b306c715fb2cc7de5db639efa363ad9540a6469e209c6c00e8ee",
+        "exists": true
+      },
+      {
+        "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.shp",
+        "size_bytes": 83669308,
+        "mtime_utc": "2026-11-27T17:00:48.481930+00:00",
+        "sha256": "eb54a8060e7220f3f54d2143a1f59d349d17f7bafc28f2d95bea94421e3acd16",
+        "exists": true
+      },
+      {
+        "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.shp.xml",
+        "size_bytes": 3595,
+        "mtime_utc": "2026-11-27T17:00:48.481930+00:00",
+        "sha256": "6f50ca810466c263b07ddaf462176505424c9c6411b5b55e87035dafb1ef752a",
+        "exists": true
+      },
+      {
+        "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.shx",
+        "size_bytes": 231356,
+        "mtime_utc": "2026-11-27T17:00:48.481930+00:00",
+        "sha256": "31df6904922f44f6c981d0b13ac091de4678bf4770d03e1c3f58b2f6c889fbdf",
+        "exists": true
+      },
+      {
+        "path": "data/geo/rivers/raw/HydroRIVERS_v10_as_shp.zip",
+        "size_bytes": 90510995,
+        "mtime_utc": "2026-11-27T16:41:49.063131+00:00",
+        "sha256": "29780b0a75f90024f22e7e2029e5e3045f7325cda0528db65c5cc4c864b98525",
+        "exists": true
+      },
+      {
+        "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.dbf",
+        "size_bytes": 147183259,
+        "mtime_utc": "2026-11-27T17:00:47.543662+00:00",
+        "sha256": "676f21c0ffa68f4655d21263067e57a99f05608a03db20cbdd5a3d1904d325ff",
+        "exists": true
+      },
+      {
+        "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.prj",
+        "size_bytes": 145,
+        "mtime_utc": "2026-11-27T17:00:47.543662+00:00",
+        "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+        "exists": true
+      },
+      {
+        "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.sbn",
+        "size_bytes": 12055780,
+        "mtime_utc": "2026-11-27T17:00:47.585007+00:00",
+        "sha256": "7335a4e6d72abe4ce2572cd1099fdb9798582ca39d51508d55fdc31e765cf2ec",
+        "exists": true
+      },
+      {
+        "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.sbx",
+        "size_bytes": 182788,
+        "mtime_utc": "2026-11-27T17:00:47.588927+00:00",
+        "sha256": "489f64c2adf5eb8c5981e8125fb69cfa4ca65f0b96cf457f31b6ea9f6742f0d6",
+        "exists": true
+      },
+      {
+        "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.shp",
+        "size_bytes": 207445068,
+        "mtime_utc": "2026-11-27T17:00:48.149724+00:00",
+        "sha256": "827e03a8e419b9578d5f246bcce1c93de1a0bd561a9f572fe84606c5d36d31fa",
+        "exists": true
+      },
+      {
+        "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.shx",
+        "size_bytes": 11431772,
+        "mtime_utc": "2026-11-27T17:00:48.190231+00:00",
+        "sha256": "c2627246c48acddb2a9b748964d3e7cbe39b5fdd0c94cbd480f6644a707a6654",
+        "exists": true
+      },
+      {
+        "path": "data/reference/official_thresholds.json",
+        "size_bytes": 3995,
+        "mtime_utc": "2026-11-25T13:02:28.760370+00:00",
+        "sha256": "917afa066f96e373abcef18a3967df25c0e16dcf5fe4553a6f6a063ad20958ae",
+        "exists": true
+      }
+    ],
+    "weather_db_baseline_sha256_match": true
+  },
+  "desinventar_vs_chirps": {
+    "overlapping_desinventar_events_2016_2019": 460,
+    "events_with_3d_chirps_aoi_max_ge_20mm_rnl": 418,
+    "events_with_3d_chirps_aoi_max_ge_20mm_sat": 441,
+    "top_severity_event_rainfall_alignment": [
+      {
+        "date": "2017-05-26",
+        "district": "Kalutara",
+        "division": "Bulathsinhala",
+        "event": "FLOOD",
+        "deaths": 37,
+        "families_affected": 15098,
+        "rnl_1d_aoi_max_mm": 39.1016,
+        "sat_1d_aoi_max_mm": 183.6194,
+        "rnl_3d_aoi_mean_sum_mm": 110.76,
+        "sat_3d_aoi_mean_sum_mm": 255.7,
+        "rnl_3d_aoi_max_sum_mm": 180.25,
+        "sat_3d_aoi_max_sum_mm": 425.87
+      },
+      {
+        "date": "2003-05-19",
+        "district": "Ratnapura",
+        "division": "Elapatha",
+        "event": "LANDSLIDE",
+        "deaths": 56,
+        "families_affected": 2218,
+        "rnl_1d_aoi_max_mm": 24.6834,
+        "sat_1d_aoi_max_mm": 0.4984,
+        "rnl_3d_aoi_mean_sum_mm": 58.75,
+        "sat_3d_aoi_mean_sum_mm": 99.03,
+        "rnl_3d_aoi_max_sum_mm": 109.63,
+        "sat_3d_aoi_max_sum_mm": 174.91
+      },
+      {
+        "date": "2003-05-17",
+        "district": "Ratnapura",
+        "division": "Ratnapura",
+        "event": "FLOOD",
+        "deaths": 9,
+        "families_affected": 3061,
+        "rnl_1d_aoi_max_mm": 49.5595,
+        "sat_1d_aoi_max_mm": 168.2252,
+        "rnl_3d_aoi_mean_sum_mm": 125.77,
+        "sat_3d_aoi_mean_sum_mm": 127.63,
+        "rnl_3d_aoi_max_sum_mm": 193.41,
+        "sat_3d_aoi_max_sum_mm": 319.51
+      },
+      {
+        "date": "2017-05-24",
+        "district": "Ratnapura",
+        "division": "Kuruvita",
+        "event": "LANDSLIDE",
+        "deaths": null,
+        "families_affected": 5778,
+        "rnl_1d_aoi_max_mm": 49.3274,
+        "sat_1d_aoi_max_mm": 55.5528,
+        "rnl_3d_aoi_mean_sum_mm": 85.61,
+        "sat_3d_aoi_mean_sum_mm": 48.59,
+        "rnl_3d_aoi_max_sum_mm": 141.54,
+        "sat_3d_aoi_max_sum_mm": 101.76
+      },
+      {
+        "date": "2018-05-20",
+        "district": "Ratnapura",
+        "division": "Elapatha",
+        "event": "FLOOD",
+        "deaths": null,
+        "families_affected": 2305,
+        "rnl_1d_aoi_max_mm": 76.4228,
+        "sat_1d_aoi_max_mm": 145.0466,
+        "rnl_3d_aoi_mean_sum_mm": 97.64,
+        "sat_3d_aoi_mean_sum_mm": 128.8,
+        "rnl_3d_aoi_max_sum_mm": 144.15,
+        "sat_3d_aoi_max_sum_mm": 213.31
+      },
+      {
+        "date": "2003-05-20",
+        "district": "Ratnapura",
+        "division": "Ratnapura",
+        "event": "LANDSLIDE",
+        "deaths": 6,
+        "families_affected": 350,
+        "rnl_1d_aoi_max_mm": 18.4613,
+        "sat_1d_aoi_max_mm": 3.5841,
+        "rnl_3d_aoi_mean_sum_mm": 39.1,
+        "sat_3d_aoi_mean_sum_mm": 0.77,
+        "rnl_3d_aoi_max_sum_mm": 78.54,
+        "sat_3d_aoi_max_sum_mm": 10.27
+      },
+      {
+        "date": "2018-10-06",
+        "district": "Kalutara",
+        "division": "Mathugama",
+        "event": "FLOOD",
+        "deaths": 2,
+        "families_affected": 1470,
+        "rnl_1d_aoi_max_mm": 50.9358,
+        "sat_1d_aoi_max_mm": 160.4377,
+        "rnl_3d_aoi_mean_sum_mm": 71.74,
+        "sat_3d_aoi_mean_sum_mm": 128.79,
+        "rnl_3d_aoi_max_sum_mm": 122.96,
+        "sat_3d_aoi_max_sum_mm": 305.89
+      },
+      {
+        "date": "2016-05-15",
+        "district": "Kalutara",
+        "division": "Bulathsinhala",
+        "event": "FLOOD",
+        "deaths": null,
+        "families_affected": 1415,
+        "rnl_1d_aoi_max_mm": 170.5343,
+        "sat_1d_aoi_max_mm": 181.1205,
+        "rnl_3d_aoi_mean_sum_mm": 233.16,
+        "sat_3d_aoi_mean_sum_mm": 209.64,
+        "rnl_3d_aoi_max_sum_mm": 361.07,
+        "sat_3d_aoi_max_sum_mm": 371.68
+      },
+      {
+        "date": "2003-05-06",
+        "district": "Kalutara",
+        "division": "Mathugama",
+        "event": "FLOOD",
+        "deaths": 3,
+        "families_affected": 195,
+        "rnl_1d_aoi_max_mm": 54.0767,
+        "sat_1d_aoi_max_mm": 71.4201,
+        "rnl_3d_aoi_mean_sum_mm": 59.39,
+        "sat_3d_aoi_mean_sum_mm": 59.83,
+        "rnl_3d_aoi_max_sum_mm": 101.44,
+        "sat_3d_aoi_max_sum_mm": 123.04
+      },
+      {
+        "date": "2016-05-16",
+        "district": "Ratnapura",
+        "division": "Kiriella",
+        "event": "FLOOD",
+        "deaths": 1,
+        "families_affected": 997,
+        "rnl_1d_aoi_max_mm": 140.8765,
+        "sat_1d_aoi_max_mm": 63.3422,
+        "rnl_3d_aoi_mean_sum_mm": 243.57,
+        "sat_3d_aoi_mean_sum_mm": 200.92,
+        "rnl_3d_aoi_max_sum_mm": 414.13,
+        "sat_3d_aoi_max_sum_mm": 334.84
+      },
+      {
+        "date": "2003-05-31",
+        "district": "Ratnapura",
+        "division": "Kalawana",
+        "event": "LANDSLIDE",
+        "deaths": 8,
+        "families_affected": 111,
+        "rnl_1d_aoi_max_mm": 3.3552,
+        "sat_1d_aoi_max_mm": 15.4305,
+        "rnl_3d_aoi_mean_sum_mm": 2.84,
+        "sat_3d_aoi_mean_sum_mm": 4.24,
+        "rnl_3d_aoi_max_sum_mm": 11.77,
+        "sat_3d_aoi_max_sum_mm": 29.14
+      },
+      {
+        "date": "2003-05-18",
+        "district": "Ratnapura",
+        "division": "Ratnapura",
+        "event": "LANDSLIDE",
+        "deaths": 8,
+        "families_affected": null,
+        "rnl_1d_aoi_max_mm": 35.3912,
+        "sat_1d_aoi_max_mm": 6.1839,
+        "rnl_3d_aoi_mean_sum_mm": 105.28,
+        "sat_3d_aoi_mean_sum_mm": 126.13,
+        "rnl_3d_aoi_max_sum_mm": 169.94,
+        "sat_3d_aoi_max_sum_mm": 260.17
+      }
+    ]
+  },
+  "dsd_vs_basin": {
+    "ratnapura_kalutara_adm3_total": 32,
+    "dsds_centroid_inside_candidate_or_aoi": 21,
+    "events_in_basin_centroid_dsds": 1610,
+    "dsds_centroid_outside_candidate_and_aoi": 11,
+    "events_in_peripheral_district_dsds": 662,
+    "peripheral_district_dsds_detail": [
+      {
+        "district": "Kalutara",
+        "dsd_name": "Panadura",
+        "adm3_pcode": "LK1303",
+        "area_km2": 45.379,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 45
+      },
+      {
+        "district": "Kalutara",
+        "dsd_name": "Beruwala",
+        "adm3_pcode": "LK1324",
+        "area_km2": 73.48,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 28
+      },
+      {
+        "district": "Kalutara",
+        "dsd_name": "Matugama",
+        "adm3_pcode": "LK1330",
+        "area_km2": 138.805,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 46
+      },
+      {
+        "district": "Kalutara",
+        "dsd_name": "Walallawita",
+        "adm3_pcode": "LK1339",
+        "area_km2": 211.521,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 45
+      },
+      {
+        "district": "Ratnapura",
+        "dsd_name": "Imbulpe",
+        "adm3_pcode": "LK9115",
+        "area_km2": 254.812,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 144
+      },
+      {
+        "district": "Ratnapura",
+        "dsd_name": "Balangoda",
+        "adm3_pcode": "LK9118",
+        "area_km2": 183.309,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 204
+      },
+      {
+        "district": "Ratnapura",
+        "dsd_name": "Godakawela",
+        "adm3_pcode": "LK9142",
+        "area_km2": 152.005,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 41
+      },
+      {
+        "district": "Ratnapura",
+        "dsd_name": "Weligepola",
+        "adm3_pcode": "LK9145",
+        "area_km2": 197.861,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 34
+      },
+      {
+        "district": "Ratnapura",
+        "dsd_name": "Embilipitiya",
+        "adm3_pcode": "LK9148",
+        "area_km2": 388.51,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 42
+      },
+      {
+        "district": "Ratnapura",
+        "dsd_name": "Kolonna",
+        "adm3_pcode": "LK9151",
+        "area_km2": 177.709,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 33
+      },
+      {
+        "district": "Ratnapura",
+        "dsd_name": "Kalthota",
+        "adm3_pcode": "LK9154",
+        "area_km2": 97.558,
+        "centroid_in_candidate_hydrobasins_4080049010": false,
+        "centroid_in_approx_aoi": false,
+        "desinventar_events": 0
+      }
+    ]
+  }
+}

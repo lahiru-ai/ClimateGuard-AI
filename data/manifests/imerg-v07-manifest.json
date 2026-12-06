@@ -1,0 +1,81 @@
+{
+  "dataset_id": "nasa-gpm-imerg-v07-daily-final",
+  "dataset_title": "NASA GPM IMERG Final Precipitation L3 1 day 0.1 degree x 0.1 degree V07 (GPM_3IMERGDF.07)",
+  "publisher": "NASA GES DISC (Goddard Earth Sciences Data and Information Services Center)",
+  "official_source_url": "https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGDF_07/summary",
+  "download_urls": [
+    "https://gpm1.gesdisc.eosdis.nasa.gov/data/GPM_L3/GPM_3IMERGDF.07/2024/01/3B-DAY.MS.MRG.3IMERG.20240101-S000000-E235959.V07B.nc4",
+    "https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGDF.07/2024/01/3B-DAY.MS.MRG.3IMERG.20240101-S000000-E235959.V07B.nc4"
+  ],
+  "retrieved_at_utc": "2026-11-29T08:22:35.585933+00:00",
+  "version": "V07 / V07B (`GPM_3IMERGDF.07` Daily Final Run)",
+  "license": "NASA Earth Science Data Policy (free & open; NASA Earthdata Login required)",
+  "attribution": "Huffman, G.J., E.F. Stocker, D.T. Bolvin, E.J. Nelkin, Jackson Tan (2023), GPM IMERG Final Precipitation L3 1 day 0.1 degree x 0.1 degree V07, Greenbelt, MD, GES DISC",
+  "files": [],
+  "crs": "EPSG:4326 (WGS 84 Geographic Grid)",
+  "resolution": "0.10 deg x 0.10 deg (~11.1 km at Kalu Ganga latitude 6.7 deg N), Daily (00:00-23:59 UTC)",
+  "spatial_extent": {
+    "aoi_bounds": [
+      79.9,
+      6.4,
+      80.7,
+      6.95
+    ],
+    "global_coverage": [
+      -90.0,
+      -180.0,
+      90.0,
+      180.0
+    ]
+  },
+  "temporal_extent": {
+    "product_span": "2000-06-01 to near-present (~3.5 month Final latency)",
+    "acquired_span": "None (paused on auth)"
+  },
+  "variables_or_fields": [
+    "precipitation (satellite-gauge combined, mm/day)",
+    "precipitation_cnt",
+    "HQprecipitation (high-quality PMW, mm/day)",
+    "IRprecipitation (IR-only, mm/day)",
+    "randomError (mm/day)",
+    "probabilityLiquidPrecipitation (%)"
+  ],
+  "units": {
+    "precipitation": "mm/day"
+  },
+  "nodata_representation": "-9999.9 (CF-compliant `_FillValue` in HDF5/NetCDF-4)",
+  "record_or_dimension_summary": {
+    "acquired_files": 0,
+    "status": "PAUSED_AUTH_REQUIRED",
+    "probe": {
+      "http_data_url": "https://gpm1.gesdisc.eosdis.nasa.gov/data/GPM_L3/GPM_3IMERGDF.07/2024/01/3B-DAY.MS.MRG.3IMERG.20240101-S000000-E235959.V07B.nc4",
+      "http_status": 302,
+      "www_authenticate": null,
+      "redirect_location": "https://urs.earthdata.nasa.gov/oauth/authorize/?scope=uid&app_type=401&client_id=e2WVk8Pw6weeLUKZYOxvTQ&response_type=code&redirect_uri=https%3A%2F%2Fgpm1.gesdisc.eosdis.nasa.gov%2Fdata-redirect&state=aHR0cHM6Ly9ncG0xLmdlc2Rpc2MuZW9zZGlzLm5hc2EuZ292L2RhdGEvR1BNX0wzL0dQTV8zSU1FUkdERi4wNy8yMDI0LzAxLzNCLURBWS5NUy5NUkcuM0lNRVJHLjIwMjQwMTAxLVMwMDAwMDAtRTIzNTk1OS5WMDdCLm5jNA",
+      "opendap_info_status": 200,
+      "local_netrc_present": false,
+      "earthdata_token_env_present": false
+    }
+  },
+  "missing_value_statistics": {
+    "status": "not_acquired_auth_required"
+  },
+  "validation_results": {
+    "public_endpoint_probe": {
+      "http_data_url": "https://gpm1.gesdisc.eosdis.nasa.gov/data/GPM_L3/GPM_3IMERGDF.07/2024/01/3B-DAY.MS.MRG.3IMERG.20240101-S000000-E235959.V07B.nc4",
+      "http_status": 302,
+      "www_authenticate": null,
+      "redirect_location": "https://urs.earthdata.nasa.gov/oauth/authorize/?scope=uid&app_type=401&client_id=e2WVk8Pw6weeLUKZYOxvTQ&response_type=code&redirect_uri=https%3A%2F%2Fgpm1.gesdisc.eosdis.nasa.gov%2Fdata-redirect&state=aHR0cHM6Ly9ncG0xLmdlc2Rpc2MuZW9zZGlzLm5hc2EuZ292L2RhdGEvR1BNX0wzL0dQTV8zSU1FUkdERi4wNy8yMDI0LzAxLzNCLURBWS5NUy5NUkcuM0lNRVJHLjIwMjQwMTAxLVMwMDAwMDAtRTIzNTk1OS5WMDdCLm5jNA",
+      "opendap_info_status": 200,
+      "local_netrc_present": false,
+      "earthdata_token_env_present": false
+    }
+  },
+  "known_limitations": [
+    "Requires NASA Earthdata Login account plus GES DISC application authorization (`NASA GESDISC DATA ARCHIVE`) and `.netrc`/`_netrc` or bearer token (`ACCESS_REQUIRES_AUTHENTICATION`).",
+    "0.10 deg (~11.1 km) resolution resolves only ~5-6 grid cells over narrow steep topographic gradients of Kalu Ganga headwaters (~2,200 m peaks), causing orographic underestimation of extreme convective bursts unless cross-checked against gauges.",
+    "IMERG Final Run carries ~3.5-month latency; CHIRPS v3 `sat` indirectly embeds IMERG Late V07 ratios within pentadal disaggregation."
+  ],
+  "acquisition_status": "ACCESS_REQUIRES_AUTHENTICATION",
+  "scientific_suitability_status": "ACCESS_REQUIRES_AUTHENTICATION"
+}

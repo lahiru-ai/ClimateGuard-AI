@@ -257,6 +257,40 @@ class TestFloodRiskEngine(unittest.TestCase):
         self.assertIn("terrain_drainage_context", r1["indicators"])
         self.assertIn("historical_flood_evidence", r1["indicators"])
 
+    def test_unvalidated_flow_accumulation_is_excluded_by_default(self):
+        """Unvalidated D8 flow_accumulation_cells must not alter default flood scores until validated."""
+        fv_putupaula_like = self._make_fv(
+            station_id="KG-PUT",
+            latitude=6.69,
+            longitude=80.10,
+            rain_1h_mm=0.0,
+            rain_3h_mm=0.0,
+            rain_24h_mm=30.0,
+            rain_72h_mm=60.0,
+            api_7d_mm=None,
+            elevation_m=12.82,
+            slope_degrees=2.66,
+            flow_accumulation_cells=1.0,
+        )
+        res_gated = self.engine.assess(fv_putupaula_like, assessment_time=self.obs_time)
+        res_validated = self.engine.assess(
+            fv_putupaula_like, is_hydrology_validated=True, assessment_time=self.obs_time
+        )
+
+        # Gated mode uses only DEM elevation + slope (not unvalidated D8 flow_accumulation_cells=1.0)
+        self.assertNotIn(
+            "flow_accumulation_cells",
+            res_gated.indicators["terrain_drainage_context"]["input_features"],
+        )
+        self.assertIn(
+            "flow_accumulation_cells (excluded: unvalidated hydrology)",
+            res_gated.missing_features,
+        )
+        self.assertIn("flow_accumulation_cells (unvalidated D8 hydrology)", res_gated.excluded_unvalidated_indicators)
+        self.assertNotEqual(res_gated.provisional_composite_index, res_validated.provisional_composite_index)
+        self.assertEqual(res_gated.risk_category, FloodRiskCategory.MODERATE.value)
+        self.assertEqual(res_validated.risk_category, FloodRiskCategory.LOW.value)
+
 
 if __name__ == "__main__":
     unittest.main()

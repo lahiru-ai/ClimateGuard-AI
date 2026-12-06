@@ -1,0 +1,142 @@
+{
+  "register_id": "climateguard-ground-truth-acquisition-register",
+  "generated_at": "2026-12-05T18:18:00+05:30",
+  "study_area": "Kalu Ganga Basin, Sri Lanka (79.90E-80.70E, 6.40N-6.95N; Ratnapura & Kalutara Districts)",
+  "existing_inventory_classification": [
+    {
+      "dataset": "CHIRPS v3.0 Daily (rnl & sat) & Monthly",
+      "evidence_class": "SATELLITE_ESTIMATE_AND_MODEL_DISAGGREGATION",
+      "is_local_ground_truth": false,
+      "status": "PUBLICLY_AVAILABLE",
+      "coverage": "rnl: 1981-01-01..2026-10-31 (16,740d); sat: 1998-01-01..2026-10-31 (10,531d); 0.05 deg"
+    },
+    {
+      "dataset": "Open-Meteo NWP Historical & Forecast",
+      "evidence_class": "MODELLED_NWP_ESTIMATE",
+      "is_local_ground_truth": false,
+      "status": "PUBLICLY_AVAILABLE",
+      "coverage": "Live 72h past + 24h forecast (~9-11 km grid); station weather.db stale at 2026-11-26"
+    },
+    {
+      "dataset": "Copernicus DEM GLO-30 & Derived D8/TWI",
+      "evidence_class": "SATELLITE_DSM_AND_DERIVED_DATA",
+      "is_local_ground_truth": false,
+      "status": "PUBLICLY_AVAILABLE",
+      "coverage": "Kalu Ganga AOI (~30.8 m); elevation/slope SOURCE_VERIFIED, D8/TWI UNVALIDATED"
+    },
+    {
+      "dataset": "HydroSHEDS HydroRIVERS & HydroBASINS L08",
+      "evidence_class": "DERIVED_CANDIDATE_HYDROGRAPHY",
+      "is_local_ground_truth": false,
+      "status": "PUBLICLY_AVAILABLE",
+      "coverage": "Candidate basin MAIN_BAS=4080049010 (~500 m); NOT official government boundary"
+    },
+    {
+      "dataset": "ESA WorldCover 2021 v200",
+      "evidence_class": "SATELLITE_DERIVED_LAND_COVER",
+      "is_local_ground_truth": false,
+      "status": "PUBLICLY_AVAILABLE",
+      "coverage": "Kalu Ganga AOI (10 m, 2021 epoch)"
+    },
+    {
+      "dataset": "ISRIC SoilGrids 250m v2.0",
+      "evidence_class": "MODEL_PREDICTED_SOIL_PROPERTIES",
+      "is_local_ground_truth": false,
+      "status": "PUBLICLY_AVAILABLE",
+      "coverage": "94/129 WCS layers acquired (~250 m, 0-100 cm); 35 upstream WCS read failures"
+    },
+    {
+      "dataset": "DesInventar Sri Lanka (Ratnapura & Kalutara)",
+      "evidence_class": "ADMINISTRATIVE_HISTORICAL_RECORDS",
+      "is_local_ground_truth": false,
+      "status": "PUBLICLY_AVAILABLE",
+      "coverage": "1974-10-01..2019-12-31 (2,300 rows; 6 verified basin coords, 1,014 ADM4 GN matches)"
+    },
+    {
+      "dataset": "Sri Lanka Administrative Boundaries (HDX COD-AB)",
+      "evidence_class": "OFFICIAL_ADMINISTRATIVE_BOUNDARIES",
+      "is_local_ground_truth": false,
+      "status": "PUBLICLY_AVAILABLE",
+      "coverage": "ADM0-ADM4 polygons (Ratnapura & Kalutara 1,337 GNs, 32 DSDs)"
+    },
+    {
+      "dataset": "Official Reference Thresholds & Portal Samples",
+      "evidence_class": "OFFICIAL_REFERENCE_CRITERIA_ONLY",
+      "is_local_ground_truth": false,
+      "status": "PUBLICLY_AVAILABLE",
+      "coverage": "Static NBRO/Irrigation thresholds JSON + 2026-11-29 sample bulletins; 0 observed time series"
+    }
+  ],
+  "missing_ground_truth_targets": [
+    {
+      "priority": "P0",
+      "target_id": "GT-IRR-01",
+      "institution": "Department of Irrigation, Sri Lanka",
+      "dataset_name": "Kalu Ganga River Stage, Rating Curves, Discharge & Gauge GIS",
+      "availability_status": "REQUEST_REQUIRED",
+      "target_period": "2003-01-01 to present (or 1981-present)",
+      "key_stations": ["Ratnapura", "Ellagawa", "Millakanda", "Putupaula"],
+      "validation_role": "Flood-stage threshold calibration, D8/TWI hydrological validation, hydraulic verification"
+    },
+    {
+      "priority": "P0",
+      "target_id": "GT-MET-01",
+      "institution": "Department of Meteorology, Sri Lanka",
+      "dataset_name": "Daily 08:30 SLST & Sub-Daily Rain Gauge Observations + Station Metadata",
+      "availability_status": "REQUEST_REQUIRED",
+      "target_period": "1981-01-01 to present",
+      "key_stations": ["Ratnapura", "Kalutara", "Agalawatta", "Pelmadulla", "Balangoda", "Eheliyagoda"],
+      "validation_role": "CHIRPS v3.0 rnl/sat & Open-Meteo bias correction, storm-peak validation"
+    },
+    {
+      "priority": "P0",
+      "target_id": "GT-NBRO-01",
+      "institution": "National Building Research Organisation (NBRO - LRRMD)",
+      "dataset_name": "Verified Historical Landslide Inventory & 1:10k/1:50k Hazard Zonation GIS",
+      "availability_status": "REQUEST_REQUIRED",
+      "target_period": "Multi-decade historical archive to present",
+      "key_stations": ["Ratnapura District", "Kalutara District"],
+      "validation_role": "Pixel/slope-scale landslide ROC/PR validation and threshold calibration"
+    },
+    {
+      "priority": "P1",
+      "target_id": "GT-DMC-01",
+      "institution": "Disaster Management Centre (DMC)",
+      "dataset_name": "Post-2019 Disaster Incident Table (2020-2026) & DesInventar Locality/Duplicate Reconciliation",
+      "availability_status": "ACCESS_BLOCKED",
+      "target_period": "2020-01-01 to 2026-present (plus 1974-2019 QA)",
+      "key_stations": ["Ratnapura & Kalutara DSD/GND"],
+      "validation_role": "Unblocks temporal holdout validation (2020-2026) & resolves 373 ambiguous / 134 unresolved records"
+    },
+    {
+      "priority": "P1",
+      "target_id": "GT-GSMB-01",
+      "institution": "Geological Survey and Mines Bureau (GSMB)",
+      "dataset_name": "1:100,000 Provisional Geology Sheets & 1:50,000 Kalutara Sheet 73 GIS",
+      "availability_status": "REQUEST_REQUIRED",
+      "target_period": "Published editions (1995-2016+)",
+      "key_stations": ["Kalu Ganga Basin sheets"],
+      "validation_role": "Replaces unsuitable 0.5 deg GLiM v1.0 for landslide lithology/faults"
+    },
+    {
+      "priority": "P2",
+      "target_id": "AUX-NASA-01",
+      "institution": "NASA GES DISC",
+      "dataset_name": "GPM IMERG V07 Daily Final (GPM_3IMERGDF.07)",
+      "availability_status": "AUTHENTICATION_REQUIRED",
+      "target_period": "2000-06-01 to present",
+      "key_stations": ["Kalu Ganga AOI (0.10 deg)"],
+      "validation_role": "Independent satellite precipitation cross-check alongside CHIRPS v3.0"
+    },
+    {
+      "priority": "P2",
+      "target_id": "AUX-CEMS-01",
+      "institution": "ECMWF / Copernicus EWDS",
+      "dataset_name": "CEMS GloFAS Historical River Discharge Reanalysis (v4.0/v5.0)",
+      "availability_status": "AUTHENTICATION_REQUIRED",
+      "target_period": "1979-01-01 to present",
+      "key_stations": ["Kalu Ganga AOI (0.05 deg)"],
+      "validation_role": "Modelled discharge reanalysis cross-check (NOT physical gauge replacement)"
+    }
+  ]
+}

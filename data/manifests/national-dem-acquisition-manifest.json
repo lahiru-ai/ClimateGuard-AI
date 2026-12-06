@@ -1,0 +1,420 @@
+{
+  "manifest_id": "climateguard-national-dem-acquisition",
+  "generated_at_utc": "2026-12-06T05:04:40.468630+00:00",
+  "sas_token_fetches": 2,
+  "existing_valid_tiles": [
+    {
+      "tile": "Copernicus_DSM_COG_10_N05_00_E080_00_DEM",
+      "status": "VALID_COMPLETE",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N05_00_E080_00_DEM.tif",
+      "size_bytes": 1213814,
+      "expected_bytes_aws": 1213814,
+      "sha256": "4f8276c4efe55a684b298e4892704d3a0a05d10035fc57851752aed7e660dbbb",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs_epsg": 4326,
+      "min_m": -2.708,
+      "max_m": 154.115,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N05_00_E080_00_DEM/Copernicus_DSM_COG_10_N05_00_E080_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N05_00_E080_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N06_00_E079_00_DEM",
+      "status": "VALID_COMPLETE",
+      "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+      "size_bytes": 2995555,
+      "expected_bytes_aws": 2995555,
+      "sha256": "74c8e6a977714030250e9ad9fcd6e0945494a421fb60ebb34e59b37f7aa3de8b",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs_epsg": 4326,
+      "min_m": -9.875,
+      "max_m": 92.404,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E079_00_DEM/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N06_00_E080_00_DEM",
+      "status": "VALID_COMPLETE",
+      "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+      "size_bytes": 47653237,
+      "expected_bytes_aws": 47653237,
+      "sha256": "bfa222f4daa21161409146061c752439eefdb3c6b16264799a25dae9f8f8655f",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs_epsg": 4326,
+      "min_m": -21.441,
+      "max_m": 2510.3,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E080_00_DEM/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif"
+    }
+  ],
+  "acquired_tiles": [
+    {
+      "tile": "Copernicus_DSM_COG_10_N06_00_E081_00_DEM",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N06_00_E081_00_DEM.tif",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N06_00_E081_00_DEM.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 27972083,
+      "size_bytes": 27972083,
+      "avg_kbps": 344.43,
+      "acquired_at_utc": "2026-12-06T04:57:28.338787+00:00",
+      "validation": {
+        "valid": true,
+        "size_bytes": 27972083,
+        "sha256": "2392d0a7741db9817f13997c487f62c6b2682997eeca29df3ab8b40c2af05119",
+        "shape": [
+          3600,
+          3600
+        ],
+        "dtype": "float32",
+        "crs_epsg": 4326,
+        "vertical_datum": "EGM2008 (meters)",
+        "origin": [
+          81.0,
+          7.0
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          81.0,
+          6.0,
+          82.0,
+          7.0
+        ],
+        "nodata": null,
+        "min_m": -3.729,
+        "max_m": 2034.032
+      }
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N07_00_E079_00_DEM",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N07_00_E079_00_DEM.tif",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N07_00_E079_00_DEM.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 10303568,
+      "size_bytes": 10303568,
+      "avg_kbps": 173.6,
+      "acquired_at_utc": "2026-12-06T04:55:11.275456+00:00",
+      "validation": {
+        "valid": true,
+        "size_bytes": 10303568,
+        "sha256": "cafc8ab8fc0a8e78e6e0d302d9cda529ffda04f83b02d2bacad1832061de71ec",
+        "shape": [
+          3600,
+          3600
+        ],
+        "dtype": "float32",
+        "crs_epsg": 4326,
+        "vertical_datum": "EGM2008 (meters)",
+        "origin": [
+          79.0,
+          8.0
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          79.0,
+          7.0,
+          80.0,
+          8.0
+        ],
+        "nodata": null,
+        "min_m": -7.186,
+        "max_m": 94.031
+      }
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N07_00_E080_00_DEM",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N07_00_E080_00_DEM.tif",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N07_00_E080_00_DEM.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 48214034,
+      "size_bytes": 48214034,
+      "avg_kbps": 267.2,
+      "acquired_at_utc": "2026-12-06T05:04:40.465675+00:00",
+      "validation": {
+        "valid": true,
+        "size_bytes": 48214034,
+        "sha256": "3a3a3660c8e3610e3ee4c0f08e9228019523469ec0a59bbd1a30c9e0c4cb97c5",
+        "shape": [
+          3600,
+          3600
+        ],
+        "dtype": "float32",
+        "crs_epsg": 4326,
+        "vertical_datum": "EGM2008 (meters)",
+        "origin": [
+          80.0,
+          8.0
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          80.0,
+          7.0,
+          81.0,
+          8.0
+        ],
+        "nodata": null,
+        "min_m": 7.071,
+        "max_m": 2523.122
+      }
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N07_00_E081_00_DEM",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N07_00_E081_00_DEM.tif",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N07_00_E081_00_DEM.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 36719130,
+      "size_bytes": 36719130,
+      "avg_kbps": 255.55,
+      "acquired_at_utc": "2026-12-06T05:00:48.185866+00:00",
+      "validation": {
+        "valid": true,
+        "size_bytes": 36719130,
+        "sha256": "82d8b6a7a8795b991fa91ca7279e24610afa8c773ebf6d1c7ca20e09578c5b96",
+        "shape": [
+          3600,
+          3600
+        ],
+        "dtype": "float32",
+        "crs_epsg": 4326,
+        "vertical_datum": "EGM2008 (meters)",
+        "origin": [
+          81.0,
+          8.0
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          81.0,
+          7.0,
+          82.0,
+          8.0
+        ],
+        "nodata": null,
+        "min_m": -9.798,
+        "max_m": 1566.499
+      }
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N08_00_E079_00_DEM",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N08_00_E079_00_DEM.tif",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N08_00_E079_00_DEM.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 7163233,
+      "size_bytes": 7163233,
+      "avg_kbps": 306.66,
+      "acquired_at_utc": "2026-12-06T04:53:01.673674+00:00",
+      "validation": {
+        "valid": true,
+        "size_bytes": 7163233,
+        "sha256": "b604679f24df54d2ac69617152eee1938f6ce9e7454b26e0b856c49653958cd2",
+        "shape": [
+          3600,
+          3600
+        ],
+        "dtype": "float32",
+        "crs_epsg": 4326,
+        "vertical_datum": "EGM2008 (meters)",
+        "origin": [
+          79.0,
+          9.0
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          79.0,
+          8.0,
+          80.0,
+          9.0
+        ],
+        "nodata": null,
+        "min_m": -4.465,
+        "max_m": 105.355
+      }
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N08_00_E080_00_DEM",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N08_00_E080_00_DEM.tif",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N08_00_E080_00_DEM.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 47178603,
+      "size_bytes": 47178603,
+      "avg_kbps": 231.21,
+      "acquired_at_utc": "2026-12-06T05:02:30.582869+00:00",
+      "validation": {
+        "valid": true,
+        "size_bytes": 47178603,
+        "sha256": "1309abc1a4ed6295974c584280e2dc7dfbf78e414bbdeff7e4b04f73803270eb",
+        "shape": [
+          3600,
+          3600
+        ],
+        "dtype": "float32",
+        "crs_epsg": 4326,
+        "vertical_datum": "EGM2008 (meters)",
+        "origin": [
+          80.0,
+          9.0
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          80.0,
+          8.0,
+          81.0,
+          9.0
+        ],
+        "nodata": null,
+        "min_m": -0.639,
+        "max_m": 757.348
+      }
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N08_00_E081_00_DEM",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N08_00_E081_00_DEM.tif",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N08_00_E081_00_DEM.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 13937931,
+      "size_bytes": 13937931,
+      "avg_kbps": 201.31,
+      "acquired_at_utc": "2026-12-06T04:55:32.637552+00:00",
+      "validation": {
+        "valid": true,
+        "size_bytes": 13937931,
+        "sha256": "57adff3068a794878300e04b2b62af2530f3215b1875812ab7082aa3fed9c8b1",
+        "shape": [
+          3600,
+          3600
+        ],
+        "dtype": "float32",
+        "crs_epsg": 4326,
+        "vertical_datum": "EGM2008 (meters)",
+        "origin": [
+          81.0,
+          9.0
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          81.0,
+          8.0,
+          82.0,
+          9.0
+        ],
+        "nodata": null,
+        "min_m": -7.045,
+        "max_m": 233.909
+      }
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N09_00_E079_00_DEM",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N09_00_E079_00_DEM.tif",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N09_00_E079_00_DEM.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 4582827,
+      "size_bytes": 4582827,
+      "avg_kbps": 213.55,
+      "acquired_at_utc": "2026-12-06T04:52:59.901541+00:00",
+      "validation": {
+        "valid": true,
+        "size_bytes": 4582827,
+        "sha256": "1531a6b3c891ecd5ca1ccfbc7ebaeda20eb2d281200c762588fa817ac938551f",
+        "shape": [
+          3600,
+          3600
+        ],
+        "dtype": "float32",
+        "crs_epsg": 4326,
+        "vertical_datum": "EGM2008 (meters)",
+        "origin": [
+          79.0,
+          10.0
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          79.0,
+          9.0,
+          80.0,
+          10.0
+        ],
+        "nodata": null,
+        "min_m": -6.01,
+        "max_m": 29.699
+      }
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N09_00_E080_00_DEM",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N09_00_E080_00_DEM.tif",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N09_00_E080_00_DEM.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 22354499,
+      "size_bytes": 22354499,
+      "avg_kbps": 355.08,
+      "acquired_at_utc": "2026-12-06T04:56:45.165588+00:00",
+      "validation": {
+        "valid": true,
+        "size_bytes": 22354499,
+        "sha256": "e727e9f730ebd5a2033d012f354a8c683b600ccbe9be4bd60f55c11247d20722",
+        "shape": [
+          3600,
+          3600
+        ],
+        "dtype": "float32",
+        "crs_epsg": 4326,
+        "vertical_datum": "EGM2008 (meters)",
+        "origin": [
+          80.0,
+          10.0
+        ],
+        "resolution": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "bounds": [
+          80.0,
+          9.0,
+          81.0,
+          10.0
+        ],
+        "nodata": null,
+        "min_m": -4.792,
+        "max_m": 114.747
+      }
+    }
+  ]
+}

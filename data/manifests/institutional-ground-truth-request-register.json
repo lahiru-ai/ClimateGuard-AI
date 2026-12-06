@@ -1,0 +1,126 @@
+{
+  "register_id": "institutional-ground-truth-request-register",
+  "version": "1.0.0",
+  "generated_at": "2026-12-05T18:46:12+05:30",
+  "study_area": "Kalu Ganga Basin, Sri Lanka (Ratnapura & Kalutara Districts)",
+  "allowed_status_transitions": {
+    "submission_status": {
+      "NOT_SUBMITTED": ["SUBMITTED"],
+      "SUBMITTED": ["WITHDRAWN", "COMPLETED"]
+    },
+    "response_status": {
+      "NOT_SUBMITTED": ["AWAITING_RESPONSE"],
+      "AWAITING_RESPONSE": ["ACKNOWLEDGED", "NO_RESPONSE_FOLLOWUP_SENT", "CLARIFICATION_REQUESTED", "PARTIAL_APPROVED", "APPROVED", "DENIED"],
+      "ACKNOWLEDGED": ["CLARIFICATION_REQUESTED", "PARTIAL_APPROVED", "APPROVED", "DENIED", "NO_RESPONSE_FOLLOWUP_SENT"],
+      "NO_RESPONSE_FOLLOWUP_SENT": ["ACKNOWLEDGED", "APPROVED", "PARTIAL_APPROVED", "DENIED"],
+      "CLARIFICATION_REQUESTED": ["AWAITING_RESPONSE", "APPROVED", "PARTIAL_APPROVED", "DENIED"]
+    },
+    "data_received_status": {
+      "NOT_RECEIVED": ["PARTIAL_RECEIVED", "RECEIVED"],
+      "PARTIAL_RECEIVED": ["RECEIVED"]
+    },
+    "dataset_validation_status": {
+      "NOT_APPLICABLE": ["RECEIVED_NOT_VALIDATED"],
+      "RECEIVED_NOT_VALIDATED": ["QA_IN_PROGRESS", "REJECTED_CORRUPT_OR_INCOMPLETE"],
+      "QA_IN_PROGRESS": ["VALIDATED", "VALIDATED_WITH_LIMITATIONS", "REJECTED_FAILED_ACCEPTANCE"]
+    }
+  },
+  "requests": [
+    {
+      "request_id": "REQ-IRR-2026-01",
+      "institution": "Department of Irrigation, Sri Lanka",
+      "priority": "P0",
+      "requested_datasets": [
+        "River water level / stage time series (2003-present or actual coverage)",
+        "River discharge measurements (m3/s)",
+        "Stage-discharge rating curves & historical revisions",
+        "Gauge zero / reference datums (m MSL) & surveyed gauge coordinates",
+        "Quality-control flags, missing-data codes, and observation intervals",
+        "Historical flood-stage thresholds & revision history",
+        "Official Kalu Ganga river network & watershed GIS boundaries"
+      ],
+      "request_document_path": "docs/research/irrigation-department-data-request-final-draft.md",
+      "requirements_register_path": "docs/research/irrigation-station-verification-register.csv",
+      "checklist_path": "docs/research/irrigation-data-request-submission-checklist.md",
+      "quality_review_path": "docs/research/irrigation-data-request-quality-review.md",
+      "current_submission_status": "NOT_SUBMITTED",
+      "submission_date": null,
+      "recipient": "Director General of Irrigation (Attn: Hydrology & Disaster Management Division / Geo-informatics Branch), P.O. Box 1138, Bauddhaloka Mawatha, Colombo 07",
+      "submission_channel": null,
+      "official_reference_number": null,
+      "follow_up_date": null,
+      "response_status": "NOT_SUBMITTED",
+      "data_received_status": "NOT_RECEIVED",
+      "dataset_validation_status": "NOT_APPLICABLE",
+      "outstanding_information": [
+        "Applicant placeholders in final draft letter",
+        "Current Director General / Division Head incumbent confirmation on irrigation.gov.lk",
+        "Official station IDs for Ratnapura, Ellagawa, Millakanda, Putupaula",
+        "Surveyed physical gauge coordinates, CRS, and zero-gauge datums",
+        "Official confirmation of project-held flood-stage thresholds and revision history"
+      ]
+    },
+    {
+      "request_id": "REQ-MET-2026-01",
+      "institution": "Department of Meteorology, Sri Lanka",
+      "priority": "P0",
+      "requested_datasets": [
+        "Daily rainfall observations (1981-present or actual coverage, 08:30 SLST convention)",
+        "Sub-daily rainfall observations (hourly or finer, if available)",
+        "Official WMO/Meteo station identifiers & physical coordinates/CRS",
+        "Measurement units, instrument details, operating periods & relocation history",
+        "Quality-control flags, missing-data/trace codes, and historical revisions"
+      ],
+      "request_document_path": "docs/research/meteorology-data-request-final-draft.md",
+      "requirements_register_path": "docs/research/meteorology-station-verification-register.csv",
+      "checklist_path": "docs/research/meteorology-data-request-submission-checklist.md",
+      "quality_review_path": "docs/research/meteorology-data-request-quality-review.md",
+      "current_submission_status": "NOT_SUBMITTED",
+      "submission_date": null,
+      "recipient": "Director General of Meteorology (Attn: Data Request / Climate & Research Division), 383 Bauddhaloka Mawatha, Colombo 07",
+      "submission_channel": null,
+      "official_reference_number": null,
+      "follow_up_date": null,
+      "response_status": "NOT_SUBMITTED",
+      "data_received_status": "NOT_RECEIVED",
+      "dataset_validation_status": "NOT_APPLICABLE",
+      "outstanding_information": [
+        "Applicant placeholders in final draft letter",
+        "Active data-request email routing & fee schedule confirmation on meteo.gov.lk",
+        "Official WMO/Meteo station IDs and physical coordinates for Ratnapura, Kalutara, Agalawatta, Pelmadulla, Balangoda, Eheliyagoda, Kuruwita, Elapatha",
+        "Sub-daily rainfall availability and QC/trace flag definitions"
+      ]
+    },
+    {
+      "request_id": "REQ-NBRO-2026-01",
+      "institution": "National Building Research Organisation (NBRO)",
+      "priority": "P0",
+      "requested_datasets": [
+        "Historical landslide inventory (Ratnapura & Kalutara, longest available period)",
+        "Verified landslide coordinates or mapped footprints & CRS",
+        "Landslide hazard-zonation GIS layers (1:10,000 and 1:50,000) & legends/methodologies",
+        "Event-associated rainfall observations, antecedent criteria & threshold revision history",
+        "NBRO monitoring station metadata & historical landslide investigation reports"
+      ],
+      "request_document_path": "docs/research/nbro-landslide-data-request-final-draft.md",
+      "requirements_register_path": "docs/research/nbro-landslide-inventory-requirements.csv",
+      "checklist_path": "docs/research/nbro-data-request-submission-checklist.md",
+      "quality_review_path": "docs/research/nbro-data-request-quality-review.md",
+      "current_submission_status": "NOT_SUBMITTED",
+      "submission_date": null,
+      "recipient": "Director General (Attn: Director, Landslide Research & Risk Management Division - LRRMD), 99/1 Jawatta Road, Colombo 05",
+      "submission_channel": null,
+      "official_reference_number": null,
+      "follow_up_date": null,
+      "response_status": "NOT_SUBMITTED",
+      "data_received_status": "NOT_RECEIVED",
+      "dataset_validation_status": "NOT_APPLICABLE",
+      "outstanding_information": [
+        "Applicant placeholders in final draft letter",
+        "Current Director General / LRRMD Director incumbent and submission email on nbro.gov.lk",
+        "Digital GIS availability and licensing/MoU terms for 1:10,000 & 1:50,000 zonation layers",
+        "Inventory completeness, positional accuracy, and threshold revision documentation"
+      ]
+    }
+  ]
+}

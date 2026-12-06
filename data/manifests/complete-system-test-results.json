@@ -1,0 +1,101 @@
+{
+  "manifest_id": "climateguard-complete-system-audit-results",
+  "audit_date": "2026-12-06T22:03:00+05:30",
+  "overall_status": "PASS_WITH_DOCUMENTED_LIMITATIONS_AND_UNCONFIGURED_INTEGRATIONS",
+  "api_inventory": {
+    "total_application_endpoints": 44,
+    "total_openapi_paths": 43,
+    "openapi_doc_routes": 4,
+    "automated_api_checks_run": 70,
+    "automated_api_checks_passed": 70,
+    "automated_api_checks_failed": 0
+  },
+  "backend_pytest": {
+    "command": "python -m pytest backend/tests -q --tb=short",
+    "collected": 230,
+    "passed": 222,
+    "failed": 0,
+    "skipped": 8,
+    "skipped_reason": "test_postgres_live_integration.py requires CG_TEST_POSTGRES_URL (passed 8/8 separately against PostgreSQL 16.16 in 10.90s)",
+    "duration_seconds": 202.67,
+    "status": "PASS"
+  },
+  "frontend_checks": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "production_build_routes": 15,
+    "production_build": "PASS",
+    "live_browser_routes_tested": 12,
+    "live_browser_status": "PASS",
+    "mobile_responsive_375x812": "PASS"
+  },
+  "external_integrations": {
+    "open_meteo_forecast_api": "PASS",
+    "open_meteo_geocoding_api": "PASS",
+    "openrouteservice_directions_v2": "PASS",
+    "ucsb_chirps_v3_0_archive": "PASS_OFFLINE_ARCHIVE",
+    "ollama_local_llm": "BLOCKED",
+    "assistant_faq_fallback": "PASS",
+    "meteo_was_api": "BLOCKED",
+    "email_smtp_adapter": "MOCKED",
+    "web_push_vapid_adapter": "MOCKED",
+    "whatsapp_adapter": "MOCKED",
+    "postgresql_16_isolated": "PASS",
+    "supabase_hosted_auth": "NOT_TESTED"
+  },
+  "database_checks": {
+    "engine": "SQLite (data/weather.db)",
+    "weather_observations_rows": 1080,
+    "collection_runs_rows": 3,
+    "station_collection_logs_rows": 27,
+    "isolated_crud_tests_passed": 7,
+    "isolated_crud_tests_total": 7,
+    "notifications_persistence": "SQLITE_AND_POSTGRESQL_16_LIVE_VERIFIED",
+    "postgres_live_integration_passed": 8,
+    "postgres_live_integration_total": 8
+  },
+  "security_checks": {
+    "temp_x_user_id_blocked_in_production": "PASS",
+    "production_hs256_jwt_verification": "PASS",
+    "production_jwks_es256_rs256_verification": "PASS",
+    "live_supabase_auth": "NOT_TESTED",
+    "admin_x_admin_key_enforced": "PASS",
+    "sqli_and_path_traversal_probes": "PASS",
+    "cors_restrictive_in_production": "PASS",
+    "traceback_masking_on_500": "PASS"
+  },
+  "bugs_fixed": [
+    {
+      "id": "BUG-01",
+      "severity": "MEDIUM",
+      "file": "backend/tests/test_journey_weather.py",
+      "summary": "Fixed clock-dependent T24:00 invalid ISO timestamp in synthetic Open-Meteo fixture."
+    },
+    {
+      "id": "BUG-02",
+      "severity": "MEDIUM",
+      "file": "backend/src/services/assessment_service.py",
+      "summary": "Enforced SriLankaBoundaryValidator check on /assessments/flood, /landslide, /combined."
+    },
+    {
+      "id": "BUG-03",
+      "severity": "HIGH",
+      "file": "frontend/src/components/LeafletRiskMap.tsx",
+      "summary": "Added CSS stacking context (isolate z-0) preventing Leaflet panes from overlapping sticky header and mobile nav drawer."
+    },
+    {
+      "id": "BUG-04",
+      "severity": "LOW",
+      "file": "frontend/src/components/AppShell.tsx",
+      "summary": "Made desktop sidebar sticky (lg:sticky lg:top-0 lg:h-screen) so scrolling long pages does not leave an empty left gutter."
+    }
+  ],
+  "remaining_known_issues": [
+    "No models scientifically validated against physical Irrigation/Meteo/NBRO ground truth (all P0 requests NOT_SUBMITTED).",
+    "Live hosted Supabase Auth (SUPABASE_URL, SUPABASE_JWT_SECRET) and managed production DATABASE_URL credentials remain unconfigured locally.",
+    "data/weather.db station cache is stale (latest 2026-11-27) while CG_WEATHER_AUTO_COLLECT_ENABLED=false.",
+    "Ollama local LLM, Meteo WAS key, SMTP, Web Push VAPID, and WhatsApp credentials are unconfigured/unavailable.",
+    "No frontend admin dashboard, login UI, or national historical/extreme CHIRPS charts wired to /rainfall-analytics.",
+    "No per-IP HTTP rate limiting middleware configured on FastAPI routes."
+  ]
+}

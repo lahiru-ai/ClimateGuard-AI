@@ -94,21 +94,16 @@ class OpenMeteoCollector:
         }
         return f"{OPEN_METEO_BASE_URL}?{urllib.parse.urlencode(params)}"
 
-    def fetch_station_weather(
-        self,
-        station_id: str,
-        allow_synthetic_fallback: bool = False,
-        reference_time: Optional[datetime] = None,
-    ) -> EnvironmentalSnapshot:
+    def fetch_raw_payload(self, station_id: str, past_days: int = 3) -> Tuple[Dict[str, Any], bytes]:
         """
-        Fetch meteorological NWP estimates for a registered Kalu Ganga reference location.
-        Raises DataFetchError on network/API failure unless allow_synthetic_fallback=True.
+        Fetch and validate raw JSON payload from Open-Meteo for a registered station.
+        Raises KeyError for unknown station_id and DataFetchError on network/API failure.
         """
         if station_id not in KEY_MONITORING_STATIONS:
             raise KeyError(f"Station ID '{station_id}' not found in Kalu Ganga monitoring stations.")
 
         station = KEY_MONITORING_STATIONS[station_id]
-        url = self._build_url(station.latitude, station.longitude)
+        url = self._build_url(station.latitude, station.longitude, past_days=past_days)
 
         try:
             req = urllib.request.Request(
@@ -129,16 +124,35 @@ class OpenMeteoCollector:
                 with open(cache_file, "wb") as f:
                     f.write(raw_bytes)
 
-                return self.parse_api_response(station_id, data, raw_bytes, reference_time=reference_time)
+                return data, raw_bytes
 
         except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
+            raise DataFetchError(f"Failed to fetch Open-Meteo data for {station_id}: {e}") from e
+
+    def fetch_station_weather(
+        self,
+        station_id: str,
+        allow_synthetic_fallback: bool = False,
+        reference_time: Optional[datetime] = None,
+    ) -> EnvironmentalSnapshot:
+        """
+        Fetch meteorological NWP estimates for a registered Kalu Ganga reference location.
+        Raises DataFetchError on network/API failure unless allow_synthetic_fallback=True.
+        """
+        if station_id not in KEY_MONITORING_STATIONS:
+            raise KeyError(f"Station ID '{station_id}' not found in Kalu Ganga monitoring stations.")
+
+        try:
+            data, raw_bytes = self.fetch_raw_payload(station_id)
+            return self.parse_api_response(station_id, data, raw_bytes, reference_time=reference_time)
+        except DataFetchError as e:
             if allow_synthetic_fallback:
                 return self.generate_synthetic_test_snapshot(
                     station_id,
                     scenario="SYNTHETIC_MONSOON",
-                    note=f"Fallback after fetch failure ({type(e).__name__})"
+                    note=f"Fallback after fetch failure ({type(e.__cause__ or e).__name__})"
                 )
-            raise DataFetchError(f"Failed to fetch Open-Meteo data for {station_id}: {e}") from e
+            raise
 
     def _resolve_current_hour_index(
         self,

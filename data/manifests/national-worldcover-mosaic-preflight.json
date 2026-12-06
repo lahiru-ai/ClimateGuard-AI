@@ -1,0 +1,198 @@
+{
+  "preflight_id": "climateguard-national-worldcover-mosaic-preflight",
+  "generated_at_utc": "2026-12-06T01:53:21.838166+00:00",
+  "decision": "GO",
+  "decision_rationale": "All 4 source tiles match manifest SHA-256s, share an identical EPSG:4326 1/12000 deg grid with zero gaps/overlaps, ADM0 geometry is valid (391 parts, 0 unclosed rings), and pure-Python windowed COG decoding (_read_tiff_window_manual + np.memmap + PIL band masking) fits well within 1.15 GB free RAM and 136.93 GB free disk.",
+  "source_tiles": {
+    "N03E078": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N03E078_Map.pc.tif",
+      "size_bytes": 2233905,
+      "sha256": "e6ee55a91412731880f25f33634d260a910a577ec21725aaa8cdb50062cf5b4a",
+      "sha256_matches_manifest": true,
+      "shape": [
+        36000,
+        36000
+      ],
+      "dtype": "uint8",
+      "crs_epsg": 4326,
+      "origin": [
+        78.0,
+        6.0
+      ],
+      "resolution": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "bounds": [
+        78.0,
+        3.0,
+        81.0,
+        6.0
+      ],
+      "nodata": 0.0,
+      "compression": "ADOBE_DEFLATE",
+      "is_tiled": true,
+      "tile_shape": [
+        1024,
+        1024
+      ]
+    },
+    "N06E078": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+      "size_bytes": 34407738,
+      "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+      "sha256_matches_manifest": true,
+      "shape": [
+        36000,
+        36000
+      ],
+      "dtype": "uint8",
+      "crs_epsg": 4326,
+      "origin": [
+        78.0,
+        9.0
+      ],
+      "resolution": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "bounds": [
+        78.0,
+        6.0,
+        81.0,
+        9.0
+      ],
+      "nodata": 0.0,
+      "compression": "ADOBE_DEFLATE",
+      "is_tiled": true,
+      "tile_shape": [
+        1024,
+        1024
+      ]
+    },
+    "N06E081": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E081_Map.pc.tif",
+      "size_bytes": 19310758,
+      "sha256": "484ca627ac65c6c69e0f1a5452fc7f6cb5624ce86bf17a7be9996a14442fee92",
+      "sha256_matches_manifest": true,
+      "shape": [
+        36000,
+        36000
+      ],
+      "dtype": "uint8",
+      "crs_epsg": 4326,
+      "origin": [
+        81.0,
+        9.0
+      ],
+      "resolution": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "bounds": [
+        81.0,
+        6.0,
+        84.0,
+        9.0
+      ],
+      "nodata": 0.0,
+      "compression": "ADOBE_DEFLATE",
+      "is_tiled": true,
+      "tile_shape": [
+        1024,
+        1024
+      ]
+    },
+    "N09E078": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N09E078_Map.pc.tif",
+      "size_bytes": 92254923,
+      "sha256": "ef5465394f62ee330bbfaaf3f42d67c87e54397e512e742c872a50ad2592fe3a",
+      "sha256_matches_manifest": true,
+      "shape": [
+        36000,
+        36000
+      ],
+      "dtype": "uint8",
+      "crs_epsg": 4326,
+      "origin": [
+        78.0,
+        12.0
+      ],
+      "resolution": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "bounds": [
+        78.0,
+        9.0,
+        81.0,
+        12.0
+      ],
+      "nodata": 0.0,
+      "compression": "ADOBE_DEFLATE",
+      "is_tiled": true,
+      "tile_shape": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "spatial_compatibility": {
+    "identical_pixel_grid": true,
+    "crs": "EPSG:4326",
+    "resolution_deg": 8.333333333333333e-05,
+    "adjacent_boundaries_aligned": true,
+    "overlaps_or_gaps": false,
+    "reprojection_required": false,
+    "resampling_required": false,
+    "adm0_geometry": {
+      "features": 1,
+      "polygon_parts": 391,
+      "unclosed_rings": 0
+    }
+  },
+  "gis_environment": {
+    "gdal_cli_available": false,
+    "qgis_available": false,
+    "python_osgeo_rasterio_pyproj_shapely": false,
+    "venv_gis_status": "BLOCKED_BY_APP_CONTROL_POLICY",
+    "supported_runtime": {
+      "python": "C:\\Python314\\python.exe (3.14.7)",
+      "packages": [
+        "numpy",
+        "tifffile",
+        "PIL (Pillow)"
+      ],
+      "windowed_cog_decode_verified": true
+    }
+  },
+  "resource_assessment": {
+    "disk_free_gb": 136.93,
+    "ram_total_gb": 11.73,
+    "ram_free_gb": 1.15,
+    "windowed_processing_required": true,
+    "estimated_temp_disk_gb": 1.46,
+    "estimated_output_size_mb": "100-160",
+    "estimated_peak_ram_mb": "< 350",
+    "estimated_processing_time_s": "45-90"
+  },
+  "proposed_outputs": {
+    "national_mosaic_tif": "data/processed/national/worldcover/sri_lanka_worldcover_2021_v200.tif",
+    "class_statistics_csv": "data/processed/national/worldcover/sri_lanka_worldcover_class_statistics.csv",
+    "processing_manifest": "data/manifests/national-worldcover-processing-manifest.json",
+    "grid_spec": {
+      "bounds_wgs84": [
+        79.45,
+        5.85,
+        81.95,
+        9.9
+      ],
+      "width": 30000,
+      "height": 48600,
+      "dtype": "uint8",
+      "nodata": 0,
+      "compression": "zlib (DEFLATE)",
+      "crs": "EPSG:4326"
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "dataset_id": "esa-worldcover-2021-v200-national-sri-lanka",
+  "dataset_title": "ESA WorldCover 10m 2021 v200 National Sri Lanka",
+  "publisher": "European Space Agency (ESA) WorldCover Consortium",
+  "official_source_url": "https://esa-worldcover.org/en/data-access",
+  "generated_at_utc": "2026-12-06T00:21:42.542427+00:00",
+  "license": "CC BY 4.0",
+  "crs": "EPSG:4326",
+  "resolution": "10 m nominal (1/12000 deg)",
+  "acquisition_status": "VALIDATED_SPATIAL_COVERAGE",
+  "adm0_coverage_summary": {
+    "acquired_complete_adm0_pct": 100.0,
+    "target_all_4_tiles_adm0_pct": 100.0,
+    "by_tile": {
+      "N03E078": {
+        "land_samples": 884,
+        "pct_of_sri_lanka_adm0": 0.403
+      },
+      "N06E078": {
+        "land_samples": 133907,
+        "pct_of_sri_lanka_adm0": 61.107
+      },
+      "N06E081": {
+        "land_samples": 64658,
+        "pct_of_sri_lanka_adm0": 29.506
+      },
+      "N09E078": {
+        "land_samples": 19688,
+        "pct_of_sri_lanka_adm0": 8.984
+      }
+    }
+  },
+  "complete_tiles": [
+    {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+      "size_bytes": 34407738,
+      "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+      "metadata": {
+        "path": "data\\raw\\worldcover_2021\\ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+        "shape": [
+          36000,
+          36000
+        ],
+        "dtype": "uint8",
+        "compression": "ADOBE_DEFLATE",
+        "predictor": null,
+        "is_tiled": true,
+        "tile_shape": [
+          1024,
+          1024
+        ],
+        "crs_epsg": 4326,
+        "crs_citation": "WGS 84",
+        "resolution": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "origin": [
+          78.0,
+          9.0
+        ],
+        "bounds": [
+          78.0,
+          6.0,
+          81.0,
+          9.0
+        ],
+        "nodata": 0.0
+      },
+      "sample_codes": [
+        10,
+        30
+      ]
+    }
+  ],
+  "partial_tiles": {
+    "N03E078": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif.part",
+      "size_bytes": 208468,
+      "expected_bytes": 2233905,
+      "pct_complete": 9.33,
+      "tiff_magic_valid": true,
+      "sha256": "95caf5472b0df9d64f7f9b6967ff13552bcad30e2fd8bf51b1b8fc5d7b68a3b3"
+    },
+    "N06E081": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E081_Map.tif.part",
+      "size_bytes": 65536,
+      "expected_bytes": 19310758,
+      "pct_complete": 0.34,
+      "tiff_magic_valid": true,
+      "sha256": "1efdab63c67426dee789d40868199d0e34b6e3c9bbe3cdd870d22a35d686b020"
+    },
+    "N09E078": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N09E078_Map.tif.part",
+      "size_bytes": 131072,
+      "expected_bytes": 92254923,
+      "pct_complete": 0.14,
+      "tiff_magic_valid": true,
+      "sha256": "531f60bdb53883c6e3b06f7bb582b7b3e68c261a760cfd1c178ba51a6998fad2"
+    }
+  },
+  "throughput_blocker": {
+    "endpoint": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/",
+    "observed_speeds_kbps": {
+      "N06E081": 6.2,
+      "N09E078": "10.0-28.9 (then stalled)",
+      "N03E078": "stalled at 208,468 B"
+    },
+    "action_taken": "Stopped safely via low-throughput guard (< 8 KB/s) and preserved all .part files for future HTTP 206 resume."
+  },
+  "mosaic_created": false,
+  "planetary_computer_partials": [
+    {
+      "tile": "N03E078",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif",
+      "part_path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N03E078_Map.pc.tif.part",
+      "status": "STOPPED_TIME_BUDGET",
+      "size_bytes": 655360,
+      "expected_bytes": 2233905,
+      "pct_complete": 29.34,
+      "avg_kbps": 13.25,
+      "sha256_partial": "e0256abc8eadcc9fde8e98e6134cc6488e0f012b5b6e1534e44c3b2e24704e75"
+    },
+    {
+      "tile": "N06E081",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E081_Map.tif",
+      "part_path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E081_Map.pc.tif.part",
+      "status": "STOPPED_TIME_BUDGET",
+      "size_bytes": 786432,
+      "expected_bytes": 19310758,
+      "pct_complete": 4.07,
+      "avg_kbps": 13.76,
+      "sha256_partial": "5085a03f63c66700a33156a2b6ca9c6d5cfdde214156f612bb0657f1dd4939ad"
+    },
+    {
+      "tile": "N09E078",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E078_Map.tif",
+      "part_path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N09E078_Map.pc.tif.part",
+      "status": "STOPPED_TIME_BUDGET",
+      "size_bytes": 1572864,
+      "expected_bytes": 92254923,
+      "pct_complete": 1.7,
+      "avg_kbps": 19.46,
+      "sha256_partial": "5604cd7784625c6a99f1f7274b00d3713e7bb3bcb260345eaf9704a0c6ff18a1"
+    }
+  ],
+  "planetary_computer_acquisition": [
+    {
+      "tile": "N03E078",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif",
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N03E078_Map.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 2233905,
+      "size_bytes": 2233905,
+      "avg_kbps": 17.97,
+      "timings": {
+        "network_s": 11.627,
+        "disk_write_s": 0.0022,
+        "hash_s": 1.325,
+        "retries": 1
+      },
+      "validation": {
+        "valid": true,
+        "size_bytes": 2233905,
+        "sha256": "e6ee55a91412731880f25f33634d260a910a577ec21725aaa8cdb50062cf5b4a",
+        "shape": [
+          36000,
+          36000
+        ],
+        "dtype": "uint8",
+        "crs_epsg": 4326,
+        "origin": [
+          78.0,
+          6.0
+        ],
+        "resolution": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "nodata": 0.0,
+        "sample_codes": [
+          0
+        ]
+      }
+    },
+    {
+      "tile": "N06E081",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E081_Map.tif",
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E081_Map.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 19310758,
+      "size_bytes": 19310758,
+      "avg_kbps": 27.6,
+      "timings": {
+        "network_s": 889.13,
+        "disk_write_s": 0.1179,
+        "hash_s": 1.198,
+        "retries": 3
+      },
+      "validation": {
+        "valid": true,
+        "size_bytes": 19310758,
+        "sha256": "484ca627ac65c6c69e0f1a5452fc7f6cb5624ce86bf17a7be9996a14442fee92",
+        "shape": [
+          36000,
+          36000
+        ],
+        "dtype": "uint8",
+        "crs_epsg": 4326,
+        "origin": [
+          81.0,
+          9.0
+        ],
+        "resolution": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "nodata": 0.0,
+        "sample_codes": [
+          80
+        ]
+      }
+    },
+    {
+      "tile": "N09E078",
+      "source": "Microsoft Planetary Computer",
+      "asset_href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E078_Map.tif",
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N09E078_Map.pc.tif",
+      "status": "COMPLETE",
+      "expected_bytes": 92254923,
+      "size_bytes": 92254923,
+      "validation": {
+        "valid": true,
+        "size_bytes": 92254923,
+        "sha256": "ef5465394f62ee330bbfaaf3f42d67c87e54397e512e742c872a50ad2592fe3a",
+        "shape": [
+          36000,
+          36000
+        ],
+        "dtype": "uint8",
+        "crs_epsg": 4326,
+        "origin": [
+          78.0,
+          12.0
+        ],
+        "resolution": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "nodata": 0.0,
+        "sample_codes": [
+          10,
+          20,
+          30,
+          40
+        ],
+        "jaffna_sample_codes": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          80,
+          90
+        ]
+      }
+    }
+  ]
+}

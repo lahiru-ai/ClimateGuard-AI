@@ -15,6 +15,7 @@ import {
   RiskBadge,
   SectionCard,
 } from "@/components/StatusPrimitives";
+import { WeatherMonitoringSection } from "@/components/WeatherMonitoringSection";
 
 export default function OverviewPage() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
@@ -141,15 +142,18 @@ export default function OverviewPage() {
         </SectionCard>
 
         <SectionCard
-          title="Rainfall Summary"
-          subtitle="Kalu Ganga Basin meteorological status"
+          title="Historical Rainfall Archives"
+          subtitle="CHIRPS / GPM IMERG / ERA5 baseline status"
         >
           <EmptyStateCard
             title="Historical dataset not yet connected"
-            message="No fabricated rainfall values are displayed. Live Open-Meteo / historical archive integration is pending."
+            message="No local historical rainfall archives (CHIRPS, GPM IMERG, or ERA5) exist in data/historical/. See Weather Monitoring below for live Open-Meteo NWP estimates."
           />
         </SectionCard>
       </div>
+
+      {/* Automated Open-Meteo Weather Monitoring */}
+      <WeatherMonitoringSection />
 
       {/* Data Availability & Official Warning Separation */}
       <div className="grid gap-4 lg:grid-cols-2">

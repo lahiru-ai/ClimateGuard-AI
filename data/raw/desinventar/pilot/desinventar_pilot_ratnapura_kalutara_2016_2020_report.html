@@ -1,0 +1,738 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head> 
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-J49HGW3NST"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-J49HGW3NST'); </script>
+<title>DesConsultar on-line Report</title>
+</head>
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+ <meta name="description" content="DesInventar Sendai Server 10.1 Official Open Source Project site. A UNDRR initiative to compile disaster databases, sponsored by the United Nations International Strategy for Disaster Reduction UNDRR and United Nations Development Program UNDP" />
+<meta name="keywords" content="DesInventar, Disaster database, loss databases, risk assessment, disaster impacts, climate change, Flood, Drought, Earthquake, Cyclone, Landslide, Tsunami, Fire " />
+<meta name="author" content="LA RED - UNDRR" />
+<link href="/DesInventar/html/desinventar.css" rel="stylesheet" type="text/css"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<body marginheight="0" topmargin="0" leftmargin="0"  marginwidth="0" class="bodyclass" style="position:absolute;">
+<script type="text/javascript" src="/DesInventar/html/header.js"></script>
+<div  id="topheader" class="mainheader_headder">
+  <div class="mainheader_headderbase" >
+	<div id="ribbon"></div>
+	<div class="wrapper" style="margin-top: -5px;">
+		<ul>
+			<li style="width:110px; font-size:20px; font-weight:500"><img style="vertical-align:middle"
+			alt="Image" height="30" src="/DesInventar/images/un_rev.png"/> <span>UNDRR</span></li>
+			<li>DesInventar Sendai</li>
+			<li style="float: right;margin-right:190px"><img alt="Image unavailable" src="/DesInventar/images/icon-grid-menu.gif" /></li>
+		</ul>
+	</div>
+  </div>
+</div>
+<div id="topnavigation" class="mainheader_mainnav" style="width: 100%; margin-top: -17px;">
+  <div class="mainheader_navbase" >
+   <ul>
+ 		<li style="width: 170px; height: 50px;margin-left:0px;margin-top:0px;">
+			<ul style="margin-left:0px;margin-top:0px;">
+				<li style="margin-left:0px;font-size:17px;width: 720px; height: 15px;">
+					<ul style="display:inline;white-space:nowrap;">
+					<li style="margin-left:0px;"><div class="mainheader_square" style="background-color: #af1d32;"></div></li>
+					<li style="margin-left:5px;"><div class="mainheader_square" style="background-color: #923c85;"></div></li>
+					<li style="margin-left:5px;"><div class="mainheader_square" style="background-color: #e26837;"></div></li>
+					<li style="margin-left:5px;"><div class="mainheader_square" style="background-color: #04aaa0;"></div></li>
+					</ul>
+				</li>
+<!--
+INDISDATA
+               <li style="margin-left:5px;"><img alt="IndisData" src="/DesInventar/images/logoInDisData_lg.png" height="70"/></li>              
+-->
+				<li id="sendai_framework">SENDAI FRAMEWORK</li>
+				<li id="disaster_risk_reduction">FOR DISASTER RISK REDUCTION</li>
+			</ul>
+        </li>
+        <li>
+			 <ul class="mainheader_top_menu"  style="top:50px;">
+				<li style="margin-left:25px;"><a href="/">HOME</a></li>
+				<li style="margin-left:25px;"><a href="/DesInventar/index.jsp">Analysis</a></li>
+				<li style="margin-left:25px;"><a href="/DesInventar/inv/index.jsp">Administration</a></li>
+				<li style="margin-left:25px;"><a href="/DesInventar/download.jsp">Download</a></li>
+				<li style="margin-left:25px;"><a href="/DesInventar/about.jsp">About</a></li>
+				<li style="margin-left:25px;"><a href="javascript:getBookmark()">Get bookmark</a></li>
+             </ul>
+        </li>
+        <li style="position:absolute;top:40px;left:750px;">
+            <ul class="mainheader_headericons" style="white-space:nowrap;">
+                <li style="margin-right:7px;">
+                    &nbsp;<form name="lang" >
+                        <select class="bss"  style="margin-left: 13px;margin-right:7px;margin-top: -27px;" name="langselect" onChange="switchLanguage()">
+                            <option value='EN' selected>English</option>
+                            <option value='ES'>Espa&ntilde;ol</option>
+                            <option value='PT'>Português</option>
+                            <option value='FR'>Fran&ccedil;ais</option>
+                            <option value='HY'>Armenian</option>
+                            <option value='RU'>Russian</option>
+                            <option value='ZN'>Chinese</option>
+                            <option value='AR'>Arabic</option>
+                            <option value='AL'>Albanian</option>
+                            <option value='ID'>Bahasa</option>
+                            <option value='IR'>Farsi</option>
+                            <option value='LA'>Lao</option>
+                            <option value='TH'>Thai</option>
+                            <option value='MN'>Mongolian</option>
+                            <option value='SR'>Serbian</option>
+                            <option value='BH'>BHS</option>
+                            <option value='ME'>Montenegrin</option>
+                            <option value='VN'>Vietnamese</option>
+                        </select>
+                    </form>
+                </li>
+                <li>
+                    <a href="javascript:doHelp()"><img alt="Image unavailable" src="/DesInventar/images/questioncircle.jpg"  style="vertical-align:middle"/></a>
+                    <a href="/DesInventar/inv/logout.jsp"><img alt="Image unavailable" src="/DesInventar/images/logout.jpg"  style="vertical-align:middle"/></a>
+                </li>
+            </ul>
+        </li>
+   </ul>
+  </div>
+</div>
+
+
+
+
+
+	<script language="JavaScript">
+	var sCurrentParameters="?bookmark=1&countrycode=lka&maxhits=100&lang=EN&logic=AND&sortby=0&_eventos=FLOOD,LANDSLIDE,FLASH+FLOOD,HEAVY+RAINS&_level0=lka009,lka001&_level1=lka009001,lka001003&_level2=lka009001012,lka001003021&fromyear=2016&frommonth=1&fromday=1&toyear=2020&tomonth=12&today=31&frompage=/generator.jsp&_variables=eventos.nombre_en,fichas.level0+as+@26quot@3BCode+Province@26quot@3B,lev0_name_en+as+@26quot@3BProvince@26quot@3B,fichas.level1+as+@26quot@3BCode+District@26quot@3B,lev1_name_en+as+@26quot@3BDistrict@26quot@3B,fichas.level2+as+@26quot@3BCode+Division@26quot@3B,lev2_name_en+as+@26quot@3BDivision@26quot@3B,lugar+as+@26quot@3BLocation@26quot@3B,@28cast@28fechano+as+varchar@29@7C@7C@27@2F@27@7C@7Ccast@28fechames+as+varchar@29@7C@7C@27@2F@27@7C@7Ccast@28fechadia+as+varchar@29@29+as+DateYMD,di_comments+as+Comments,causas.causa_en,fichas.descausa,fichas.fuentes,fichas.magnitud2,fichas.glide,fichas.otros,1,fichas.muertos,fichas.heridos,fichas.desaparece,fichas.vivdest,fichas.vivafec,fichas.damnificados,fichas.afectados,fichas.reubicados,fichas.evacuados,fichas.valorus,fichas.valorloc,fichas.duracion,fichas.latitude,fichas.longitude,extension.rain_fall,extension.no_gn_affe,extension.fa_affe";	
+	function getBookmark()
+	{
+	var newURL=window.location;
+	newURL=newURL+"?";
+	var pos=newURL.indexOf("?");
+    newURL=newURL.substring(0,pos);
+	window.location=newURL+sCurrentParameters;
+	} 
+	</script>
+<!-- DYNAMIC TABS-->
+<!-- 
+<div id="di_tabs" class="mainnav" style="background-color:#00728A; height:29px;position:absolute;">
+ -->
+<div id="di_tabs" class="mainnav" style="background-color:#4c4c4c; height:29px;position:absolute;">
+ 
+  <div class="navbase">
+    <ul>
+
+<li style='border-right:1px solid #000000; height:29px'><a href="javascript:routeTo('profiletab.jsp')"><img style="position:relative; top:4px;" src="/DesInventar/images/check.gif" border="0" alt="Profile"/>&nbsp;&nbsp;Profile</a></li>
+    <li style='border-right:1px solid #000000; height:29px'><a href="javascript:routeTo('main.jsp')"><img style="position:relative; top:4px;" src="/DesInventar/images/icon_query.gif" border="0" alt="Query"/>&nbsp;&nbsp;Query</a></li>
+    <li style='border-right:1px solid #000000; height:29px'><a href="javascript:routeTo('results.jsp')"><img style="position:relative; top:4px;" src="/DesInventar/images/icon_viewdata.gif" border="0" alt="View data"/>&nbsp;&nbsp;View data</a></li>
+    <li style='border-right:1px solid #000000; height:29px'><a href="javascript:routeTo('maps.jsp')"><img style="position:relative; top:4px;" src="/DesInventar/images/icon_viewmap.gif" border="0" alt="View map"/>&nbsp;&nbsp;View map</a></li>
+    <li style='border-right:1px solid #000000; height:29px'><a href="javascript:routeTo('graphics.jsp')"><img style="position:relative; top:4px;" src="/DesInventar/images/icon_charts.gif" border="0" alt="Charts"/>&nbsp;&nbsp;Charts</a></li>
+    <li style='border-right:1px solid #000000; height:29px'><a href="javascript:routeTo('definestats.jsp')"><img style="position:relative; top:4px;" src="/DesInventar/images/icon_statistics.gif" border="0" alt="Statistics"/>&nbsp;&nbsp;Statistics</a></li>
+    <li style='border-right:1px solid #000000;background-color:#808080; border-bottom-color:#ffffff; height:29px'><a style='color:#000000; ' href="javascript:routeTo('generator.jsp')"><img style="position:relative; top:4px;" src="/DesInventar/images/icon_reports.gif" border="0" alt="Reports"/>&nbsp;&nbsp;Reports</a></li>
+    <li style='border-right:1px solid #000000; height:29px'><a href="javascript:routeTo('thematic_def.jsp')"><img style="position:relative; top:4px;" src="/DesInventar/images/icon_thematic.gif" border="0" alt="Thematic"/>&nbsp;&nbsp;Thematic</a></li>
+    <li style='border-right:1px solid #000000; height:29px'><a href="javascript:routeTo('definextab.jsp')"><img style="position:relative; top:4px;" src="/DesInventar/images/xtab.gif" border="0" alt="Crosstab"/>&nbsp;&nbsp;Crosstab</a></li>
+    
+   </ul>
+  <form name='datalang' style="float:right;margin-right:35px;margin-bottom:0;margin-top:5px;">&nbsp;<input type="Checkbox" onclick="dataLanguage()" name='datalanguage' value="Y" CHECKED>English Data&nbsp;</form>
+  </div>
+</div>
+   
+ 
+<table border="0"  width="1024" class="pageBackground">
+<form name='desinventar' action='report.jsp' method='post'>
+<input type='hidden' name='nStart' value=''>
+<INPUT type='hidden'  name="actiontab" id="actiontab">
+<INPUT type='hidden'  name="frompage" value="/report.jsp">
+<INPUT type='hidden'  name="localsort" value="">
+</form>
+
+<script language="JavaScript">
+<!--
+function submitForm(istart)
+{
+document.desinventar.nStart.value=istart;
+document.desinventar.submit();
+}
+function sortby(locsort)
+{
+document.desinventar.localsort.value=locsort;
+document.desinventar.submit();
+}
+// -->
+</script>
+
+<tr>
+  <td align="left" nowrap>
+  <font color="Blue">Region: </font><a href="javascript:routeTo('main.jsp')"><font class='regionlink'>
+  <b><i>Sri Lanka</i></b></font></a> - [lka]
+</td><td nowrap  align="center">
+<span class="subTitle">Generated Report</span>
+</td><td nowrap align="right">
+<table border='0'><TR><TD class='linkText' valign='top'><b>Results: 14 hits. 1 Pages : </b></TD></TR></table></td><td nowrap>
+<a href="report_excel.jsp" class='linkText'>get it as Excel
+</a>
+ <a href="report_spreadsheet.jsp" class='linkText'>CSV</a>
+ <!-- <a href="report_spreadsheet.jsp?format=TXT" class='linkText'>TXT</a> -->
+ <!-- <a href="report_spreadsheet.jsp?format=XML" class='linkText'>XML</a> -->
+ </td>
+</tr>
+</table>
+<table cellspacing="0" cellpadding="0"  class="IE_Table_borders bss">
+<tr class="bodydarklight">
+<th nowrap><a href='javascript:sortby("fichas.serial")' class='blacklinks'>Serial</a>&nbsp;<a href='javascript:sortby("fichas.serial desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th>
+<th nowrap ><a href='javascript:sortby("eventos.nombre_en")' class='blacklinks'>Event</a>&nbsp;<a href='javascript:sortby("eventos.nombre_en desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.level0")' class='blacklinks'>&quot;Code Province&quot;</a>&nbsp;<a href='javascript:sortby("fichas.level0 desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("lev0_name_en")' class='blacklinks'>&quot;Province&quot;</a>&nbsp;<a href='javascript:sortby("lev0_name_en desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.level1")' class='blacklinks'>&quot;Code District&quot;</a>&nbsp;<a href='javascript:sortby("fichas.level1 desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("lev1_name_en")' class='blacklinks'>&quot;District&quot;</a>&nbsp;<a href='javascript:sortby("lev1_name_en desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.level2")' class='blacklinks'>&quot;Code Division&quot;</a>&nbsp;<a href='javascript:sortby("fichas.level2 desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("lev2_name_en")' class='blacklinks'>&quot;Division&quot;</a>&nbsp;<a href='javascript:sortby("lev2_name_en desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("lugar")' class='blacklinks'>&quot;Location&quot;</a>&nbsp;<a href='javascript:sortby("lugar desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fechano,fechames,fechadia")' class='blacklinks'>Date (YMD)</a>&nbsp;<a href='javascript:sortby("fechano desc,fechames desc,fechadia desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap width='300'><a href='javascript:sortby("di_comments")' class='blacklinks'>Comments</a>&nbsp;<a href='javascript:sortby("di_comments desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("causas.causa_en")' class='blacklinks'>Cause</a>&nbsp;<a href='javascript:sortby("causas.causa_en desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.descausa")' class='blacklinks'>Description of Cause</a>&nbsp;<a href='javascript:sortby("fichas.descausa desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.fuentes")' class='blacklinks'>Source</a>&nbsp;<a href='javascript:sortby("fichas.fuentes desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.magnitud2")' class='blacklinks'>Magnitude</a>&nbsp;<a href='javascript:sortby("fichas.magnitud2 desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.glide")' class='blacklinks'>GLIDEnumber</a>&nbsp;<a href='javascript:sortby("fichas.glide desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.otros")' class='blacklinks'>Other sectors</a>&nbsp;<a href='javascript:sortby("fichas.otros desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("1")' class='blacklinks'>DataCards</a>&nbsp;<a href='javascript:sortby("1 desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.muertos")' class='blacklinks'>Deaths</a>&nbsp;<a href='javascript:sortby("fichas.muertos desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.heridos")' class='blacklinks'>Injured</a>&nbsp;<a href='javascript:sortby("fichas.heridos desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.desaparece")' class='blacklinks'>Missing</a>&nbsp;<a href='javascript:sortby("fichas.desaparece desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.vivdest")' class='blacklinks'>Houses Destroyed</a>&nbsp;<a href='javascript:sortby("fichas.vivdest desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.vivafec")' class='blacklinks'>Houses Damaged</a>&nbsp;<a href='javascript:sortby("fichas.vivafec desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.damnificados")' class='blacklinks'>Directly affected</a>&nbsp;<a href='javascript:sortby("fichas.damnificados desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.afectados")' class='blacklinks'>Indirectly Affected</a>&nbsp;<a href='javascript:sortby("fichas.afectados desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.reubicados")' class='blacklinks'>Relocated</a>&nbsp;<a href='javascript:sortby("fichas.reubicados desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.evacuados")' class='blacklinks'>Evacuated</a>&nbsp;<a href='javascript:sortby("fichas.evacuados desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.valorus")' class='blacklinks'>Losses $USD</a>&nbsp;<a href='javascript:sortby("fichas.valorus desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.valorloc")' class='blacklinks'>Losses $Local</a>&nbsp;<a href='javascript:sortby("fichas.valorloc desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.duracion")' class='blacklinks'>Duration (d)</a>&nbsp;<a href='javascript:sortby("fichas.duracion desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.latitude")' class='blacklinks'>fichas.latitude</a>&nbsp;<a href='javascript:sortby("fichas.latitude desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("fichas.longitude")' class='blacklinks'>fichas.longitude</a>&nbsp;<a href='javascript:sortby("fichas.longitude desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("extension.rain_fall")' class='blacklinks'>Rainfall recorded (mm)</a>&nbsp;<a href='javascript:sortby("extension.rain_fall desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("extension.no_gn_affe")' class='blacklinks'>No. of GN divisions affected</a>&nbsp;<a href='javascript:sortby("extension.no_gn_affe desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th><th nowrap ><a href='javascript:sortby("extension.fa_affe")' class='blacklinks'>No. Families Affected</a>&nbsp;<a href='javascript:sortby("extension.fa_affe desc")' class='blacklinks'><img src='/DesInventar/images/arr_down.gif' border=0></a></th>
+    </tr>
+<tr><td colspan="36" height="1" bgcolor="#000000"></td></tr>        
+<tr class='bodylight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2797466'>142894</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>2019/8/30&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>EOC&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>114&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>26&nbsp;</td>
+</tr>
+<tr class='bodymedlight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2797373'>142801</a> </td>
+		<td>LANDSLIDE&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>2019/8/13&nbsp;</td>
+<td width='300'>Avandel Tea Factory&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>EOC&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>6&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>2&nbsp;</td>
+</tr>
+<tr class='bodylight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2797349'>142777</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>2019/8/13&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>EOC&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>13&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>1,788&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>442&nbsp;</td>
+</tr>
+<tr class='bodymedlight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2797014'>142444</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>2019/7/18&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>EOC&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>13&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>724&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>190&nbsp;</td>
+</tr>
+<tr class='bodylight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2797012'>142442</a> </td>
+		<td>LANDSLIDE&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>2019/7/18&nbsp;</td>
+<td width='300'>Galabada Church, Durekanda Temple, Amunuthenna Temple&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>EOC&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>324&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>94&nbsp;</td>
+</tr>
+<tr class='bodymedlight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2796160'>141592</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka001&nbsp;</td>
+<td>Western&nbsp;</td>
+<td>lka001003&nbsp;</td>
+<td>Kalutara&nbsp;</td>
+<td>lka001003021&nbsp;</td>
+<td>Kalutara&nbsp;</td>
+<td>&nbsp;</td>
+<td>2018/10/6&nbsp;</td>
+<td width='300'>Cutting Failure&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>EOC&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>2&nbsp;</td>
+<td align="right" nowrap>4&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>1,045&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>251&nbsp;</td>
+</tr>
+<tr class='bodylight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2795055'>140490</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka001&nbsp;</td>
+<td>Western&nbsp;</td>
+<td>lka001003&nbsp;</td>
+<td>Kalutara&nbsp;</td>
+<td>lka001003021&nbsp;</td>
+<td>Kalutara&nbsp;</td>
+<td>&nbsp;</td>
+<td>2018/5/20&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>EOC&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>5&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>57&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>14&nbsp;</td>
+</tr>
+<tr class='bodymedlight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2795010'>140445</a> </td>
+		<td>HEAVY RAINS&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>2018/5/20&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>EOC&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>25&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>317&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>72&nbsp;</td>
+</tr>
+<tr class='bodylight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2795008'>140443</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>2018/5/20&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>EOC&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>85&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>7,348&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>1711&nbsp;</td>
+</tr>
+<tr class='bodymedlight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2793636'>139055</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>Batugedara, Damme Ela&nbsp;</td>
+<td>2017/5/26&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>2&nbsp;</td>
+<td align="right" nowrap>12&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>11&nbsp;</td>
+<td align="right" nowrap>619&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>25,363&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>7533&nbsp;</td>
+</tr>
+<tr class='bodylight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2793519'>138939</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka001&nbsp;</td>
+<td>Western&nbsp;</td>
+<td>lka001003&nbsp;</td>
+<td>Kalutara&nbsp;</td>
+<td>lka001003021&nbsp;</td>
+<td>Kalutara&nbsp;</td>
+<td>&nbsp;</td>
+<td>2017/5/26&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>7&nbsp;</td>
+<td align="right" nowrap>17&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>8,896&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>2391&nbsp;</td>
+</tr>
+<tr class='bodymedlight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2793501'>138921</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>2017/5/24&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>128&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>34&nbsp;</td>
+</tr>
+<tr class='bodylight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2792915'>138654</a> </td>
+		<td>LANDSLIDE&nbsp;</td>
+<td>lka009&nbsp;</td>
+<td>Sabaragamuwa&nbsp;</td>
+<td>lka009001&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>lka009001012&nbsp;</td>
+<td>Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>2016/5/15&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DDMCU-Ratnapura&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>21&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>1,182&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>273&nbsp;</td>
+</tr>
+<tr class='bodymedlight'>
+       <td nowrap valign="top"><a href='showdatacard.jsp?clave=2792895'>138634</a> </td>
+		<td>FLOOD&nbsp;</td>
+<td>lka001&nbsp;</td>
+<td>Western&nbsp;</td>
+<td>lka001003&nbsp;</td>
+<td>Kalutara&nbsp;</td>
+<td>lka001003021&nbsp;</td>
+<td>Kalutara&nbsp;</td>
+<td>&nbsp;</td>
+<td>2016/5/15&nbsp;</td>
+<td width='300'>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>DDMCU-Kalutara&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+<td align="right" nowrap>1&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>2&nbsp;</td>
+<td align="right" nowrap>46&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>883&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>7&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>&nbsp;</td>
+<td align="right" nowrap>220&nbsp;</td>
+</tr>
+
+</table> 
+<table border='0'><TR><TD class='linkText' valign='top'><b>Results: 14 hits. 1 Pages : </b></TD></TR></table>
+
+ <table id="footertable" width = "1000" border="0">
+        <tr> 
+		  <td valign="top" align="left"> <a href="http://www.unisdr.org"><img border="0" alt="UNDRR site" height="32" width="100" src="/DesInventar/images/logo-isdr.png"></a></td>
+          <td valign="top" ><div align="center"><A href="mailto:undrr-bonn AT un.org"><font face="Comic Sans MS"><IMG align=absMiddle alt="e-mail us" border=0 src="/DesInventar/images/escrivenos.gif"></font></a></div></td>
+<!--
+          <td valign="top" align="center"><a href="http://www.undp.org/"><img src="/DesInventar/images/undp.gif" border="0"  alt="UNDP"></a>&nbsp;&nbsp;&nbsp;</td>
+-->
+          <td valign="top" align="right"><a href="https://www.desinventar.net"><img src="/DesInventar/images/di_logo_STD.png" alt="DesInventar Open Source Server" border="0" height="32"/></a>
+          </td>
+ 
+
+        </tr> 
+ </table>
+
+<script language="javascript">
+// check that this is running as a portlet. If so, remove the headers and footer.
+if (window!=window.top)
+	{
+	document.getElementById("topnavigation").style.display='none';
+	document.getElementById("topheader").style.display='none';
+	document.getElementById("footertable").style.display='none';
+	}
+</script>
+</body>
+</html>

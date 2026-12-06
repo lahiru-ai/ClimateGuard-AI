@@ -1,0 +1,132 @@
+{
+  "audit_id": "climateguard-national-worldcover-statistical-audit",
+  "generated_at_utc": "2026-12-06T02:27:26.678848+00:00",
+  "mosaic_path": "data/processed/national/worldcover/sri_lanka_worldcover_2021_v200.tif",
+  "original_csv_path": "data/processed/national/worldcover/sri_lanka_worldcover_class_statistics.csv",
+  "verified_csv_path": "data/processed/national/worldcover/sri_lanka_worldcover_class_statistics_verified.csv",
+  "pixel_count_validation": {
+    "passed": true,
+    "valid_classified_pixels": 779523093,
+    "nodata_pixels": 678476907,
+    "total_grid_pixels": 1458000000,
+    "percentage_sum": 99.9999,
+    "nodata_excluded_from_percentages": true,
+    "all_counts_match_original_csv": true,
+    "official_legend_classes_observed": [
+      10,
+      30,
+      40,
+      80,
+      50,
+      60,
+      90,
+      95,
+      20
+    ],
+    "official_legend_classes_absent": [
+      70,
+      100
+    ]
+  },
+  "physical_area_validation": {
+    "method": "Row-by-row WGS84 ellipsoidal differential area M(phi)*N(phi)*cos(phi)*d_lat*d_lon",
+    "verified_total_area_km2": 66051.656,
+    "original_approx_total_area_km2": 66042.579,
+    "area_difference_km2": 9.077,
+    "area_difference_pct": 0.0137,
+    "adm0_utm44n_polygon_area_km2": 65995.001,
+    "utm_scale_factor_explanation": "UTM Zone 44N k0=0.9996 shrinks area by ~0.08% (~52.8 km2), accounting for nearly all of the 56.655 km2 difference vs true WGS84 ellipsoidal area."
+  },
+  "class_comparison": [
+    {
+      "class_code": 10,
+      "class_name": "Tree cover",
+      "valid_pixel_count": 561485683,
+      "pct_of_valid_classified": 72.0294,
+      "ellipsoidal_area_km2": 47587.297,
+      "original_approx_area_km2": 47581.06,
+      "area_diff_km2": 6.237,
+      "nodata_pixel_count": 678476907
+    },
+    {
+      "class_code": 30,
+      "class_name": "Grassland",
+      "valid_pixel_count": 91855162,
+      "pct_of_valid_classified": 11.7835,
+      "ellipsoidal_area_km2": 7779.594,
+      "original_approx_area_km2": 7778.422,
+      "area_diff_km2": 1.172,
+      "nodata_pixel_count": 678476907
+    },
+    {
+      "class_code": 40,
+      "class_name": "Cropland",
+      "valid_pixel_count": 90699218,
+      "pct_of_valid_classified": 11.6352,
+      "ellipsoidal_area_km2": 7680.583,
+      "original_approx_area_km2": 7679.395,
+      "area_diff_km2": 1.188,
+      "nodata_pixel_count": 678476907
+    },
+    {
+      "class_code": 80,
+      "class_name": "Permanent water bodies",
+      "valid_pixel_count": 17270246,
+      "pct_of_valid_classified": 2.2155,
+      "ellipsoidal_area_km2": 1462.304,
+      "original_approx_area_km2": 1462.073,
+      "area_diff_km2": 0.231,
+      "nodata_pixel_count": 678476907
+    },
+    {
+      "class_code": 50,
+      "class_name": "Built-up",
+      "valid_pixel_count": 9440946,
+      "pct_of_valid_classified": 1.2111,
+      "ellipsoidal_area_km2": 800.384,
+      "original_approx_area_km2": 800.285,
+      "area_diff_km2": 0.099,
+      "nodata_pixel_count": 678476907
+    },
+    {
+      "class_code": 60,
+      "class_name": "Bare / sparse vegetation",
+      "valid_pixel_count": 2966289,
+      "pct_of_valid_classified": 0.3805,
+      "ellipsoidal_area_km2": 250.765,
+      "original_approx_area_km2": 250.716,
+      "area_diff_km2": 0.049,
+      "nodata_pixel_count": 678476907
+    },
+    {
+      "class_code": 90,
+      "class_name": "Herbaceous wetland",
+      "valid_pixel_count": 2490738,
+      "pct_of_valid_classified": 0.3195,
+      "ellipsoidal_area_km2": 210.587,
+      "original_approx_area_km2": 210.545,
+      "area_diff_km2": 0.042,
+      "nodata_pixel_count": 678476907
+    },
+    {
+      "class_code": 95,
+      "class_name": "Mangroves",
+      "valid_pixel_count": 1669292,
+      "pct_of_valid_classified": 0.2141,
+      "ellipsoidal_area_km2": 141.146,
+      "original_approx_area_km2": 141.118,
+      "area_diff_km2": 0.028,
+      "nodata_pixel_count": 678476907
+    },
+    {
+      "class_code": 20,
+      "class_name": "Shrubland",
+      "valid_pixel_count": 1645519,
+      "pct_of_valid_classified": 0.2111,
+      "ellipsoidal_area_km2": 138.996,
+      "original_approx_area_km2": 138.965,
+      "area_diff_km2": 0.031,
+      "nodata_pixel_count": 678476907
+    }
+  ]
+}

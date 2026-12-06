@@ -1,0 +1,97 @@
+{
+  "dataset_id": "sri-lanka-official-gauges-meteo-irrigation",
+  "dataset_title": "Sri Lanka Official Hydro-Meteorological Station Observations (Department of Meteorology & Department of Irrigation / HMIS)",
+  "publisher": "Department of Meteorology Sri Lanka; Hydrology & Disaster Management Division, Department of Irrigation Sri Lanka",
+  "official_source_url": "https://www.meteo.gov.lk/",
+  "download_urls": [
+    "https://www.meteo.gov.lk/",
+    "https://www.irrigation.gov.lk/web/index.php?lang=en",
+    "https://hmis.gov.lk/"
+  ],
+  "retrieved_at_utc": "2026-11-29T08:31:16.022287+00:00",
+  "version": "Live agency portals checked 2026-11-29 (no open historical bulk CSV/API archive exposed)",
+  "license": "Government of Sri Lanka restricted/formal data request (subject to Department of Meteorology data charges / Irrigation RTI & academic MoU)",
+  "attribution": "Department of Meteorology Sri Lanka; Department of Irrigation Sri Lanka (HMIS)",
+  "files": [],
+  "crs": "Point gauge station WGS84 / national grid coordinates (when provided with institutional release)",
+  "resolution": "Daily / sub-daily point rain gauge totals & river stage/discharge gauge stations (e.g., Ratnapura, Ellagawa, Millakanda, Putupaula)",
+  "spatial_extent": {
+    "study_basin": "Kalu Ganga Basin (~2,700 km^2, Ratnapura & Kalutara Districts)"
+  },
+  "temporal_extent": {
+    "required_for_research": "1981-present (or >=15-20 years overlapping CHIRPS v3 & DesInventar)",
+    "acquired_span": "None publicly downloadable in machine-readable archive"
+  },
+  "variables_or_fields": [
+    "Daily rainfall (mm, Meteo synoptic & agromet stations such as Ratnapura)",
+    "River water level (m / ft, Irrigation Hydrology gauging stations: Ratnapura, Ellagawa, Millakanda, Putupaula)",
+    "Rated river discharge Q (m^3/s) & minor/major flood alert levels"
+  ],
+  "units": {
+    "rainfall": "mm/day",
+    "water_level": "m or ft",
+    "discharge": "m^3/s"
+  },
+  "nodata_representation": "Agency-specific quality/missing flags (not acquired)",
+  "record_or_dimension_summary": {
+    "public_bulk_csv_endpoints_found": 0,
+    "endpoint_probes": [
+      {
+        "url": "https://www.meteo.gov.lk/",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": 23426
+      },
+      {
+        "url": "https://www.irrigation.gov.lk/web/index.php?lang=en",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": 63426
+      },
+      {
+        "url": "https://hmis.gov.lk/",
+        "status_code": 200,
+        "content_type": "text/html",
+        "content_length": 1432
+      },
+      {
+        "url": "https://www.irrigation.gov.lk/web/images/RTI/20261001_infromation_officers.pdf",
+        "status_code": 200,
+        "content_type": "application/pdf",
+        "content_length": 733955
+      }
+    ]
+  },
+  "missing_value_statistics": {
+    "status": "not_acquired_formal_request_required"
+  },
+  "validation_results": {
+    "public_endpoint_probes": [
+      {
+        "url": "https://www.meteo.gov.lk/",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": 23426
+      },
+      {
+        "url": "https://www.irrigation.gov.lk/web/index.php?lang=en",
+        "status_code": 200,
+        "content_type": "text/html; charset=UTF-8",
+        "content_length": 63426
+      },
+      {
+        "url": "https://hmis.gov.lk/",
+        "status_code": 200,
+        "content_type": "text/html",
+        "content_length": 1432
+      }
+    ]
+  },
+  "known_limitations": [
+    "No open machine-readable bulk historical daily station CSV/NetCDF/API dataset exists on meteo.gov.lk, irrigation.gov.lk, or hmis.gov.lk.",
+    "Irrigation Department HMIS (`hmis.gov.lk`) is a client-rendered dashboard with `/api/v1/` routes built for operational situational viewing rather than open multi-decade gauge archive export.",
+    "Public daily DMC situation/water-level PDF tables (`dmc.gov.lk`) represent point-in-time operational bulletins, not quality-controlled historical hydrological records."
+  ],
+  "acquisition_status": "SOURCE_IDENTIFIED",
+  "scientific_suitability_status": "SOURCE_IDENTIFIED"
+}

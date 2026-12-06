@@ -126,6 +126,7 @@ class FloodRiskAssessment:
     evidence_quality_reason: str
     explanation: str
     limitations: List[str]
+    excluded_unvalidated_indicators: List[str] = field(default_factory=list)
     disclaimer: str = SYSTEM_DISCLAIMER_NOTICE["en"]
 
     def to_dict(self) -> Dict[str, Any]:
@@ -262,6 +263,7 @@ class FloodRiskEngine:
         self,
         fv: FeatureVector,
         is_verified_river_geometry: bool = False,
+        is_hydrology_validated: bool = False,
     ) -> IndicatorResult:
         inputs_used: List[str] = []
         missing: List[str] = []
@@ -288,8 +290,12 @@ class FloodRiskEngine:
             missing.append("distance_to_river_km (verified)")
 
         if fv.flow_accumulation_cells is not None and fv.flow_accumulation_cells > 0:
-            inputs_used.append("flow_accumulation_cells")
-            sub_scores.append(self._clamp01(math.log10(fv.flow_accumulation_cells + 1.0) / 4.0))
+            if is_hydrology_validated:
+                inputs_used.append("flow_accumulation_cells")
+                sub_scores.append(self._clamp01(math.log10(fv.flow_accumulation_cells + 1.0) / 4.0))
+            else:
+                # Gate unvalidated D8 flow accumulation out of scoring until independently validated
+                missing.append("flow_accumulation_cells (excluded: unvalidated hydrology)")
         else:
             missing.append("flow_accumulation_cells")
 
@@ -304,19 +310,29 @@ class FloodRiskEngine:
             available=available,
             input_features=inputs_used,
             missing_features=missing,
-            calculation_method="Mean of normalized low-elevation, gentle-slope, verified-river-proximity, and log10 flow accumulation [PROVISIONAL]",
+            calculation_method=(
+                "Mean of normalized low-elevation, gentle-slope"
+                + (", verified-river-proximity" if is_verified_river_geometry else "")
+                + (", validated D8 flow accumulation" if is_hydrology_validated else " [unvalidated D8 flow_accumulation_cells excluded]")
+                + " [PROVISIONAL]"
+            ),
             unit="normalized_index_0_to_1",
             data_source=source,
             limitations=(
                 "Reduced-capability mode: real Copernicus DEM and/or verified HydroSHEDS river geometry unavailable; "
                 "schematic AOI is unverified and no hydraulic inundation model is run."
                 if not available
-                else "Static terrain proxy only; does not replace 2D hydraulic flood inundation modelling."
+                else (
+                    "Static DEM elevation/slope proxy only; unvalidated D8 flow_accumulation_cells excluded and "
+                    "does not replace 2D hydraulic flood inundation modelling."
+                    if not is_hydrology_validated
+                    else "Static terrain proxy only; does not replace 2D hydraulic flood inundation modelling."
+                )
             ),
             confidence_implication=(
                 "Terrain evidence absent; overall evidence quality cannot reach High."
                 if not available
-                else "Verified DEM improves spatial context, though river-stage gauges remain needed."
+                else "Verified DEM elevation/slope improves spatial context, though river-stage gauges and validated hydrology remain needed."
             ),
         )
 
@@ -420,6 +436,7 @@ class FloodRiskEngine:
         historical_events: Optional[List[HistoricalEventRecord]] = None,
         district: Optional[str] = None,
         is_verified_river_geometry: bool = False,
+        is_hydrology_validated: bool = False,
         assessment_time: Optional[datetime] = None,
     ) -> FloodRiskAssessment:
         """Produce a complete, explainable, confidence-aware flood risk assessment."""
@@ -431,8 +448,18 @@ class FloodRiskEngine:
 
         ind_intensity = self._compute_rainfall_intensity_indicator(fv)
         ind_accum = self._compute_accumulated_rainfall_indicator(fv)
-        ind_terrain = self._compute_terrain_drainage_indicator(fv, is_verified_river_geometry=is_verified_river_geometry)
+        ind_terrain = self._compute_terrain_drainage_indicator(
+            fv,
+            is_verified_river_geometry=is_verified_river_geometry,
+            is_hydrology_validated=is_hydrology_validated,
+        )
         ind_hist = self._compute_historical_flood_indicator(fv, historical_events=historical_events, district=district)
+
+        excluded_unvalidated: List[str] = []
+        if fv.distance_to_river_km is not None and not is_verified_river_geometry:
+            excluded_unvalidated.append("distance_to_river_km (unverified river geometry)")
+        if fv.flow_accumulation_cells is not None and not is_hydrology_validated:
+            excluded_unvalidated.append("flow_accumulation_cells (unvalidated D8 hydrology)")
 
         indicators_list = [ind_intensity, ind_accum, ind_terrain, ind_hist]
         weight_map = {
@@ -488,6 +515,10 @@ class FloodRiskEngine:
         ]
         if not ind_terrain.available:
             limitations.append("Terrain/drainage indicator unavailable: real Copernicus DEM and verified river geometry not provided.")
+        if fv.flow_accumulation_cells is not None and not is_hydrology_validated:
+            limitations.append(
+                "Unvalidated D8 flow_accumulation_cells is excluded from flood composite scoring until hydrologically validated."
+            )
         if fv.provenance_by_feature.get("rainfall_features") == ProvenanceLabel.SYNTHETIC_TEST_DATA.value:
             limitations.append("Assessment driven by SYNTHETIC_TEST_DATA; for software verification only.")
 
@@ -517,4 +548,5 @@ class FloodRiskEngine:
             evidence_quality_reason=ev_reason,
             explanation=explanation,
             limitations=limitations,
+            excluded_unvalidated_indicators=excluded_unvalidated,
         )

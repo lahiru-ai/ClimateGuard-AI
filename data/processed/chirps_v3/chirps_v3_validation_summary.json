@@ -1,0 +1,188 @@
+{
+  "aoi_pad_bounds": [
+    79.8,
+    6.3,
+    80.8,
+    7.05
+  ],
+  "strict_aoi_bounds": [
+    79.9,
+    6.4,
+    80.7,
+    6.95
+  ],
+  "grid_shape_padded": [
+    16,
+    21
+  ],
+  "strict_aoi_pixel_count": 176,
+  "monthly_span": {
+    "min": "1981-01",
+    "max": "2026-10",
+    "count": 550
+  },
+  "daily_rnl": {
+    "days": 4322,
+    "min": "2003-01-01",
+    "max": "2026-10-31",
+    "negative_non_nodata_cells": 0,
+    "nodata_cells": 0,
+    "max_pixel_mm_day": 253.645,
+    "continuity": {
+      "count": 4322,
+      "unique_dates": 4322,
+      "earliest": "2003-01-01",
+      "latest": "2026-10-31",
+      "duplicate_count": 0,
+      "missing_days_count": 4383,
+      "gaps_sample": [
+        {
+          "after": "2003-12-31",
+          "before": "2016-01-01",
+          "missing_days": 4383
+        }
+      ],
+      "is_continuous": false
+    }
+  },
+  "daily_sat": {
+    "days": 4322,
+    "min": "2003-01-01",
+    "max": "2026-10-31",
+    "negative_non_nodata_cells": 0,
+    "nodata_cells": 0,
+    "max_pixel_mm_day": 264.588,
+    "continuity": {
+      "count": 4322,
+      "unique_dates": 4322,
+      "earliest": "2003-01-01",
+      "latest": "2026-10-31",
+      "duplicate_count": 0,
+      "missing_days_count": 4383,
+      "gaps_sample": [
+        {
+          "after": "2003-12-31",
+          "before": "2016-01-01",
+          "missing_days": 4383
+        }
+      ],
+      "is_continuous": false
+    }
+  },
+  "rnl_vs_sat_daily_comparison": {
+    "overlapping_days": 4322,
+    "daily_aoi_mean_pearson_r": 0.7841,
+    "daily_aoi_mean_mae_mm": 5.515,
+    "checked_complete_months": 142,
+    "max_abs_monthly_diff_rnl_vs_monthly_product_mm": 0.0005,
+    "max_abs_monthly_diff_rnl_vs_sat_mm": 0.0006
+  },
+  "diagnostics": {
+    "README-CHIRPSv3.0.txt": {
+      "path": "data/raw/chirps_v3/README-CHIRPSv3.0.txt",
+      "sha256": "8957c7b9136be9ad40595515d0444c63e39c55a3ad36ad9b9eebfdac8eb1d495",
+      "size_bytes": 7585
+    },
+    "daily_final_readme.txt": {
+      "path": "data/raw/chirps_v3/daily_final_readme.txt",
+      "sha256": "1bf517c4db1b348cf32b4f452a35c798027ea0ed454ebc0ec4d755c766dc6f1f",
+      "size_bytes": 6481
+    },
+    "diagnostics_entries": [
+      "chirps-n-stations_byCountry/",
+      "chirps_corrections/",
+      "chirps_minus_prelim/",
+      "fillmaps/",
+      "global_monthly_qc_pngs/",
+      "global_monthly_station_density/",
+      "global_pentad_station_density/",
+      "legates-willmott_corrections/",
+      "list_of_stations_used/",
+      "monthly.Rsquared.estimate/",
+      "monthly_station_data/",
+      "prelim_pentads/",
+      "rchecks/",
+      "stations-perMonth-byCountry/",
+      "chirps-v3.code.tar",
+      "readme.txt"
+    ],
+    "diagnostics_station_dirs": {
+      "chirps-n-stations_byCountry/": [
+        "Afghanistan/",
+        "Albania/",
+        "Algeria/",
+        "American_Samoa/",
+        "Andorra/",
+        "Angola/",
+        "Antigua_and_Barbuda/",
+        "Argentina/",
+        "Armenia/",
+        "Aruba/",
+        "Australia/",
+        "Austria/",
+        "Azerbaijan/",
+        "Bahamas/",
+        "Bahrain/",
+        "Bangladesh/",
+        "Barbados/",
+        "Belarus/",
+        "Belgium/",
+        "Belize/"
+      ],
+      "global_monthly_station_density/": [
+        "tifs/"
+      ],
+      "global_pentad_station_density/": [
+        "final/",
+        "prelim/"
+      ],
+      "list_of_stations_used/": [
+        "monthly/"
+      ],
+      "monthly_station_data/": [
+        "1981.01.csv",
+        "1981.02.csv",
+        "1981.03.csv",
+        "1981.04.csv",
+        "1981.05.csv",
+        "1981.06.csv",
+        "1981.07.csv",
+        "1981.08.csv",
+        "1981.09.csv",
+        "1981.10.csv",
+        "1981.11.csv",
+        "1981.12.csv",
+        "1982.01.csv",
+        "1982.02.csv",
+        "1982.03.csv",
+        "1982.04.csv",
+        "1982.05.csv",
+        "1982.06.csv",
+        "1982.07.csv",
+        "1982.08.csv"
+      ],
+      "stations-perMonth-byCountry/": [
+        "Afghanistan.066.station.count.CHIRPS-v3.0.png",
+        "Albania.187.station.count.CHIRPS-v3.0.png",
+        "Algeria.001.station.count.CHIRPS-v3.0.png",
+        "American_Samoa.164.station.count.CHIRPS-v3.0.png",
+        "Angola.002.station.count.CHIRPS-v3.0.png",
+        "Anguilla.570.station.count.CHIRPS-v3.0.png",
+        "Antigua_and_Barbuda.134.station.count.CHIRPS-v3.0.png",
+        "Argentina.100.station.count.CHIRPS-v3.0.png",
+        "Armenia.188.station.count.CHIRPS-v3.0.png",
+        "Australia.150.station.count.CHIRPS-v3.0.png",
+        "Austria.189.station.count.CHIRPS-v3.0.png",
+        "Azerbaijan.190.station.count.CHIRPS-v3.0.png",
+        "Bahamas.131.station.count.CHIRPS-v3.0.png",
+        "Bahrain.067.station.count.CHIRPS-v3.0.png",
+        "Bangladesh.068.station.count.CHIRPS-v3.0.png",
+        "Barbados.115.station.count.CHIRPS-v3.0.png",
+        "Belarus.191.station.count.CHIRPS-v3.0.png",
+        "Belgium.192.station.count.CHIRPS-v3.0.png",
+        "Belize.116.station.count.CHIRPS-v3.0.png",
+        "Benin.003.station.count.CHIRPS-v3.0.png"
+      ]
+    }
+  }
+}

@@ -12,15 +12,20 @@ import {
 } from "react-leaflet";
 import type { LatLngBoundsExpression, Layer, PathOptions } from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { LocateFixed, Maximize2, Minimize2 } from "lucide-react";
-import type { GeoJSONFeature } from "@/lib/types";
+import { Globe2, LocateFixed, Maximize2, Minimize2 } from "lucide-react";
+import type { GeoJSONFeature, DistrictsResponse } from "@/lib/types";
 
-const KALU_GANGA_BOUNDS: LatLngBoundsExpression = [
-  [6.42, 79.9607],
-  [6.92, 80.7],
+const SRI_LANKA_BOUNDS: LatLngBoundsExpression = [
+  [5.85, 79.45],
+  [9.9, 81.95],
 ];
 
-const DEFAULT_CENTER: [number, number] = [6.67, 80.3];
+const KALU_GANGA_BOUNDS: LatLngBoundsExpression = [
+  [6.4, 79.9],
+  [6.95, 80.7],
+];
+
+const DEFAULT_CENTER: [number, number] = [7.87, 80.7];
 
 function MapClickHandler({
   onSelectCoords,
@@ -38,33 +43,82 @@ function MapClickHandler({
   return null;
 }
 
-function ZoomToStudyAreaButton() {
+function MapViewportController({
+  focusBounds,
+}: {
+  focusBounds?: LatLngBoundsExpression | null;
+}) {
+  const map = useMap();
+  useEffect(() => {
+    if (focusBounds) {
+      map.fitBounds(focusBounds, { padding: [24, 24] });
+    }
+  }, [focusBounds, map]);
+  return null;
+}
+
+function MapZoomButtons() {
   const map = useMap();
   return (
-    <button
-      type="button"
-      onClick={() => map.fitBounds(KALU_GANGA_BOUNDS, { padding: [24, 24] })}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white/95 px-2.5 py-1.5 text-xs font-medium text-slate-800 shadow-sm hover:bg-slate-100 dark:border-slate-700 dark:bg-navy-900/95 dark:text-slate-100 dark:hover:bg-slate-800"
-      title="Zoom to Kalu Ganga Approximate AOI"
-    >
-      <LocateFixed className="h-3.5 w-3.5 text-sky-500" />
-      <span>Zoom to Study Area</span>
-    </button>
+    <div className="flex flex-wrap gap-1.5">
+      <button
+        type="button"
+        onClick={() => map.fitBounds(SRI_LANKA_BOUNDS, { padding: [20, 20] })}
+        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white/95 px-2.5 py-1.5 text-xs font-medium text-slate-800 shadow-sm hover:bg-slate-100 dark:border-slate-700 dark:bg-navy-900/95 dark:text-slate-100 dark:hover:bg-slate-800"
+        title="Zoom to All Sri Lanka"
+      >
+        <Globe2 className="h-3.5 w-3.5 text-emerald-500" />
+        <span>Sri Lanka</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => map.fitBounds(KALU_GANGA_BOUNDS, { padding: [24, 24] })}
+        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white/95 px-2.5 py-1.5 text-xs font-medium text-slate-800 shadow-sm hover:bg-slate-100 dark:border-slate-700 dark:bg-navy-900/95 dark:text-slate-100 dark:hover:bg-slate-800"
+        title="Zoom to Kalu Ganga Research Area"
+      >
+        <LocateFixed className="h-3.5 w-3.5 text-sky-500" />
+        <span>Kalu Ganga</span>
+      </button>
+    </div>
   );
 }
 
 export interface LeafletRiskMapProps {
+  nationalBoundaryFeatures?: GeoJSONFeature[];
+  showNationalBoundary?: boolean;
+  districtFeatures?: DistrictsResponse["features"];
+  showDistricts?: boolean;
+  selectedDistrictName?: string | null;
+  onSelectDistrict?: (districtName: string) => void;
+  focusBounds?: LatLngBoundsExpression | null;
   studyAreaFeatures: GeoJSONFeature[];
   showStudyArea: boolean;
   showReferencePoints: boolean;
+  riverFeatures?: GeoJSONFeature[];
+  verifiedRiverFeatures?: GeoJSONFeature[];
+  candidateWatershedFeatures?: GeoJSONFeature[];
+  showRivers?: boolean;
+  showCandidateWatershed?: boolean;
   selectedCoords: { lat: number; lon: number } | null;
   onSelectCoords: (lat: number, lon: number) => void;
 }
 
 export default function LeafletRiskMap({
+  nationalBoundaryFeatures = [],
+  showNationalBoundary = true,
+  districtFeatures = [],
+  showDistricts = true,
+  selectedDistrictName = null,
+  onSelectDistrict,
+  focusBounds = null,
   studyAreaFeatures,
   showStudyArea,
   showReferencePoints,
+  riverFeatures = [],
+  verifiedRiverFeatures = [],
+  candidateWatershedFeatures = [],
+  showRivers = true,
+  showCandidateWatershed = true,
   selectedCoords,
   onSelectCoords,
 }: LeafletRiskMapProps) {
@@ -123,7 +177,7 @@ export default function LeafletRiskMap({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-navy-950 ${
+      className={`relative isolate z-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-navy-950 ${
         isFullscreen ? "h-screen w-screen" : "h-[460px] w-full"
       }`}
     >
@@ -148,7 +202,7 @@ export default function LeafletRiskMap({
 
       <MapContainer
         center={DEFAULT_CENTER}
-        zoom={10}
+        zoom={7}
         scrollWheelZoom={true}
         className="h-full w-full"
       >
@@ -159,10 +213,73 @@ export default function LeafletRiskMap({
         />
 
         <div className="pointer-events-auto absolute bottom-6 left-3 z-[400]">
-          <ZoomToStudyAreaButton />
+          <MapZoomButtons />
         </div>
 
+        <MapViewportController focusBounds={focusBounds} />
         <MapClickHandler onSelectCoords={onSelectCoords} />
+
+        {showNationalBoundary &&
+          nationalBoundaryFeatures.map((feat, idx) => (
+            <GeoJSON
+              key={`nat-${idx}`}
+              data={feat as unknown as GeoJSON.GeoJsonObject}
+              style={() => ({
+                color: "#10b981",
+                weight: 2.0,
+                fillColor: "#10b981",
+                fillOpacity: 0.02,
+              })}
+            />
+          ))}
+
+        {showDistricts &&
+          districtFeatures.map((feat, idx) => {
+            const p = feat.properties;
+            const isSelected = selectedDistrictName === p.adm2_name;
+            const isKalu = p.research_area_status === "kalu_ganga_research_area";
+            return (
+              <GeoJSON
+                key={`dist-${p.adm2_pcode}-${isSelected ? "sel" : idx}`}
+                data={feat as unknown as GeoJSON.GeoJsonObject}
+                style={() => ({
+                  color: isSelected ? "#f59e0b" : isKalu ? "#0ea5e9" : "#64748b",
+                  weight: isSelected ? 2.6 : 1.1,
+                  fillColor: isSelected ? "#f59e0b" : isKalu ? "#0ea5e9" : "#94a3b8",
+                  fillOpacity: isSelected ? 0.14 : isKalu ? 0.06 : 0.03,
+                })}
+                onEachFeature={(_, layer) => {
+                  layer.bindPopup(
+                    `<div style="font-size:12px;">
+                      <strong>${p.adm2_name} District</strong> (${p.adm1_name} Province)<br/>
+                      <span style="color:#64748b;">Administrative Boundary (NOT a Watershed)</span><br/>
+                      DEM / CHIRPS: ${p.has_local_dem_coverage ? "Partial Kalu Ganga AOI" : "Unavailable"}<br/>
+                      DesInventar (1974–2019): ${p.has_local_desinventar_coverage ? "Available" : "Unavailable"}<br/>
+                      Live NWP Weather: Available (~9–11 km)
+                    </div>`
+                  );
+                  if (onSelectDistrict) {
+                    layer.on("click", () => onSelectDistrict(p.adm2_name));
+                  }
+                }}
+              />
+            );
+          })}
+
+        {showCandidateWatershed &&
+          candidateWatershedFeatures.map((feat, idx) => (
+            <GeoJSON
+              key={`hb-${idx}`}
+              data={feat as unknown as GeoJSON.GeoJsonObject}
+              style={() => ({
+                color: "#8b5cf6",
+                weight: 1.8,
+                dashArray: "4 4",
+                fillColor: "#8b5cf6",
+                fillOpacity: 0.05,
+              })}
+            />
+          ))}
 
         {showStudyArea &&
           polygonFeatures.map((feat, idx) => (
@@ -171,6 +288,24 @@ export default function LeafletRiskMap({
               data={feat as unknown as GeoJSON.GeoJsonObject}
               style={() => aoiStyle}
               onEachFeature={onEachPolygon}
+            />
+          ))}
+
+        {showRivers &&
+          riverFeatures.map((feat, idx) => (
+            <GeoJSON
+              key={`cand-river-${idx}`}
+              data={feat as unknown as GeoJSON.GeoJsonObject}
+              style={() => ({ color: "#06b6d4", weight: 2.0, opacity: 0.85 })}
+            />
+          ))}
+
+        {showRivers &&
+          verifiedRiverFeatures.map((feat, idx) => (
+            <GeoJSON
+              key={`ver-river-${idx}`}
+              data={feat as unknown as GeoJSON.GeoJsonObject}
+              style={() => ({ color: "#10b981", weight: 2.8, opacity: 0.95 })}
             />
           ))}
 

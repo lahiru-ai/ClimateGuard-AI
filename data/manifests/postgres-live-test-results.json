@@ -1,0 +1,50 @@
+{
+  "manifest_id": "climateguard-postgres-live-integration-results",
+  "verified_at": "2026-12-06T22:50:00+05:30",
+  "environment": {
+    "docker_version": "29.7.2",
+    "docker_compose_version": "v5.4.0",
+    "postgres_image": "postgres:16-alpine",
+    "postgres_server_version": "16.16",
+    "container_name": "climateguard-pg-test",
+    "bound_address": "127.0.0.1:55432",
+    "container_removed_after_tests": true,
+    "python_env": ".venv (Python 3.14.7)",
+    "psycopg_version": "3.3.9",
+    "psycopg_pool_version": "3.3.3"
+  },
+  "migration": {
+    "file": "backend/migrations/001_notifications_postgres.sql",
+    "first_run_exit_code": 0,
+    "idempotent_second_run_exit_code": 0,
+    "tables_verified": [
+      "schema_migrations",
+      "notification_preferences",
+      "notification_subscriptions",
+      "notification_events",
+      "notification_warning_state"
+    ],
+    "indexes_verified_count": 9
+  },
+  "live_integration_tests": {
+    "test_file": "backend/tests/test_postgres_live_integration.py",
+    "collected": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 10.90,
+    "status": "PASS"
+  },
+  "verdicts": {
+    "postgresql_installation": "PASS_ISOLATED_TEST",
+    "migration_execution": "PASS",
+    "repository_integration": "PASS",
+    "concurrent_transaction_testing": "PASS",
+    "sqlite_postgres_parity": "PASS",
+    "overall_production_readiness": "READY_WITH_OPERATIONAL_PREREQUISITES"
+  },
+  "bug_fixed": {
+    "file": "backend/src/notifications/repository.py",
+    "summary": "Closed psycopg_pool.ConnectionPool in PostgresNotificationRepository.__init__ if initialize() raises, preventing PythonFinalizationError thread join errors on unreachable DSNs."
+  }
+}

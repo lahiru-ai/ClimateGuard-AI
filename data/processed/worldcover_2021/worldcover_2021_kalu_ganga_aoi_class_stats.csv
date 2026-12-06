@@ -1,0 +1,9 @@
+class_code,class_name,pixel_count,pct_of_valid,approx_area_km2
+10,Tree cover,55015093,86.829,4671.269
+80,Permanent water bodies,3141593,4.958,266.749
+30,Grassland,2212649,3.492,187.874
+50,Built-up,1674025,2.642,142.14
+40,Cropland,1133819,1.789,96.271
+90,Herbaceous wetland,80133,0.126,6.804
+20,Shrubland,65626,0.104,5.572
+60,Bare / sparse vegetation,37062,0.058,3.147

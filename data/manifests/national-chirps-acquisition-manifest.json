@@ -1,0 +1,1134 @@
+{
+  "manifest_id": "climateguard-national-chirps-v3-acquisition",
+  "generated_at_utc": "2026-12-06T11:44:54.770236+00:00",
+  "publisher": "Climate Hazards Center (CHC), UC Santa Barbara",
+  "source_url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/",
+  "license": "Public domain / CC0-equivalent",
+  "crs": "EPSG:4326",
+  "resolution": "0.05 deg (~5.5 km)",
+  "units": "mm/day",
+  "rnl": {
+    "product": "rnl",
+    "years_count": 46,
+    "total_days": 16740,
+    "date_min": "1981-01-01",
+    "date_max": "2026-10-31",
+    "duplicate_dates_count": 0,
+    "continuity": {
+      "count": 16740,
+      "unique_dates": 16740,
+      "earliest": "1981-01-01",
+      "latest": "2026-10-31",
+      "duplicate_count": 0,
+      "missing_days_count": 0,
+      "gaps_sample": [],
+      "is_continuous": true
+    },
+    "grid": {
+      "shape": [
+        82,
+        51
+      ],
+      "origin": [
+        79.40000386536121,
+        9.949999254196882
+      ],
+      "res": [
+        0.05000000074505806,
+        0.05000000074505806
+      ],
+      "crs": "EPSG:4326",
+      "nodata": -9999.0
+    },
+    "spatial_coverage": {
+      "adm0_land_pixels": 2362,
+      "valid_land_pixels": 2357,
+      "coverage_pct": 99.788
+    },
+    "qa": {
+      "negative_invalid_values": 0,
+      "missing_day_cells_inside_adm0": 83700
+    },
+    "monthly_climatology": [
+      {
+        "month": 1,
+        "mean_daily_mm": 4.887,
+        "days_sampled": 1426
+      },
+      {
+        "month": 2,
+        "mean_daily_mm": 3.479,
+        "days_sampled": 1299
+      },
+      {
+        "month": 3,
+        "mean_daily_mm": 3.018,
+        "days_sampled": 1426
+      },
+      {
+        "month": 4,
+        "mean_daily_mm": 5.646,
+        "days_sampled": 1380
+      },
+      {
+        "month": 5,
+        "mean_daily_mm": 5.377,
+        "days_sampled": 1426
+      },
+      {
+        "month": 6,
+        "mean_daily_mm": 3.171,
+        "days_sampled": 1380
+      },
+      {
+        "month": 7,
+        "mean_daily_mm": 2.768,
+        "days_sampled": 1426
+      },
+      {
+        "month": 8,
+        "mean_daily_mm": 2.826,
+        "days_sampled": 1426
+      },
+      {
+        "month": 9,
+        "mean_daily_mm": 4.802,
+        "days_sampled": 1380
+      },
+      {
+        "month": 10,
+        "mean_daily_mm": 8.817,
+        "days_sampled": 1426
+      },
+      {
+        "month": 11,
+        "mean_daily_mm": 11.048,
+        "days_sampled": 1350
+      },
+      {
+        "month": 12,
+        "mean_daily_mm": 7.886,
+        "days_sampled": 1395
+      }
+    ],
+    "seasonal_summary": {
+      "NE_Monsoon_DJF": {
+        "days_sampled": 4120,
+        "mean_daily_mm": 5.459
+      },
+      "First_InterMonsoon_MAM": {
+        "days_sampled": 4232,
+        "mean_daily_mm": 4.67
+      },
+      "SW_Monsoon_JJAS": {
+        "days_sampled": 5612,
+        "mean_daily_mm": 3.382
+      },
+      "Second_InterMonsoon_ON": {
+        "days_sampled": 2776,
+        "mean_daily_mm": 9.902
+      }
+    },
+    "annual_summary": [
+      {
+        "year": 1981,
+        "days": 365,
+        "mean_daily_mm": 4.633,
+        "annual_total_mean_mm": 1691.0
+      },
+      {
+        "year": 1982,
+        "days": 365,
+        "mean_daily_mm": 5.139,
+        "annual_total_mean_mm": 1875.74
+      },
+      {
+        "year": 1983,
+        "days": 365,
+        "mean_daily_mm": 3.819,
+        "annual_total_mean_mm": 1393.87
+      },
+      {
+        "year": 1984,
+        "days": 366,
+        "mean_daily_mm": 6.853,
+        "annual_total_mean_mm": 2508.15
+      },
+      {
+        "year": 1985,
+        "days": 365,
+        "mean_daily_mm": 5.38,
+        "annual_total_mean_mm": 1963.83
+      },
+      {
+        "year": 1986,
+        "days": 365,
+        "mean_daily_mm": 4.804,
+        "annual_total_mean_mm": 1753.32
+      },
+      {
+        "year": 1987,
+        "days": 365,
+        "mean_daily_mm": 4.819,
+        "annual_total_mean_mm": 1759.0
+      },
+      {
+        "year": 1988,
+        "days": 366,
+        "mean_daily_mm": 4.626,
+        "annual_total_mean_mm": 1693.18
+      },
+      {
+        "year": 1989,
+        "days": 365,
+        "mean_daily_mm": 4.563,
+        "annual_total_mean_mm": 1665.64
+      },
+      {
+        "year": 1990,
+        "days": 365,
+        "mean_daily_mm": 5.225,
+        "annual_total_mean_mm": 1907.26
+      },
+      {
+        "year": 1991,
+        "days": 365,
+        "mean_daily_mm": 4.936,
+        "annual_total_mean_mm": 1801.66
+      },
+      {
+        "year": 1992,
+        "days": 366,
+        "mean_daily_mm": 4.439,
+        "annual_total_mean_mm": 1624.61
+      },
+      {
+        "year": 1993,
+        "days": 365,
+        "mean_daily_mm": 5.821,
+        "annual_total_mean_mm": 2124.51
+      },
+      {
+        "year": 1994,
+        "days": 365,
+        "mean_daily_mm": 5.301,
+        "annual_total_mean_mm": 1934.76
+      },
+      {
+        "year": 1995,
+        "days": 365,
+        "mean_daily_mm": 4.972,
+        "annual_total_mean_mm": 1814.91
+      },
+      {
+        "year": 1996,
+        "days": 366,
+        "mean_daily_mm": 4.994,
+        "annual_total_mean_mm": 1827.77
+      },
+      {
+        "year": 1997,
+        "days": 365,
+        "mean_daily_mm": 5.335,
+        "annual_total_mean_mm": 1947.29
+      },
+      {
+        "year": 1998,
+        "days": 365,
+        "mean_daily_mm": 4.714,
+        "annual_total_mean_mm": 1720.68
+      },
+      {
+        "year": 1999,
+        "days": 365,
+        "mean_daily_mm": 5.335,
+        "annual_total_mean_mm": 1947.15
+      },
+      {
+        "year": 2000,
+        "days": 366,
+        "mean_daily_mm": 5.177,
+        "annual_total_mean_mm": 1894.77
+      },
+      {
+        "year": 2001,
+        "days": 365,
+        "mean_daily_mm": 4.779,
+        "annual_total_mean_mm": 1744.3
+      },
+      {
+        "year": 2002,
+        "days": 365,
+        "mean_daily_mm": 5.039,
+        "annual_total_mean_mm": 1839.31
+      },
+      {
+        "year": 2003,
+        "days": 365,
+        "mean_daily_mm": 4.869,
+        "annual_total_mean_mm": 1777.22
+      },
+      {
+        "year": 2004,
+        "days": 366,
+        "mean_daily_mm": 5.43,
+        "annual_total_mean_mm": 1987.46
+      },
+      {
+        "year": 2005,
+        "days": 365,
+        "mean_daily_mm": 4.709,
+        "annual_total_mean_mm": 1718.67
+      },
+      {
+        "year": 2006,
+        "days": 365,
+        "mean_daily_mm": 5.699,
+        "annual_total_mean_mm": 2080.21
+      },
+      {
+        "year": 2007,
+        "days": 365,
+        "mean_daily_mm": 4.829,
+        "annual_total_mean_mm": 1762.55
+      },
+      {
+        "year": 2008,
+        "days": 366,
+        "mean_daily_mm": 5.418,
+        "annual_total_mean_mm": 1983.16
+      },
+      {
+        "year": 2009,
+        "days": 365,
+        "mean_daily_mm": 4.89,
+        "annual_total_mean_mm": 1784.82
+      },
+      {
+        "year": 2010,
+        "days": 365,
+        "mean_daily_mm": 6.411,
+        "annual_total_mean_mm": 2340.02
+      },
+      {
+        "year": 2011,
+        "days": 365,
+        "mean_daily_mm": 6.254,
+        "annual_total_mean_mm": 2282.8
+      },
+      {
+        "year": 2012,
+        "days": 366,
+        "mean_daily_mm": 5.506,
+        "annual_total_mean_mm": 2015.37
+      },
+      {
+        "year": 2013,
+        "days": 365,
+        "mean_daily_mm": 5.267,
+        "annual_total_mean_mm": 1922.49
+      },
+      {
+        "year": 2014,
+        "days": 365,
+        "mean_daily_mm": 6.632,
+        "annual_total_mean_mm": 2420.76
+      },
+      {
+        "year": 2015,
+        "days": 365,
+        "mean_daily_mm": 6.024,
+        "annual_total_mean_mm": 2198.86
+      },
+      {
+        "year": 2016,
+        "days": 366,
+        "mean_daily_mm": 3.766,
+        "annual_total_mean_mm": 1378.5
+      },
+      {
+        "year": 2017,
+        "days": 365,
+        "mean_daily_mm": 5.101,
+        "annual_total_mean_mm": 1861.96
+      },
+      {
+        "year": 2018,
+        "days": 365,
+        "mean_daily_mm": 5.553,
+        "annual_total_mean_mm": 2026.72
+      },
+      {
+        "year": 2019,
+        "days": 365,
+        "mean_daily_mm": 5.869,
+        "annual_total_mean_mm": 2142.14
+      },
+      {
+        "year": 2020,
+        "days": 366,
+        "mean_daily_mm": 4.928,
+        "annual_total_mean_mm": 1803.67
+      },
+      {
+        "year": 2021,
+        "days": 365,
+        "mean_daily_mm": 6.583,
+        "annual_total_mean_mm": 2402.85
+      },
+      {
+        "year": 2022,
+        "days": 365,
+        "mean_daily_mm": 5.716,
+        "annual_total_mean_mm": 2086.26
+      },
+      {
+        "year": 2023,
+        "days": 365,
+        "mean_daily_mm": 6.683,
+        "annual_total_mean_mm": 2439.45
+      },
+      {
+        "year": 2024,
+        "days": 366,
+        "mean_daily_mm": 5.041,
+        "annual_total_mean_mm": 1845.02
+      },
+      {
+        "year": 2025,
+        "days": 365,
+        "mean_daily_mm": 6.636,
+        "annual_total_mean_mm": 2422.0
+      },
+      {
+        "year": 2026,
+        "days": 304,
+        "mean_daily_mm": 5.277,
+        "annual_total_mean_mm": 1604.28
+      }
+    ],
+    "raw_files": [
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1981_lka.npz",
+        "size_bytes": 2814547,
+        "sha256": "20682568dd4b3f17bc8bb32d47daaac6239fa1e16a77a8045af04f4a72207c96"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1982_lka.npz",
+        "size_bytes": 2593517,
+        "sha256": "b979bdd57f44d7a5b8fdae89e591613606c7ae00edd50f2d4d2e58d915336afb"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1983_lka.npz",
+        "size_bytes": 2534406,
+        "sha256": "69edfc12ad5de5a3084da8df3f6db9aa42d1ebfb9e840a58f1609bb75860fdc2"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1984_lka.npz",
+        "size_bytes": 3264296,
+        "sha256": "1d01e4dd44a82ad72b8853ce206c5d3dc8006b8aaec7eea12c6c7c0199f70f23"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1985_lka.npz",
+        "size_bytes": 2950066,
+        "sha256": "350438c3c166c6c85682656973673539bff3d60bb8f5fecf6243d21d838c28b0"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1986_lka.npz",
+        "size_bytes": 2803433,
+        "sha256": "e922e42acba092c66b0e940dd07446574049cc2d807527330e68f7fede04a738"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1987_lka.npz",
+        "size_bytes": 2688316,
+        "sha256": "5c9b4a69dd94ad972932c7bf6ec40789bf8fa4c5c7d53fea65e0c432f25e900e"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1988_lka.npz",
+        "size_bytes": 2882886,
+        "sha256": "762342d2761e36cb7d5bfd426423847457b5c602f037956fb5e49acf0e6af3be"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1989_lka.npz",
+        "size_bytes": 2715576,
+        "sha256": "0189d6bd48b5c0f4aab383670969545802d2c5c117e34cf30580bb0edd878019"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1990_lka.npz",
+        "size_bytes": 2786997,
+        "sha256": "0a81c0a7f2ca187602f3da236c48675c69e8972ac18a604bae856a077262bb3d"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1991_lka.npz",
+        "size_bytes": 2777324,
+        "sha256": "b5ad66085826bd29391edcf33974ceb0cbfcd9599722ff48f06a9b08d3be29cc"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1992_lka.npz",
+        "size_bytes": 2521191,
+        "sha256": "3b03b5bbc6df2cfe33fa725dd24f092231e5a77e50feb986d9deaafeb2754c32"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1993_lka.npz",
+        "size_bytes": 2776534,
+        "sha256": "c2db09839f49cdf6cee1d3aa563471936f8fe7a31f848ccab7f8a8b3c6a8728a"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1994_lka.npz",
+        "size_bytes": 2601145,
+        "sha256": "3f06bcb88a0cc275c091b16d963883d6ac6eeec8afb639e80b27b7c70102ecda"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1995_lka.npz",
+        "size_bytes": 2798624,
+        "sha256": "d380fc9b10d8aad8feca970780a3f06654a276dd80cc279a700aa500844b51c5"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1996_lka.npz",
+        "size_bytes": 2646220,
+        "sha256": "aca7d544923022a2d9832a8db5097c008bebe74af5c4ee610ba1e6b24d521d6c"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1997_lka.npz",
+        "size_bytes": 2580165,
+        "sha256": "853864555ac83f5a27c2f03fe0ac1d39ce7fd0a0631584c0c332544387f327c7"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1998_lka.npz",
+        "size_bytes": 2624318,
+        "sha256": "0332eb0469638a2e35c70088ff756cdfdcac4fb50954cb57edf5592ea3905773"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_1999_lka.npz",
+        "size_bytes": 2503496,
+        "sha256": "c3b2b0d4d0a2749b39f5bb6ae18324fe71fd01657e35ff1edf7ec4e7ce513167"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2000_lka.npz",
+        "size_bytes": 2808653,
+        "sha256": "748d33b41baaaad4074e5b69d581c935483f27d2ce2b3a4f7441c7e784ea7cc7"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2001_lka.npz",
+        "size_bytes": 2708146,
+        "sha256": "cf77f5edc672122d4e0d0b14552922fce371cc64027d8050b5d5b6bf6870c1ca"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2002_lka.npz",
+        "size_bytes": 2764898,
+        "sha256": "dd653097af90167e63f273a957027e3eb7929bab3544019af210b77a33aaadd9"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2003_lka.npz",
+        "size_bytes": 2815458,
+        "sha256": "24f1b2439d890f53d1f2397f850e798f2fc41a53df8642d84f169b61e9936d92"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2004_lka.npz",
+        "size_bytes": 2813296,
+        "sha256": "40d0e21a83e23dde27d9ae42918ba71f43b1b9ac5de2c9ee5f425b26563c2360"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2005_lka.npz",
+        "size_bytes": 2750806,
+        "sha256": "c3f72471032663b44bf17fddc7cd2e885ffd6640833cdc60201e2e1233c71b00"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2006_lka.npz",
+        "size_bytes": 2824602,
+        "sha256": "e654b1294a835e12c0da528a338876c703748752b9dee403df53c6b8774905ed"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2007_lka.npz",
+        "size_bytes": 2814079,
+        "sha256": "66be2c4e3b3bef3d96bf5b2e0939e9c8486c4f6b20b46f2f47e7603eba84eeac"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2008_lka.npz",
+        "size_bytes": 2772080,
+        "sha256": "48ff7c8ecd176280d5ef99244c20d92a8f85903c91b2dcd17f4ffcd328d5255e"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2009_lka.npz",
+        "size_bytes": 2639184,
+        "sha256": "78719d0903173ebe92fd3e744ab1a54d4682fe7c339c1f457b36184730498384"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2010_lka.npz",
+        "size_bytes": 3002992,
+        "sha256": "bbbfae5a38f1cbec7d4d501a9bf556ed70e9f574f0708e28f3a1a896ca02dba5"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2011_lka.npz",
+        "size_bytes": 2833204,
+        "sha256": "03b33385bf84c0c9e74ad0f7b164ac2f8d60aeb4ebb70bd7180bd26c13a39366"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2012_lka.npz",
+        "size_bytes": 2672236,
+        "sha256": "f29bf1759e1a278642d9e0f8dc7271bffdcbbd3924c91969e46f3e68b8395f49"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2013_lka.npz",
+        "size_bytes": 2933709,
+        "sha256": "d64e57ea8649430abca9fc6b59e0f936e3854281d9914fe0289ed47fd7dff2c1"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2014_lka.npz",
+        "size_bytes": 2721460,
+        "sha256": "e865bbc9feb7d4657229055fffb589a8abe6684f2609cb1923b81365ba9fc2cc"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2015_lka.npz",
+        "size_bytes": 2881442,
+        "sha256": "973d6c5ac9d99151ac24988bd10e63212956a809076b33451b8bb48f3bc2b17f"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2016_lka.npz",
+        "size_bytes": 2662437,
+        "sha256": "90cc18d3c3effc294ba9d5661cf33180693dc475628dfaf00b28034aba1f2632"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2017_lka.npz",
+        "size_bytes": 2798482,
+        "sha256": "14944fdd46b71368269b4e3ed2e2ac8eb15ec3ae468aef0ca18d818e7f0c6cef"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2018_lka.npz",
+        "size_bytes": 2954341,
+        "sha256": "7f528f5c5489a3bd83c1c5e12d4059e13117b1ca536ea4542cb8b5aca6f242f8"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2019_lka.npz",
+        "size_bytes": 2919030,
+        "sha256": "0b3d14238cd68df3661d7cd903b781cf396855be41504a216e3e623cc8595440"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2020_lka.npz",
+        "size_bytes": 2959486,
+        "sha256": "43f4aa3d90ff5c28bb796809d830758ec5f9c9615c92e4958311ea0e6ee04c08"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2021_lka.npz",
+        "size_bytes": 2989282,
+        "sha256": "6815e1f5fc413bef782e3bae77c958029d5270859fc21f6fdd18fc69c3049f39"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2022_lka.npz",
+        "size_bytes": 2913470,
+        "sha256": "1b0ab2526101df7ce1a1990655ad983341b963ada7ab23e256ad1d93c51226cd"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2023_lka.npz",
+        "size_bytes": 2859456,
+        "sha256": "74d2935bbf759690e039281309116eb9a69b2b34ec945c8119167f38c3b81518"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2024_lka.npz",
+        "size_bytes": 2800999,
+        "sha256": "2ef15150c033b24430716ea020ccd8e582840b58ca6fce0f86cd48b290745752"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2025_lka.npz",
+        "size_bytes": 2900983,
+        "sha256": "86400dd4f6e3884238b9d8428e7f07f50964250b622de8ba123e837006b43ae0"
+      },
+      {
+        "path": "data/raw/chirps/daily_rnl_lka/chirps_v3_daily_rnl_2026_lka.npz",
+        "size_bytes": 2064438,
+        "sha256": "c8be8561bc92d7e5e8b80681e5e329536059045f80a75506873f399a5c472c15"
+      }
+    ],
+    "processed_outputs": {
+      "npz": {
+        "path": "data/processed/national/rainfall/chirps_v3_rnl_daily/chirps_v3_rnl_daily_lka_adm0.npz",
+        "size_bytes": 112856864,
+        "sha256": "8c52702accd292c80923d3707dabe5a6ba86312966e41b3bbb728dbc7bdd9ef3"
+      },
+      "csv": {
+        "path": "data/processed/national/rainfall/chirps_v3_rnl_daily/chirps_v3_rnl_daily_lka.csv",
+        "size_bytes": 569699,
+        "sha256": "5f44693498a5008b31db290748d49068c7da6e00cad24726e3b4c670bf1deda7"
+      },
+      "mean_daily_tif": {
+        "path": "data/processed/national/rainfall/chirps_v3_rnl_daily/chirps_v3_rnl_mean_daily_lka.tif",
+        "size_bytes": 8932,
+        "sha256": "25bb724d08e8767baa031703486dcc9ac77699555d31073def0f405ad196fd2b"
+      }
+    }
+  },
+  "sat": {
+    "product": "sat",
+    "years_count": 29,
+    "total_days": 10531,
+    "date_min": "1998-01-01",
+    "date_max": "2026-10-31",
+    "duplicate_dates_count": 0,
+    "continuity": {
+      "count": 10531,
+      "unique_dates": 10531,
+      "earliest": "1998-01-01",
+      "latest": "2026-10-31",
+      "duplicate_count": 0,
+      "missing_days_count": 0,
+      "gaps_sample": [],
+      "is_continuous": true
+    },
+    "grid": {
+      "shape": [
+        82,
+        51
+      ],
+      "origin": [
+        79.40000386536121,
+        9.949999254196882
+      ],
+      "res": [
+        0.05000000074505806,
+        0.05000000074505806
+      ],
+      "crs": "EPSG:4326",
+      "nodata": -9999.0
+    },
+    "spatial_coverage": {
+      "adm0_land_pixels": 2362,
+      "valid_land_pixels": 2357,
+      "coverage_pct": 99.788
+    },
+    "qa": {
+      "negative_invalid_values": 0,
+      "missing_day_cells_inside_adm0": 52655
+    },
+    "monthly_climatology": [
+      {
+        "month": 1,
+        "mean_daily_mm": 5.033,
+        "days_sampled": 899
+      },
+      {
+        "month": 2,
+        "mean_daily_mm": 3.602,
+        "days_sampled": 819
+      },
+      {
+        "month": 3,
+        "mean_daily_mm": 3.195,
+        "days_sampled": 899
+      },
+      {
+        "month": 4,
+        "mean_daily_mm": 5.978,
+        "days_sampled": 870
+      },
+      {
+        "month": 5,
+        "mean_daily_mm": 5.443,
+        "days_sampled": 899
+      },
+      {
+        "month": 6,
+        "mean_daily_mm": 2.919,
+        "days_sampled": 870
+      },
+      {
+        "month": 7,
+        "mean_daily_mm": 2.506,
+        "days_sampled": 899
+      },
+      {
+        "month": 8,
+        "mean_daily_mm": 2.978,
+        "days_sampled": 899
+      },
+      {
+        "month": 9,
+        "mean_daily_mm": 4.797,
+        "days_sampled": 870
+      },
+      {
+        "month": 10,
+        "mean_daily_mm": 9.144,
+        "days_sampled": 899
+      },
+      {
+        "month": 11,
+        "mean_daily_mm": 11.417,
+        "days_sampled": 840
+      },
+      {
+        "month": 12,
+        "mean_daily_mm": 8.685,
+        "days_sampled": 868
+      }
+    ],
+    "seasonal_summary": {
+      "NE_Monsoon_DJF": {
+        "days_sampled": 2586,
+        "mean_daily_mm": 5.806
+      },
+      "First_InterMonsoon_MAM": {
+        "days_sampled": 2668,
+        "mean_daily_mm": 4.86
+      },
+      "SW_Monsoon_JJAS": {
+        "days_sampled": 3538,
+        "mean_daily_mm": 3.291
+      },
+      "Second_InterMonsoon_ON": {
+        "days_sampled": 1739,
+        "mean_daily_mm": 10.242
+      }
+    },
+    "annual_summary": [
+      {
+        "year": 1998,
+        "days": 365,
+        "mean_daily_mm": 4.714,
+        "annual_total_mean_mm": 1720.68
+      },
+      {
+        "year": 1999,
+        "days": 365,
+        "mean_daily_mm": 5.335,
+        "annual_total_mean_mm": 1947.15
+      },
+      {
+        "year": 2000,
+        "days": 366,
+        "mean_daily_mm": 5.177,
+        "annual_total_mean_mm": 1894.77
+      },
+      {
+        "year": 2001,
+        "days": 365,
+        "mean_daily_mm": 4.779,
+        "annual_total_mean_mm": 1744.3
+      },
+      {
+        "year": 2002,
+        "days": 365,
+        "mean_daily_mm": 5.039,
+        "annual_total_mean_mm": 1839.31
+      },
+      {
+        "year": 2003,
+        "days": 365,
+        "mean_daily_mm": 4.869,
+        "annual_total_mean_mm": 1777.22
+      },
+      {
+        "year": 2004,
+        "days": 366,
+        "mean_daily_mm": 5.43,
+        "annual_total_mean_mm": 1987.46
+      },
+      {
+        "year": 2005,
+        "days": 365,
+        "mean_daily_mm": 4.709,
+        "annual_total_mean_mm": 1718.67
+      },
+      {
+        "year": 2006,
+        "days": 365,
+        "mean_daily_mm": 5.699,
+        "annual_total_mean_mm": 2080.21
+      },
+      {
+        "year": 2007,
+        "days": 365,
+        "mean_daily_mm": 4.829,
+        "annual_total_mean_mm": 1762.55
+      },
+      {
+        "year": 2008,
+        "days": 366,
+        "mean_daily_mm": 5.418,
+        "annual_total_mean_mm": 1983.16
+      },
+      {
+        "year": 2009,
+        "days": 365,
+        "mean_daily_mm": 4.89,
+        "annual_total_mean_mm": 1784.82
+      },
+      {
+        "year": 2010,
+        "days": 365,
+        "mean_daily_mm": 6.411,
+        "annual_total_mean_mm": 2340.02
+      },
+      {
+        "year": 2011,
+        "days": 365,
+        "mean_daily_mm": 6.254,
+        "annual_total_mean_mm": 2282.8
+      },
+      {
+        "year": 2012,
+        "days": 366,
+        "mean_daily_mm": 5.506,
+        "annual_total_mean_mm": 2015.37
+      },
+      {
+        "year": 2013,
+        "days": 365,
+        "mean_daily_mm": 5.267,
+        "annual_total_mean_mm": 1922.49
+      },
+      {
+        "year": 2014,
+        "days": 365,
+        "mean_daily_mm": 6.632,
+        "annual_total_mean_mm": 2420.76
+      },
+      {
+        "year": 2015,
+        "days": 365,
+        "mean_daily_mm": 6.024,
+        "annual_total_mean_mm": 2198.86
+      },
+      {
+        "year": 2016,
+        "days": 366,
+        "mean_daily_mm": 3.766,
+        "annual_total_mean_mm": 1378.5
+      },
+      {
+        "year": 2017,
+        "days": 365,
+        "mean_daily_mm": 5.101,
+        "annual_total_mean_mm": 1861.96
+      },
+      {
+        "year": 2018,
+        "days": 365,
+        "mean_daily_mm": 5.553,
+        "annual_total_mean_mm": 2026.72
+      },
+      {
+        "year": 2019,
+        "days": 365,
+        "mean_daily_mm": 5.869,
+        "annual_total_mean_mm": 2142.14
+      },
+      {
+        "year": 2020,
+        "days": 366,
+        "mean_daily_mm": 4.928,
+        "annual_total_mean_mm": 1803.67
+      },
+      {
+        "year": 2021,
+        "days": 365,
+        "mean_daily_mm": 6.583,
+        "annual_total_mean_mm": 2402.85
+      },
+      {
+        "year": 2022,
+        "days": 365,
+        "mean_daily_mm": 5.716,
+        "annual_total_mean_mm": 2086.26
+      },
+      {
+        "year": 2023,
+        "days": 365,
+        "mean_daily_mm": 6.683,
+        "annual_total_mean_mm": 2439.45
+      },
+      {
+        "year": 2024,
+        "days": 366,
+        "mean_daily_mm": 5.041,
+        "annual_total_mean_mm": 1845.02
+      },
+      {
+        "year": 2025,
+        "days": 365,
+        "mean_daily_mm": 6.636,
+        "annual_total_mean_mm": 2422.0
+      },
+      {
+        "year": 2026,
+        "days": 304,
+        "mean_daily_mm": 5.277,
+        "annual_total_mean_mm": 1604.28
+      }
+    ],
+    "raw_files": [
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_1998_lka.npz",
+        "size_bytes": 2067508,
+        "sha256": "cd24d569bb29d2fb4bedb3c9bd41fad4a67e1ba91ea72362d6b94490314ad72a"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_1999_lka.npz",
+        "size_bytes": 2039409,
+        "sha256": "b325852faac1e259e1a1bc78c633a761ff018e912da91b3059ab73daddf6c374"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2000_lka.npz",
+        "size_bytes": 2301157,
+        "sha256": "ecd92c4a0df6f3bc3072e04ea675f3deb9e9947673f5e3d3c6577d7f36b8e8c8"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2001_lka.npz",
+        "size_bytes": 2205297,
+        "sha256": "e7d73eb8b0d7f09cd026350ce6e2476f1e07f52d731c93188685b23a09c48acd"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2002_lka.npz",
+        "size_bytes": 2279591,
+        "sha256": "c3955a3b041dae90cdafb9e52870896b7d0dc2d2035fe9ae680408ee26bfd967"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2003_lka.npz",
+        "size_bytes": 2290939,
+        "sha256": "d7cdb53b2528e0a617cc53952beddf69b2825b98c29836cff44233a44891bcb7"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2004_lka.npz",
+        "size_bytes": 2386787,
+        "sha256": "18fa63b90ac381444d46c5e866324359e8fbe6e43b5e37cb5600f7d575dea240"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2005_lka.npz",
+        "size_bytes": 2260388,
+        "sha256": "a118cb736ee71d070e3d38c1fab8f0f0cc5626dde8430b9f0e581509a3a669a2"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2006_lka.npz",
+        "size_bytes": 2371535,
+        "sha256": "208eeb1d274c328116822f6f3917a52ea2cd10013d7c175c544e6676b8eb5a69"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2007_lka.npz",
+        "size_bytes": 2279220,
+        "sha256": "894397cbc91848547e9396074d48b41a29b3e8f1f920aed729772d99f1e4b8d5"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2008_lka.npz",
+        "size_bytes": 2309493,
+        "sha256": "2c00701040de111aee8b3eb82473334f432aefa69a26e208df335adc35e98116"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2009_lka.npz",
+        "size_bytes": 2143203,
+        "sha256": "b7c0d10d18534bd91104313febbb2024cb2e97fa12d8cacf676194667263292f"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2010_lka.npz",
+        "size_bytes": 2509291,
+        "sha256": "61cc5aaa49994e647a5eae082b4f1d40bc2d7102d2117447aad4fe21da785ab8"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2011_lka.npz",
+        "size_bytes": 2373614,
+        "sha256": "0c73ba963d14b1ef77e88d669302097315fb81b51369021b35fa84a62b3a808a"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2012_lka.npz",
+        "size_bytes": 2112619,
+        "sha256": "2b8b24734f71551704bd9eff94868661bb8aa22ec16de1128b6133efbf4bf4c8"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2013_lka.npz",
+        "size_bytes": 2329487,
+        "sha256": "1439b922a0657d0a28ee8fedbd163da248feb84a90313880bd56b96366b3d1e1"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2014_lka.npz",
+        "size_bytes": 2108959,
+        "sha256": "8bfb8bcaffda056e3d2eca42ba92ce72bb81d960b89d2abd799c90d1f03e63a7"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2015_lka.npz",
+        "size_bytes": 2272934,
+        "sha256": "7f21554a45c7168647f627682b1ecc97c7a9b4a1623650ddc39487598d620d75"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2016_lka.npz",
+        "size_bytes": 1899630,
+        "sha256": "00e1aa4b3477023064bbe049dd0ce8fe1a1195ac55ab678dc831d58b9d7b32ec"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2017_lka.npz",
+        "size_bytes": 2152318,
+        "sha256": "aafe309161a6fecfabc16e0134ec02c4b8ad828db7187dc742254d37bb0976df"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2018_lka.npz",
+        "size_bytes": 2317365,
+        "sha256": "4c32be720405184207da61fee35636eac529e7a83f263b5f13636712c9003c0d"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2019_lka.npz",
+        "size_bytes": 2232348,
+        "sha256": "727061dec75da8b121c20b02d765c736209773d174e2c19d3c5f348292554d62"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2020_lka.npz",
+        "size_bytes": 2296588,
+        "sha256": "a720e0d172d8d84151575f07805b88db587bdbf3d40802f941cb781b11810274"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2021_lka.npz",
+        "size_bytes": 2375675,
+        "sha256": "e0c4a32eff512ccf87036287791c23dfb6e699ddc4bed18bed7ccf1a2c83fb55"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2022_lka.npz",
+        "size_bytes": 2300216,
+        "sha256": "8d18fc56d55f9f8b8b189c304f914d5aa08be6e570a4bd748823c06b3b02046a"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2023_lka.npz",
+        "size_bytes": 2375440,
+        "sha256": "50d2107884d826274e9d3ea592f3e7cfc4e6bccb546d91d3caae80be5c51c949"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2024_lka.npz",
+        "size_bytes": 2263635,
+        "sha256": "8c54cc10043131a5db32948a7a1042b349d3eb0377751e16e033af9f46969df6"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2025_lka.npz",
+        "size_bytes": 2365495,
+        "sha256": "7f7f2cacbcd4dadec993ae38f092bfe4557503598b25709e34cefd4ef62c70ba"
+      },
+      {
+        "path": "data/raw/chirps/daily_sat_lka/chirps_v3_daily_sat_2026_lka.npz",
+        "size_bytes": 1668920,
+        "sha256": "c589ab0f108a10a56ec29e2c886b88b040e3edd8575627250d1dd127db6c1028"
+      }
+    ],
+    "processed_outputs": {
+      "npz": {
+        "path": "data/processed/national/rainfall/chirps_v3_sat_daily/chirps_v3_sat_daily_lka_adm0.npz",
+        "size_bytes": 57587005,
+        "sha256": "cd309bef0b1af37fe178b9886cd49b3eab7320696830454c89c03abf56890535"
+      },
+      "csv": {
+        "path": "data/processed/national/rainfall/chirps_v3_sat_daily/chirps_v3_sat_daily_lka.csv",
+        "size_bytes": 357919,
+        "sha256": "4055ea7e5bded2804caf609f2ae007c0370f6034e9425c171dca91f881b6b11c"
+      },
+      "mean_daily_tif": {
+        "path": "data/processed/national/rainfall/chirps_v3_sat_daily/chirps_v3_sat_mean_daily_lka.tif",
+        "size_bytes": 8929,
+        "sha256": "4ba5312f1e6b76cfec88a5a06da8a8c8bdca63031801620add2695c317bb5994"
+      }
+    }
+  },
+  "overlap_comparison": {
+    "overlap_days": 10531,
+    "overlap_start": "1998-01-01",
+    "overlap_end": "2026-10-31",
+    "rnl_mean_mm_day": 5.454,
+    "sat_mean_mm_day": 5.454,
+    "mean_bias_rnl_minus_sat_mm": -0.0,
+    "mae_mm": 1.97,
+    "rmse_mm": 3.604,
+    "pearson_r": 0.8927
+  }
+}

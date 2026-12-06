@@ -1,0 +1,162 @@
+{
+    "severe_weather_advisory": {
+        "lighting_pdf": "",
+        "tsunami_pdf": "",
+        "land_pdf": "pdfs\/land_pdf.pdf",
+        "sea_pdf": "pdfs\/sea_pdf.pdf",
+        "heat_pdf": ""
+    },
+    "web_gis": {
+        "web_gis_portal": "https:\/\/weather.meteo.gov.lk\/",
+        "anawaki": "https:\/\/play.google.com\/store\/apps\/details?id=com.weather.portal.gov&hl=en&pli=1",
+        "anawakiQr": "images\/web_gis.png"
+    },
+    "public_weather_forecast": "2026 නොවැම්බර් මස 30 දිනය සඳහා කාලගුණ අනාවැකිය\r\n2026 නොවැම්බර් මස 29 දින ප.ව. 2.00 ට නිකුත් කරන ලදී\r\n\r\nබස්නාහිර සහ සබරගමුව පළාත්වලත් ගාල්ල,මාතර, මහනුවර සහ නුවරඑළිය දිස්ත්‍රික්කවලත් ප.ව.1.00 න් පසුව තැනින් තැන වැසි හෝ ගිගුරුම් සහිත වැසි ඇතිවේ.\r\n\r\nදිවයිනේ සෙසු ප්‍රදේශවල ප්‍රධාන වශයෙන් යහපත් කාලගුණ තත්ත්වයක් පවතී.\r\n\r\nබස්නාහිර, සබරගමුව සහ මධ්‍යම පළාත්වලත් ගාල්ල, මාතර සහ බදුල්ල දිස්ත්‍රික්කවලත් අළුයම් කාලයේදී මීදුම් සහිත තත්ත්වයක් පැවතිය හැක.\r\n\r\nගිගුරුම් සහිත වැසි සමග ඇතිවිය හැකි තාවකාලික තද සුළං වලින් සහ අකුණු මඟින් සිදු වන අනතුරු අවම කර ගැනීමට අවශ්‍ය පියවර ගන්නා ලෙස ජනතාවගෙන් කාරුණිකව ඉල්ලා සිටිනු ලැබේ.\r\n\r\n\r\n\r\nWEATHER FORECAST FOR 30 November 2026\r\nIssued at 2.00 p.m. on 29 November 2026\r\n\r\nShowers or thundershowers will occur at several places in Western and Sabaragamuwa provinces and in Galle, Matara, Kandy and Nuwara-Eliya districts after 1.00 p.m.\r\n\r\nMainly fair weather will prevail over the other areas of the island.\r\n\r\nMisty conditions may prevail in Western, Sabaragamuwa and Central provinces and in Galle, Matara and Badulla districts during the early hours of the morning.\r\n\r\nThe general public is kindly requested to take adequate precautions to minimize damage caused by temporary localized strong winds and lightning during thundershowers.\r\n\r\n\r\n\r\n2026  நவம்பர் 30ஆம் திகதிக்கான  வானிலை முன்னறிவிப்பு\r\n2026  நவம்பர் 29ஆம் திகதி பிற்பகல் 02.00 மணிக்கு வெளியிடப்பட்டது.\r\n\r\nமேல் மற்றும் சப்ரகமுவ மாகாணங்களிலும் காலி, மாத்தறை, கண்டி மற்றும் நுவரெலியா மாவட்டங்களிலும் பல இடங்களில் பி.ப. 1.00 மணிக்குப் பின்னர் மழையோ அல்லது இடியுடன் கூடிய மழையோ பெய்யக் கூடிய சாத்தியம் காணப்படுகின்றது.\r\n\r\nநாட்டின் ஏனைய பிரதேசங்களில் பிரதானமாக சீரான வானிலை நிலவும் என எதிர்பார்க்கப் படுகின்றது.  \r\n\r\nமேல், சப்ரகமுவ மற்றும் மத்திய மாகாணங்களிலும் காலி, மாத்தறை மற்றும் பதுளை மாவட்டங்களிலும் அதிகாலை வேளையில் பனிமூட்டமான நிலை காணப்படும் என எதிர்பார்க்கப் படுகின்றது.\r\n\r\nஇடியுடன் கூடிய மழை பெய்யும் வேளைகளில் அப் பிரதேசங்களில் தற்காலிகமாக வீசக் கூடிய பலத்த காற்று மற்றும் மின்னல் தாக்கங்களினால் ஏற்படக்கூடிய பாதிப்புகளை குறைத்துக்கொள்ள தேவையான முன்னெச்சரிக்கை நடவடிக்கைகளை எடுத்துக் கொள்ளுமாறு பொதுமக்கள் அறிவுறுத்தப்படுகின்றார்கள். \r\n\r\n",
+    "fleet_shipping_forecast": "FF-58\r\nFLEET FORECAST\r\nFleet Forecast for Area - E \r\n\r\nIssued by the National Meteorological Center, Department of Meteorology Sri Lanka.\r\nValid period: 2026.11.29\/1400UTC to 2026.11.30\/ 0600UTC\r\nIssued at 1200UTC on 2026.11.29\r\n\r\nTo: CBO Radio\/Fisheries\/SL Navy\/CBO Port\/Coast Guard\r\n\r\nShear line : 01N 60E, 01S 70E, EQ 80E, 04N 90E, 06N 100E\r\nITCZ       : 11S 60E, 10S 70E, 04S 80E, 02S 90E, 03S 100E\r\n\r\n\r\nWeather:\r\nOCNL Showers \/ T'Showers in sections : 15, 80, 55.\r\nSCT Showers \/ T'Showers in sections  : 00, 05, 25, 30, 50, 60, 65, 70\r\nISOL Showers \/ T'Showers elsewhere.\r\n\r\n\r\nWinds:\r\nNorth of Shear line: \r\nWest of 75E    \t: SE'ly or VRB \/ (05-15) kt.\r\nEast of 75E     : NE'ly \/ (10-20) kt; gusting up to (20-25)kts in sections 05, 10 and 15 .\r\n\r\nIn between Shear line and ITCZ:\r\nWest of 75E     : NW'ly or clockwise\/ (05-15) kt\r\nEast of 75E     : W'ly or VRB \/ (05-15) kt\r\n\r\nSouth of ITCZ: \r\nWest of 72E     : E'ly\/ (10-20) kt; gusting up to 25 kt in section 80.\r\nEast of 70E\t:SE'ly to E'ly \/ (15-20) kt; \r\n\r\nSeas: \r\nFairly rough, rough at times in section\t\t: 05\r\nModerate, fairly rough at times in sections   \t: 10, 15, 80 \r\nModerate in sections \t\t\t\t: 25, 30, 70, 75, 85\r\nSlight to moderate elsewhere.\r\n\r\n\r\nNOTE: Seas can be temporarily very rough during thundershowers.\r\n==========================End========================================\r\nThe next Fleet Forecast will be issued at 0000UTC, 2026.11.30\r\n\r\n\r\n\r\n\r\nSR-58\r\nSHIPPING REPORT\r\n\r\nShipping report for Sea areas around Sri Lanka \r\nIssued by the National Meteorological Center, Department of Meteorology, Sri Lanka.\r\nValid period: 2026.11.29\/ 1500UTC to 2026.11.30\/ 0900UTC\r\nIssued at 1100 UTC on 2026.11.29\r\n\r\nWeather:- \r\nSCT  Showers \/ T'Showers over Southern part of Comorin, Maldives and Lakshadweep.\r\nISOL Showers \/ T'Showers Elsewhere.\r\n\r\nWinds:-\r\nStrong NE'ly winds over Northern part of Comorin and Northern part of SL West.\r\nFresh, OCNL strong NE'ly winds over Basses.\r\nModerate, OCNL fresh NE'ly winds over Southern part of SW BOB, Southern part of SL West and Southern part of Comorin.\r\nModerate, OCNL fresh E'ly to SE'ly winds over Southern part of Lakshadweep and Maldives.\r\nLight to moderate NE'ly or VRB winds over elsewhere. \r\n\r\nSeas:-\r\nModerate, Fairly rough at times in Basses, Northern part of Comorin and Northern part of SL West.\r\nModerate in Southern part of SW BOB, Southern part of SL West, Southern part of Comorin and Maldives. \r\nSlight to moderate in elsewhere.\r\n\r\nNOTE: Seas can be temporarily very rough during thundershowers.  \r\n===============================End==============================\r\nThe next Shipping report will be issued at 0300UTC 2026.11.30\r\n\r\n",
+    "sea_weather_forecast": "ඉදිරි පැය 24 ට දිවයින වටා වන මුහුදු ප්‍රදේශ සඳහා කාලගුණ අනාවැකිය\r\n2026 නොවැම්බර් මස 29 දින ප.ව. 2.00 ට නිකුත් කරන ලදී.\r\n\r\nවැසි තත්ත්වය:\r\n\r\nකොළඹ සිට ගාල්ල හරහා  මාතර දක්වා වෙරළට ඔබ්බෙන් වන මුහුදු ප්‍රදේශවල  සවස් කාලයේදී හෝ රාත්‍රී කාලයේදී තැනින් තැන වැසි හෝ ගිගුරුම් සහිත වැසි ඇතිවේ.  දිවයින වටා වන සෙසු මුහුදු  ප්‍රදේශවල ප්‍රධාන වශයෙන් වැසි රහිත කාලගුණ තත්ත්වයක් පවතී.\r\n\r\nසුළඟ:\r\n\r\nදිවයින වටා වන මුහුදු ප්‍රදේශවල සුළං ඊසාන දෙසින් හමන අතර සුළගේ වේගය පැ.කි.මී. (25-35) පමණ වේ.  \r\n\r\nහලාවත  සිට මන්නාරම හරහා  කන්කසන්තුරය දක්වා  සහ  හම්බන්තොට සිට පොතුවිල් දක්වා වෙරළට ඔබ්බෙන් වන මුහුදු ප්‍රදේශවල සුළඟේ වේගය විටින් විට පැ.කි.මී. (40-45) දක්වා ඉහළ යා හැක.\r\n\r\nමුහුදේ ස්වභාවය: \t\r\n\r\nහලාවත  සිට මන්නාරම හරහා  කන්කසන්තුරය දක්වා  සහ  හම්බන්තොට සිට පොතුවිල් දක්වා වෙරළට ඔබ්බෙන් වන මුහුදු ප්‍රදේශ විටින් විට තරමක් රළු විය හැක.  දිවයින වටා වන  සෙසු මුහුදු ප්‍රදේශ මද වශයෙන් රළු වේ.\r\n\r\nගිගුරුම් සහිත වැසි ඇති වන විට එම මුහුදු ප්‍රදේශවල තාවකාලිකව තද සුළං ඇති විය හැකි අතර එවිට එම මුහුදු ප්‍රදේශ තාවකාලිකව ඉතා රළු විය හැක.\r\n\r\n\r\n\r\nWEATHER FORECAST FOR SEA AREAS AROUND THE ISLAND DURING NEXT 24 HOURS\r\nIssued at 2.00 p.m. on 29 November 2026\r\n\r\nCondition of Rain:\r\n\r\nShowers or thundershowers will occur at several places in the sea areas off the coasts extending from Colombo to Matara via Galle during the evening or night.  Mainly fair weather will prevail in the other sea areas around the island.\r\n\r\nWinds:\r\n\r\nWinds will be North-easterly in the sea areas around the island. Wind speed will be (25-35) kmph. Wind speed can increase up to (40-45) kmph at times in the sea areas off the coast extending from Chilaw to  Kankasanthurai  via  Mannar  and from Hambantota to Pottuvil.\r\n\r\nState of Sea:\r\n\r\nThe sea areas off the coast extending from Chilaw to Kankasanthurai via Mannar and from Hambantota to Pottuvil will be fairly rough at times. The other sea areas around the island will be moderate.\r\n\r\nTemporarily strong gusty winds and very rough seas can be expected during thundershowers.\r\n\r\n\r\nஅடுத்த 24 மணித்தியாலத்துக்கான, நாட்டைச் சூழவுள்ள கடற் பரப்பிற்கான வானிலை முன்னறிவிப்பு\r\n2026  நவம்பர் 29ஆம் திகதி பிற்பகல் 02.00 மணிக்கு வெளியிடப்பட்டது.\r\n\r\nமழை நிலைமை: \r\n\r\nகொழும்பிலிருந்து காலி ஊடாக மாத்தறை வரையான கரையோரத்திற்கு அப்பாற்பட்ட கடற்பரப்புகளில் பல இடங்களில் மாலையில் அல்லது இரவில் மழையோ அல்லது இடியுடன் கூடிய மழையோ பெய்யக் கூடிய சாத்தியம் காணப்படுகின்றது. நாட்டைச் சூழவுள்ள ஏனைய கடற்பரப்புகளில் பிரதானமாக சீரான வானிலை நிலவும் என எதிர்பார்க்கப் படுகின்றது. \r\n \r\nகாற்று : \r\n\r\nநாட்டைச் சூழவுள்ள கடற்பரப்புகளில் காற்றானது வடகிழக்குத் திசையிலிருந்து வீசக் கூடும். காற்றின் வேகமானது மணித்தியாலத்துக்கு 25-35 கிலோ மீற்றர் வரை காணப்படும் என எதிர்பார்க்கப் படுகின்றது.  \r\n\r\nசிலாபத்திலிருந்து மன்னார் ஊடாக காங்கேசந்துறை வரையான கரையோரத்திற்கு அப்பாற்பட்ட கடற்பரப்புகளிலும் ஹம்பாந்தோட்டையிலிருந்து பொத்துவில் வரையான கரையோரத்திற்கு அப்பாற்பட்ட கடற்பரப்புகளிலும் காற்றின் வேகமானது அவ்வப்போது மணித்தியாலத்துக்கு 40-45 கிலோ மீற்றர் வரை அதிகரிக்கக் கூடிய சாத்தியம் காணப்படுகின்றது.\r\n\r\nகடல் நிலை: \r\n\r\nசிலாபத்திலிருந்து மன்னார் ஊடாக காங்கேசந்துறை வரையான கரையோரத்திற்கு அப்பாற்பட்ட கடற்பரப்புகளும் ஹம்பாந்தோட்டையிலிருந்து பொத்துவில் வரையான கரையோரத்திற்கு அப்பாற்பட்ட கடற்பரப்புகளும் அவ்வப்போது ஓரளவு கொந்தளிப்பாகக் காணப்படும் என எதிர்பார்க்கப் படுகின்றது. \r\n\r\nநாட்டைச் சூழவுள்ள ஏனைய கடற்பரப்புகள் மிதமான அலையுடன் காணப்படும் என எதிர்பார்க்கப் படுகின்றது.\r\n\r\nஇடியுடன் கூடிய மழை பெய்யும் நேரங்களில் கடற் பகுதிகளில் அவ்வப்போது பலமான காற்று வீசுவதுடன் அக் கடற் பிரதேசங்கள் மிகவும் கொந்தளிப்பாகவும் காணப்படும்.\r\n\r\n",
+    "prism": "https:\/\/prism.lka.wfp.org\/",
+    "three_hourly_data": "",
+    "nine_day_forecast_link": {
+        "pdf": "pdfs\/fifteen_day_pdf.pdf"
+    },
+    "voice_forecast_en": "voices\/forecast_voice_en.wav",
+    "voice_forecast_si": "voices\/forecast_voice_si.wav",
+    "voice_forecast_ta": "voices\/forecast_voice_ta.MP3",
+    "weather_data": {
+        "newsLetter_pdf": "pdfs\/newsLetter_pdf.pdf",
+        "weekly_pdf": "pdfs\/weekly_pdf.pdf",
+        "volume3": "pdfs\/volume3.pdf",
+        "volume5": "pdfs\/volume5.pdf",
+        "agromet_pdf": "pdfs\/agromet_pdf.pdf",
+        "drought_pdf": "pdfs\/drought_pdf.pdf",
+        "twentyfour_pdf": "pdfs\/twentyfour_pdf.pdf",
+        "national_pdf": ""
+    },
+    "city_weather_forecast": {
+        "pdf": "pdfs\/city_pdf.pdf"
+    },
+    "multiday_boats": {
+        "pdf": "pdfs\/multiday_pdf.pdf"
+    },
+    "fisherman_bulletin": {
+        "fisherman": "images\/fisherman_bulletin.jpg"
+    },
+    "seasonal_forecast": {
+        "press_release_pdf": "pdfs\/press_release.pdf",
+        "weekly_forecast_pdf": "pdfs\/weekly_forecast.pdf",
+        "currentCondition_pdf": "pdfs\/currentCondition_pdf.pdf",
+        "consensus_pdf": "pdfs\/consensus_pdf.pdf",
+        "anomaly_pdf": "pdfs\/aug26.pdf",
+        "rainfall_pdf": "pdfs\/rainfall_pdf.pdf",
+        "temperature_pdf": "pdfs\/temperature_pdf.pdf"
+    },
+    "el_nino_updates": {
+        "pdf": "pdfs\/el_nino_updates.pdf"
+    },
+    "astronomical_data": {
+        "sunrise_pdf": "pdfs\/SUN RISE and SUN SET TIMES  2025 & 2026.pdf",
+        "moonrise_pdf": "pdfs\/MOON RISE and MOON SET TIMES  2025  & 2026.pdf",
+        "ramazan_pdf": "pdfs\/Ramadan Information 2025 & 2026.pdf",
+        "overhead_pdf": "pdfs\/over head position.pdf",
+        "eclipses_pdf": "pdfs\/eclipses.pdf",
+        "new_moon_pdf": "pdfs\/newmoon.pdf"
+    },
+    "Publications": {
+        "sljom2_pdf": "pdfs\/sljom2.pdf",
+        "booklet_pdf": "pdfs\/booksin.pdf",
+        "slJom_pdf": "pdfs\/sljom_volume1.pdf"
+    },
+    "vacancies": {
+        "biddingDoc_pdf": "pdfs\/bid1.pdf",
+        "biddingDoc2_pdf": "pdfs\/bid2.pdf",
+        "biddingDoc3_pdf": "pdfs\/bid3.pdf",
+        "biddingDoc4_pdf": "pdfs\/bid4.pdf",
+        "biddingDoc5_pdf": "pdfs\/bid5.pdf",
+        "biddingDoc6_pdf": "pdfs\/bid6.pdf",
+        "biddingDoc7_pdf": "pdfs\/bid7.pdf",
+        "biddingDoc8_pdf": "pdfs\/bid8.pdf",
+        "biddingDoc9_pdf": "pdfs\/bid9.pdf",
+        "biddingDoc10_pdf": "pdfs\/bid10.pdf",
+        "biddingDoc11_pdf": "pdfs\/bid11.pdf",
+        "schoolParty_pdf": "pdfs\/School Parties Revised English.pdf",
+        "banglow_pdf": "pdfs\/circuit.pdf",
+        "promotion_pdf": "pdfs\/Application.pdf",
+        "vacancy2_pdf": "pdfs\/vacancy2.pdf",
+        "vacancy3_pdf": "pdfs\/vacancy3.pdf",
+        "vacancy4_pdf": "pdfs\/vacancy4.pdf",
+        "auditorium_pdf": "pdfs\/Citizen Service Charter.pdf",
+        "annual_pdf": "pdfs\/annual_pdf.pdf",
+        "vacancies_pdf": ""
+    },
+    "weather_graphics": {
+        "analysis": {
+            "gif1": {
+                "title": "Surface Analysis Chart",
+                "url": "gifs\/analysis1.gif",
+                "description": "This analysis charts show the surface pressure pattern over Sri Lanka and the surrounding area. They display isobars (lines of equal pressure) and indicate areas of high (H) and low pressure (L) along with their central pressure value. Isobars are represented by solid blue lines, spaced every 1 hPa. High pressure is usually associated with mainly dry, settled weather with light winds, while low pressure is normally associated with unsettled weather, which is often wet and windy. The lower the pressure, generally the stronger the winds and the heavier the rain."
+            },
+            "gif2": {
+                "title": "",
+                "url": "",
+                "description": ""
+            },
+            "gif3": {
+                "title": "",
+                "url": "gifs\/analysis3.gif",
+                "description": ""
+            }
+        },
+        "forecast": {
+            "gif1": {
+                "title": "Ensemble Forecast (24 Hour Rain Probability)",
+                "url": "gifs\/forecast1.gif",
+                "description": "Chart shows the % probability of forecast precipitation in 24-hourly intervals exceeding threshold accumulations of 2.5mm, 10mm, 25mm, 50mm, 75mm, and 100mm. If none of the legend colors appear on a particular map, this indicates that the probability of exceeding that threshold is less than 10%. \r\nThe probabilities are calculated using data from ECMWF-Ensemble Prediction System (EPS).\r\n"
+            },
+            "gif2": {
+                "title": "Hourly Rain Forecast",
+                "url": "gifs\/forecast2.gif",
+                "description": "The 15-day one hour rainfall (colored legend in mm) forecast map animation is based on data and products of the European Centre for Medium-range Weather Forecasts (ECMWF) High Resolution Model.\r\n"
+            },
+            "gif3": {
+                "title": "",
+                "url": "",
+                "description": ""
+            }
+        },
+        "marine": {
+            "gif1": {
+                "title": "Significant Wave Height",
+                "url": "gifs\/marine1.gif",
+                "description": "The Significant Wave Height (colored legend in meters) of combined wind and swell forecast map animation is based on data and products of the European Centre for Medium-range Weather Forecasts (ECMWF) High Resolution Wave Model.\r\n"
+            },
+            "gif2": {
+                "title": "Wave Period",
+                "url": "gifs\/marine2.gif",
+                "description": ""
+            },
+            "gif3": {
+                "title": "",
+                "url": "gifs\/marine3.gif",
+                "description": ""
+            }
+        },
+        "aviation": {
+            "gif1": {
+                "title": "Lower Level SigWx",
+                "url": "gifs\/aviation1.gif",
+                "description": "A Lower Level Significant Weather (SIGWX) Chart provides a graphical overview of forecasted significant weather phenomena affecting domestic aviation operations below FL010 (10,000 feet). It typically includes information on: cloud coverage, Turbulence and icing areas.\r\n"
+            },
+            "gif2": {
+                "title": "Icing probability and RH",
+                "url": "gifs\/aviation2.gif",
+                "description": "An icing area (denoted by a blue line) signifies the probability that atmospheric conditions will result in ice formation on aircraft surfaces, posing a substantial aviation, risk and relative humidity (represented by the green shading) indicate the percentage of moisture at flight level 180, approximately 18,000 feet. This forecast provided by aviation weather information system of the Washington World Area Forecast Center.\r\n"
+            }
+        }
+    },
+    "multi_day": {
+        "multiday_pdf": "pdfs\/multiday_pdf.pdf"
+    },
+    "internal_affairs": {
+        "pdf": "pdfs\/internal_affairs.pdf"
+    }
+}

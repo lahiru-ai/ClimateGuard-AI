@@ -1,0 +1,4348 @@
+{
+  "generated_at_utc": "2026-12-05T14:49:02.544931+00:00",
+  "data_directory_summary": {
+    "total_files": 373,
+    "total_bytes": 1481332291,
+    "total_mb": 1412.709,
+    "counts": {
+      "raw_datasets": 218,
+      "processed_datasets": 125,
+      "geographic_boundaries": 17,
+      "raster_files": 197,
+      "geojson_files": 17,
+      "csv_and_json_datasets": 28,
+      "databases": 1,
+      "reference_files": 0,
+      "other_files": 0
+    },
+    "categories": {
+      "raw_datasets": [
+        {
+          "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_TechDoc_v10.pdf",
+          "size_bytes": 534461,
+          "sha256": "4afcdb2b54b93793a0196c2795ffe8ba6e7364a2ef31ecc2f783a7dd3b5df573",
+          "extension": ".pdf"
+        },
+        {
+          "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.dbf",
+          "size_bytes": 147183259,
+          "sha256": "676f21c0ffa68f4655d21263067e57a99f05608a03db20cbdd5a3d1904d325ff",
+          "extension": ".dbf"
+        },
+        {
+          "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.prj",
+          "size_bytes": 145,
+          "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+          "extension": ".prj"
+        },
+        {
+          "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.sbn",
+          "size_bytes": 12055780,
+          "sha256": "7335a4e6d72abe4ce2572cd1099fdb9798582ca39d51508d55fdc31e765cf2ec",
+          "extension": ".sbn"
+        },
+        {
+          "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.sbx",
+          "size_bytes": 182788,
+          "sha256": "489f64c2adf5eb8c5981e8125fb69cfa4ca65f0b96cf457f31b6ea9f6742f0d6",
+          "extension": ".sbx"
+        },
+        {
+          "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.shp",
+          "size_bytes": 207445068,
+          "sha256": "827e03a8e419b9578d5f246bcce1c93de1a0bd561a9f572fe84606c5d36d31fa",
+          "extension": ".shp"
+        },
+        {
+          "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.shx",
+          "size_bytes": 11431772,
+          "sha256": "c2627246c48acddb2a9b748964d3e7cbe39b5fdd0c94cbd480f6644a707a6654",
+          "extension": ".shx"
+        },
+        {
+          "path": "data/geo/rivers/raw/HydroRIVERS_v10_as_shp.zip",
+          "size_bytes": 90510995,
+          "sha256": "29780b0a75f90024f22e7e2029e5e3045f7325cda0528db65c5cc4c864b98525",
+          "extension": ".zip"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.dbf",
+          "size_bytes": 3556011,
+          "sha256": "9ab3cfea88968af8958a703c9b6b28ec77386667cba06863a4fd301806faa665",
+          "extension": ".dbf"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.prj",
+          "size_bytes": 219,
+          "sha256": "514d90b133d45328d2d8a70e74c01e5cddc18196b90fff7cf818f0f381a11673",
+          "extension": ".prj"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.sbn",
+          "size_bytes": 278324,
+          "sha256": "0f0e0426c53eb8f9738e21e7bcc6483583051ab948167e1efa9b975c568d0e02",
+          "extension": ".sbn"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.sbx",
+          "size_bytes": 15068,
+          "sha256": "7f1eb5b1df79b306c715fb2cc7de5db639efa363ad9540a6469e209c6c00e8ee",
+          "extension": ".sbx"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.shp",
+          "size_bytes": 83669308,
+          "sha256": "eb54a8060e7220f3f54d2143a1f59d349d17f7bafc28f2d95bea94421e3acd16",
+          "extension": ".shp"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.shp.xml",
+          "size_bytes": 3595,
+          "sha256": "6f50ca810466c263b07ddaf462176505424c9c6411b5b55e87035dafb1ef752a",
+          "extension": ".xml"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.shx",
+          "size_bytes": 231356,
+          "sha256": "31df6904922f44f6c981d0b13ac091de4678bf4770d03e1c3f58b2f6c889fbdf",
+          "extension": ".shx"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/HydroBASINS_TechDoc_v1c.pdf",
+          "size_bytes": 269329,
+          "sha256": "5b042271b41cd855a3c72fc9156baae6bc73ad72297ccd0e8f9ae99a1241b570",
+          "extension": ".pdf"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c.zip",
+          "size_bytes": 34308015,
+          "sha256": "878c56bb4253a7c86273dbf5babb0b7093d344f8448d71163b88605860074c16",
+          "extension": ".zip"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin0.geojson",
+          "size_bytes": 11818961,
+          "sha256": "ff0d1d055aab70159915f6b45a3c2ca20f56d4dabcdb75338ae3bfd762279bd3",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin1.geojson",
+          "size_bytes": 18283946,
+          "sha256": "56c74387ddd92a8b61d987a3d9461c46490dc4138cc84fa6e87fbcd16ffd26e2",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin2.geojson",
+          "size_bytes": 22237954,
+          "sha256": "3573803d55c6c751439e5819b8c7c21c72d28cd6fc32bdda9a52dc57ffeef639",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin3.geojson",
+          "size_bytes": 58506705,
+          "sha256": "ba7d0dc50965631b69ecdfb312213e84a4274b7c5a27c12703d26030318158ae",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin4.geojson",
+          "size_bytes": 312387872,
+          "sha256": "880c44198b682351325c95ed783f81aea3a54c24dda593b79d090776079d8148",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_adminlines.geojson",
+          "size_bytes": 44110419,
+          "sha256": "8b0d1742942b3555240cda04cd4316bd8059cfede483863e78bea3072a118099",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_adminpoints.geojson",
+          "size_bytes": 17182887,
+          "sha256": "c20925608f8a0b512b909491b195dfc5deabfcf6054cdf573eb1fc0c6daa3fb4",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/lka_admin_boundaries.geojson.zip",
+          "size_bytes": 133318694,
+          "sha256": "ae6af39f1d440d3b775f0936ff97e5b61c12b99264cc84721cf64e1070a703c7",
+          "extension": ".zip"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/lka_admin_boundaries.xlsx",
+          "size_bytes": 3530929,
+          "sha256": "b47d718c6d6e8d67b93a9769a2dc9f0bd73afcfa250c379110aacc3e4b52c95f",
+          "extension": ".xlsx"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_final_readme.txt",
+          "size_bytes": 6481,
+          "sha256": "1bf517c4db1b348cf32b4f452a35c798027ea0ed454ebc0ec4d755c766dc6f1f",
+          "extension": ".txt"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1981_aoi.npz",
+          "size_bytes": 396744,
+          "sha256": "a856adf0a5a5b4492e40ea95776ec096e837b0d257f90e52942e2e986a8ba2b7",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1982_aoi.npz",
+          "size_bytes": 376873,
+          "sha256": "5733fd3199c6474196478a24a6697ea584d7f43b1d75b41716ec10fe5cf0dd9b",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1983_aoi.npz",
+          "size_bytes": 358855,
+          "sha256": "16c28beb858dae3464796eb4332e867bdacb6e9a317cf075932340cf9a01a4bf",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1984_aoi.npz",
+          "size_bytes": 397976,
+          "sha256": "877f404351d88bd51bdb2d730a55f3d9d3132a667684086eb1ae6596f72d36ce",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1985_aoi.npz",
+          "size_bytes": 395678,
+          "sha256": "1d31830f996081bcadb19b4b3cdb612704cf4dfe5fa9f77766232ea8e88adbb4",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1986_aoi.npz",
+          "size_bytes": 395240,
+          "sha256": "04fdbd16c05b567b8365520313b94079d8f1cbc961b5a038f60698aa8881ffa4",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1987_aoi.npz",
+          "size_bytes": 371189,
+          "sha256": "e845ea2cf92cc89b41361bb642fbc933047e8c99f107ea6cd7e49fb79e109ca3",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1988_aoi.npz",
+          "size_bytes": 399651,
+          "sha256": "2af2e5ee980444f80eb49d58588bbe2815744fa04350b64d1bfebf022f886285",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1989_aoi.npz",
+          "size_bytes": 387760,
+          "sha256": "8544e8420bcb1e73a15f5aa527cccb76db739bed9056ed05f97d905bb0bdb27c",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1990_aoi.npz",
+          "size_bytes": 384794,
+          "sha256": "c95a531ac64fe7f2297cd3040efca120d6d5bf8c4f1f5532cdaa2bd074ee0fde",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1991_aoi.npz",
+          "size_bytes": 383892,
+          "sha256": "91e65dc78b80961cd2e98ce4f3a0015842bbeba4be58e86e822611c7c3a52154",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1992_aoi.npz",
+          "size_bytes": 347615,
+          "sha256": "747162afc0d6116599ecea8b0575c656ded3c0eaa2610356bdd3c45a0f853aef",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1993_aoi.npz",
+          "size_bytes": 393307,
+          "sha256": "b2729b3dfd40fe332ef2e7a7c1f4b98132839758a38d61050fa391595d8d41be",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1994_aoi.npz",
+          "size_bytes": 392018,
+          "sha256": "94c8b6ab88c6ce82ff07d8ec9278e90d12156b0fe3bf60bf5041cc2bd3d26680",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1995_aoi.npz",
+          "size_bytes": 375839,
+          "sha256": "bafbc176b70fee4efb573e623cb3bfa71ea6fe4b31847c0808694b1e4753c710",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1996_aoi.npz",
+          "size_bytes": 362676,
+          "sha256": "7c2c023abb2dc7824b403edd3a12f822506b1bb9d31dee7c90e265cfa2f712a3",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1997_aoi.npz",
+          "size_bytes": 359679,
+          "sha256": "fd3016a1b2904a4f02388bb0d983a7f2360e1008c7eb28fa2d7269ea072b2a05",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1998_aoi.npz",
+          "size_bytes": 366001,
+          "sha256": "5d1121a46c22780484e5456f264c48fb3067f187a688560c13e8c2316a6cde57",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1999_aoi.npz",
+          "size_bytes": 377777,
+          "sha256": "d6f7e6b04ed75fbe669d66df81b3285bb3a9f6d511412e46b77a7c50399c0171",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2000_aoi.npz",
+          "size_bytes": 397889,
+          "sha256": "b65e5066cf6f74b8ffc3031a1b5fcad256c593a3f5cd05f2fbb771a2647e634b",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2001_aoi.npz",
+          "size_bytes": 401447,
+          "sha256": "2ed58c2f8adb7db9a8766f0b543a87d96b2872b5d2740619e2e7386df9406065",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2002_aoi.npz",
+          "size_bytes": 406675,
+          "sha256": "0a203c31222a43156f635fa5f321fb55a0f4a18666b96727eeb0385a82c984d7",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2003_aoi.npz",
+          "size_bytes": 398986,
+          "sha256": "a77b9d3ba53c8d043a7d9db5735bfddedc20eb8e954e9b49ec3cc03ac9a4b7a3",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2004_aoi.npz",
+          "size_bytes": 403067,
+          "sha256": "01c389c7dc1e9393455a23a97ba49e14882817ae1787947aad60899079ba059f",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2005_aoi.npz",
+          "size_bytes": 402034,
+          "sha256": "a2f32ef4cf2a616eb1562b1551be6cfbdedd93e98e6e3c9a52b20da8f55a5702",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2006_aoi.npz",
+          "size_bytes": 402535,
+          "sha256": "52d1ec7faed4e3103428589a772f5e4dfdbc23d9385d22ef350eb89de9ff3a11",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2007_aoi.npz",
+          "size_bytes": 393750,
+          "sha256": "492f5f657480ba80580f289d557ab9cac3ec86ecb729b416f232ad91ec626fe9",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2008_aoi.npz",
+          "size_bytes": 396034,
+          "sha256": "3cf3a459eb9100e6120516185e92c11d55e1483a302f4bf9dbff3845a11e7fed",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2009_aoi.npz",
+          "size_bytes": 385387,
+          "sha256": "c7c388943a636878d505d32ab10bca279f67cd9b98ad296362f8e5b8b6917014",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2010_aoi.npz",
+          "size_bytes": 399357,
+          "sha256": "c584e845709955b94f942cd647efe5111a2f2b731f96ac0047a6253d3ca7fb89",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2011_aoi.npz",
+          "size_bytes": 415014,
+          "sha256": "6305a15be4ba84b06e6cd24fccddd3375cd7f415b09da2a90e9014bdd44345b5",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2012_aoi.npz",
+          "size_bytes": 393678,
+          "sha256": "defd6638067acd90b43f3c2686df98f13d422541aa50eef392c518cc86554931",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2013_aoi.npz",
+          "size_bytes": 401423,
+          "sha256": "aa7aa4a5d28c57fcff37ddc55c585a381257e48b558af33b165a75ceb43f6c13",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2014_aoi.npz",
+          "size_bytes": 402903,
+          "sha256": "e8aea8e6bb26dcecdf1b2eac7f28ed07d43046dad7b6d54e6b1baee86f462be9",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2015_aoi.npz",
+          "size_bytes": 398377,
+          "sha256": "2d3329a3e325025eff5b4b9002fa1c5b579076de99f3772bbaae10d04bfb6b72",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2016_aoi.npz",
+          "size_bytes": 394212,
+          "sha256": "d85edf2a8ae8e3a3c8d5ff38d2af64b65459566c8f7a4a9557efb1fd5f94f42d",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2017_aoi.npz",
+          "size_bytes": 386119,
+          "sha256": "455ca2fbfa2a99b14ef23d8d6bbb2afe095b17d753f1be4e5107d23e02d90fd1",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2018_aoi.npz",
+          "size_bytes": 410076,
+          "sha256": "fa3226452153ecfa66040dbaaf83a5145f9ce3628f7b0cb45912a03b90626af2",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2019_aoi.npz",
+          "size_bytes": 404671,
+          "sha256": "003edfd259d491578b5a4cd283590f568a7339f5a4d9b5c54443de550893c794",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2020_aoi.npz",
+          "size_bytes": 402546,
+          "sha256": "eb0b74ffc0323a922daf90fb4cd6f0ced092000f0ce073b4cfaf52a22c88bdb4",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2021_aoi.npz",
+          "size_bytes": 408803,
+          "sha256": "86143fa6de956d54ffa2d67ca479e9996bbefa3b012ee4d3e950f1d275215a38",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2022_aoi.npz",
+          "size_bytes": 410484,
+          "sha256": "beb6cb384eeb3d733aa9d07249772ab2f56546513c156b1d847d1e0281528519",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2023_aoi.npz",
+          "size_bytes": 407388,
+          "sha256": "8a07b5ad7bcbe7b813ac0003b937a5edf51accbb15d23d35951f1522ab9c420e",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2024_aoi.npz",
+          "size_bytes": 403404,
+          "sha256": "65021d85d3514b4b98b98a22d6700629444521f2c28466f1e5d048f29237daac",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2025_aoi.npz",
+          "size_bytes": 413488,
+          "sha256": "2e21d841eb66f1af8f1ec6bc9301766b78d89dd7e6774e096ad5975097657816",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2026_aoi.npz",
+          "size_bytes": 321341,
+          "sha256": "96e91c33c4441534705f90d8aa110fc8f1915ad32788bb8797bb9a2500b926f8",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_1998_aoi.npz",
+          "size_bytes": 313959,
+          "sha256": "3278cce0f4e523dd481f1f7bf225b377f4211e2caa4aa212e0bced7dbf130d3f",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_1999_aoi.npz",
+          "size_bytes": 331027,
+          "sha256": "18c05331c79d55637ccb033660d5bccec45d488b8843f672953dec775f2433b8",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2000_aoi.npz",
+          "size_bytes": 347345,
+          "sha256": "fee16e4087aca5279b23fa3279921a3faa24770bcadbe70a453cbd044318bc41",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2001_aoi.npz",
+          "size_bytes": 342683,
+          "sha256": "c7cfd69c95f09b9bce52ff77f02f718160b014db4ffee5af31b398a773d717e9",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2002_aoi.npz",
+          "size_bytes": 351335,
+          "sha256": "e5e9f0999f4f8907ea49a71292e273cb751d2b2b3757353f234ad00bc79fa980",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2003_aoi.npz",
+          "size_bytes": 344484,
+          "sha256": "59e6d13c1b01fa16dd73d12fe5c4034e961ea0e7a474d05291e17fd44beb78ae",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2004_aoi.npz",
+          "size_bytes": 362164,
+          "sha256": "e1d74400b548674cd11f10e49a3a9675d399842782e761ebd261573cebe412c2",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2005_aoi.npz",
+          "size_bytes": 347396,
+          "sha256": "4950c1d1257c0f3a21b3cbf502cbce6c6ba658312ace69f1196dc387a723e152",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2006_aoi.npz",
+          "size_bytes": 359069,
+          "sha256": "39b4cebcf5156d18291164b4116e3e254ef7136de25eb09b015824d4888a60a5",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2007_aoi.npz",
+          "size_bytes": 335234,
+          "sha256": "cf632106611931c4ff9aa0581ce8223550ba7cbb351f0644874265de0a24ec04",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2008_aoi.npz",
+          "size_bytes": 357234,
+          "sha256": "4bda22f60ef70b3fe08b05370585b47cb1d8c1455dedc97de885bc970a5ad640",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2009_aoi.npz",
+          "size_bytes": 341989,
+          "sha256": "5f13b30e85868167af7b20e290a1fc0e870c88414b65ad8c7d78f47756528b94",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2010_aoi.npz",
+          "size_bytes": 357594,
+          "sha256": "d8b1a4f0a21b05017b2972a838a0c72ea4ee3aea49d451e691af2c2138fcbbf8",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2011_aoi.npz",
+          "size_bytes": 367000,
+          "sha256": "7aa94f7cd2449c6fb49523eae34a362e276b91fb6b5c17629f40410e9b96ba4a",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2012_aoi.npz",
+          "size_bytes": 332442,
+          "sha256": "0c5077e5fa3ba1e6658ff96fe7ba4adf51e4dedcb2099084d3f5dcc06402bf64",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2013_aoi.npz",
+          "size_bytes": 346568,
+          "sha256": "dc69dba1567502e97cb0deee1548e45a33fd3af6e089197076496877f32197d3",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2014_aoi.npz",
+          "size_bytes": 338449,
+          "sha256": "3fbc1a66c88345fcea5ea42ed86246877900b158450f4e4720800179224be4ba",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2015_aoi.npz",
+          "size_bytes": 343818,
+          "sha256": "3bf7ad861d1f5b6bed7de72a7c924f5018c615fd9ce7100141b73ff35d56a89c",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2016_aoi.npz",
+          "size_bytes": 309813,
+          "sha256": "9cdf5a2cd8bd76ca42b7a568a5f9113f0020ad1127c1e57c9a7c949adedc08bf",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2017_aoi.npz",
+          "size_bytes": 324138,
+          "sha256": "fe13f4ba13d4e66db354014bf4c57e5e55f246a97287a2135dabc76a8296a1fd",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2018_aoi.npz",
+          "size_bytes": 347145,
+          "sha256": "d9dc5e594587683047699fa5e2adc5780920234a864a3a0433fcdd04202cf8f2",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2019_aoi.npz",
+          "size_bytes": 340943,
+          "sha256": "5e8390fdc338a0e30aa8526f2781c93f0d58aa232e5d9c65732acefda8ca0349",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2020_aoi.npz",
+          "size_bytes": 334611,
+          "sha256": "d14359fbb19a6e6812729ff990249ff1006a201f8d2110fba2278472661f5a5d",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2021_aoi.npz",
+          "size_bytes": 352692,
+          "sha256": "52e8242ce7b16c61deef8f2b56e0e0e416330c54a470c4d4ab82604712cc4d0a",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2022_aoi.npz",
+          "size_bytes": 347241,
+          "sha256": "a26bf617815b4e9327096e0479d29a2741a09fe9d845a9184c5db3e38f4c779f",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2023_aoi.npz",
+          "size_bytes": 361303,
+          "sha256": "669fb47ff9f63344c8fa33bde6a329d236b56271bc1a6b8a44f9a58275daa976",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2024_aoi.npz",
+          "size_bytes": 354412,
+          "sha256": "fc21bc502cc859f3a3d3103a75dcba630cfe81e335ffc4901ad32eb3acb31ec8",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2025_aoi.npz",
+          "size_bytes": 358605,
+          "sha256": "7b4c401943573954d5657715b4ddf1d6b267c221d6ef6cd225989b28afe74e08",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2026_aoi.npz",
+          "size_bytes": 287133,
+          "sha256": "921be5cb4f51a88be9ef66d7bb10bed2a1b83cba4bd931e0313c4a131378a842",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/monthly_aoi/chirps_v3_monthly_1981_2026_aoi.npz",
+          "size_bytes": 635993,
+          "sha256": "e57f15d4d2bb771a662ef1815fbd6e4072907660c1bfa8d5db356f22ae6bf340",
+          "extension": ".npz"
+        },
+        {
+          "path": "data/raw/chirps_v3/README-CHIRPSv3.0.txt",
+          "size_bytes": 7585,
+          "sha256": "8957c7b9136be9ad40595515d0444c63e39c55a3ad36ad9b9eebfdac8eb1d495",
+          "extension": ".txt"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_kalutara_flood_1965_2026.xls",
+          "size_bytes": 210432,
+          "sha256": "3934f54829b53e3901a5f98111ef73757b76b22e1946563e57a9a12951ea3c06",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_kalutara_heavy_rains_1965_2026.xls",
+          "size_bytes": 7680,
+          "sha256": "2aa0390600aac7674048d4d95988014cfde7fe6f91a3bfd7a972f8eceb44794c",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_kalutara_land_subsidence_1965_2026.xls",
+          "size_bytes": 6144,
+          "sha256": "b1156b29aef3b7a3aa52d8c0b04bb22164494087d594e53e336e89d6d2a56f0b",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_kalutara_landslide_1965_2026.xls",
+          "size_bytes": 31232,
+          "sha256": "c343116b9070981dff1d0e0883f4ca5e2fc4d03cdf557bd84c0b71002e3e7f39",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_kalutara_urban_flood_1965_2026.xls",
+          "size_bytes": 6656,
+          "sha256": "668fd0429c7fd5636fac73021d4e4a5f385402cd5f7702df6ce521d055a4cf63",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_ratnapura_flood_1965_2026.xls",
+          "size_bytes": 359424,
+          "sha256": "0e7defc426cffc9d158895f31c3a394013efe0cd14762ccca8e39407ef34dd58",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_ratnapura_heavy_rains_1965_2026.xls",
+          "size_bytes": 134144,
+          "sha256": "c240ed3a9c62434fc44ef8750a14ed86349dbedc81cb7cf4c0dc6e7a1b417f68",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_ratnapura_land_subsidence_1965_2026.xls",
+          "size_bytes": 8192,
+          "sha256": "9ee783b10f2d6a0cced71e1ccf953e27498b367cd7b3c8ff95431033f6fb598c",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_ratnapura_landslide_1965_2026.xls",
+          "size_bytes": 98304,
+          "sha256": "037c6b2ec0ddb0ebc0b4fd8c8601c2783599c53f393051b178046382f1ac1847",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/desinventar_ratnapura_urban_flood_1965_2026.xls",
+          "size_bytes": 8192,
+          "sha256": "c35bb493ee4c6a9e178f9b6cdb7b58ad20dca312b351feef1700d4cbc4072022",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/pilot/desinventar_pilot_ratnapura_kalutara_2016_2020.xls",
+          "size_bytes": 9728,
+          "sha256": "3ad193f2c138a82c72c8824537ec0c73fed75ebef86347826e17a3f7b1b26cc7",
+          "extension": ".xls"
+        },
+        {
+          "path": "data/raw/desinventar/pilot/desinventar_pilot_ratnapura_kalutara_2016_2020_report.html",
+          "size_bytes": 37038,
+          "sha256": "c4222424e3baf5cc498cf682bf5cf4bbc306b4dc7f4d6739528f733fba086ae5",
+          "extension": ".html"
+        },
+        {
+          "path": "data/raw/desinventar/pilot/pilot_validation_summary.json",
+          "size_bytes": 1508,
+          "sha256": "fa32b1d5508c261a91736ecaacb6e9f58b22a1fe312cdb429dc320b77208b79f",
+          "extension": ".json"
+        },
+        {
+          "path": "data/raw/geology/pangaea_788537_extracted/Classnames.txt",
+          "size_bytes": 452,
+          "sha256": "046c46bda603676a3d41e9b8167c513625bf14f58bc867f6ad76568f3625c956",
+          "extension": ".txt"
+        },
+        {
+          "path": "data/raw/geology/pangaea_788537_extracted/glim_wgs84_0point5deg.txt.asc",
+          "size_bytes": 1235039,
+          "sha256": "2323b29b970f032f6630332ba2aa04d648ee1275f96935efb532bdbeadea3f3a",
+          "extension": ".asc"
+        },
+        {
+          "path": "data/raw/geology/PANGAEA_788537_glim_wgs84_0point5deg.zip",
+          "size_bytes": 38670,
+          "sha256": "43b4ce3276b155d804db8ff9fb227d620b4c35015a4cf564eac4d06d2b69d88e",
+          "extension": ".zip"
+        },
+        {
+          "path": "data/raw/official_reference/dmc_situation_report_2026_sample.pdf",
+          "size_bytes": 462240,
+          "sha256": "d3bf855931c3dc67dd67a544ad0d0f447d0626beb1107d1dac03c6209345a0c6",
+          "extension": ".pdf"
+        },
+        {
+          "path": "data/raw/official_reference/dmc_water_level_2026_sample.pdf",
+          "size_bytes": 200206,
+          "sha256": "943d4f436eae6361d5b525e1138a0cb399a2605355cf4fdc9321b5d461626526",
+          "extension": ".pdf"
+        },
+        {
+          "path": "data/raw/official_reference/meteo_content.json",
+          "size_bytes": 22705,
+          "sha256": "6defa83de3b4833ba0ea8ae5ce0a2caacccd6a9a330cb32f6fa5501d56e64939",
+          "extension": ".json"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 53368,
+          "sha256": "6803ed2e7b442b5ceb8c2bf7ca372eb8461e955f699b0940af30c0aacfdcab41",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 31652,
+          "sha256": "15170c44014a51cf76c3bdca498b0cfba27311a1f647a9d52832c13f94ef8bc9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 52631,
+          "sha256": "532d6eb681d4c3eb1c663c22d624880c492779903db0f1a39ee83f14ce6a36b8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 51555,
+          "sha256": "d696c2b806f4f2ade004b31e215fadf337470e49d3a8451d6d0f176c15d41590",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 52349,
+          "sha256": "2e28559d41767ab37226186a3a431906b4ba87e2f7676aa50e030c1bfed6e25d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 31685,
+          "sha256": "b83776f50ca772b8a9afcce5ad9e7705374438529c5085dd5f6728fa14f228f5",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 52144,
+          "sha256": "63be5513ff2c33d35a51eba380011316562a2c7a251eddc1647e97818caaa486",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 53082,
+          "sha256": "960fb47ad429fa7c9fa7d15f14206be0236aa50ff1db0fa5380e79632d91d463",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 55788,
+          "sha256": "f59fa5dc198b9d1b9e8dc0355e8ae81306df5e8baff511b55f0e3e29a495c96f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 30868,
+          "sha256": "7c7511c160ef8b28ad801345396fd46bb22ba82dca9de85cad3001b0b8b3f1ac",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 52998,
+          "sha256": "d894e453bb9be622a0b89b1828c67c00583f9d1442d248ee8cdad59d3224575e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 47814,
+          "sha256": "4b066c7df1b7f4ad54211e24f5d8be1248a54d106829fc37bf8eeae610145e74",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 57849,
+          "sha256": "2b9d1a5753f849c1640a7811eedf3b9c901bc8314414a1e42db0c06e1da63c7c",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 31746,
+          "sha256": "1a6d61d200882e3a3187b1223fa0036d47798d63209afba690f3bffb3a65dd46",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 54269,
+          "sha256": "326afd123526a9e38f3b1c81496d68bcdfd94fb29b31692811b6b15a62bf148e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 55843,
+          "sha256": "9c7e6d0b76dcfd5faf369852864e47839783b9e3f8fd75c5e1d17edf61141db2",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 65609,
+          "sha256": "d10031536298acc0631cbe25670de3661d691b585fa8e45a8a6311fdbdc3f7e2",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 89681,
+          "sha256": "10dd820591472153bb0a592cbe5bd2c75f39d127d67c11d3f5946458567fd84c",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85947,
+          "sha256": "9ad4045a9efa21e621d6c46ccd8c2116ae21979bc92871b93977e8819deb367b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 63636,
+          "sha256": "af4d004ea8cb2b545085a675038ff17e875a355772657ae46e2f9580e7671665",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 80473,
+          "sha256": "f1901d14d74c085ec7ac7166e83ee9bd59a28e6f7d221d229564ae67b02993dd",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 85860,
+          "sha256": "d2ddd387e4caa3710b0a564f0256b953790d04135168e522ca6668f13b3e0d3e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 62908,
+          "sha256": "90d0c0ad5446c4097ad9a173107904213476c3e4ddb03d1839a83e24471aa261",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 78604,
+          "sha256": "f3dca930df23a4a241da9d85e7dbfbf3c19a225294e13860802393768ada1205",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 47596,
+          "sha256": "3c39fde1f98e85be045bf78b129a1f1fbf1411d1f5b6d435fc992378787f0bb2",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 85890,
+          "sha256": "c035cec45cb03010e74409f11aca847e28afc883a2ee73770bcb5dcd0b829f4b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85874,
+          "sha256": "8c5f5ce2b63d1fbc5ced280605b0d468dc0102993226c26ba95377f66b03caac",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 48477,
+          "sha256": "33dbb99d960ee4e9b52602e86b139b86b1f6c4633020d9a54258b59d045e8e0e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 78432,
+          "sha256": "7a4765d4484595e6f837fb4e575e105c56c72439ed8f8c7ad265a06fe1584e57",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 47772,
+          "sha256": "8a00af4cdec74268ef84e4d26d69b5db17f632ec5daba9af7fa5ef3db4736fb3",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 30639,
+          "sha256": "6481a1d7f3d6b7df45d6139309ab57d94b47d72b63e99551dd449f679c42e38b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 34150,
+          "sha256": "dd35e1fa56efbc0351b70521694ebafa6a71730e7d5602687a5beb152a55dae6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 33488,
+          "sha256": "7606fa52c87f204d2a3393d046e3a3b57847027e9c63a5125cfbb41aafe2d36a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 43995,
+          "sha256": "637f2873ac827e48564b161246a236a4a625750786a0543b5fd57c2dedfa28a4",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 35718,
+          "sha256": "e0df91fbfb7171af4d443c9f372aba09fda8f04a6a7edbcf1ed078c7b070c0d6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 31234,
+          "sha256": "339efe372203eba43e2d28de56eede8b7dd245f070a94232281191222a33ad0b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 36128,
+          "sha256": "5d14b8e3916ec357a739c49ada018d67084e56a01d652b56896d6f98835a86af",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 45183,
+          "sha256": "f1ac3e5fd9616a3202cdb1b5201ed507eaf96fca9fb07d76b4f37936b88160a0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 21930,
+          "sha256": "59feb5c11593d51bbc0fa35276e437ddb8d5c2327ea0a54c0eb9f3f4e2ee8857",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 35624,
+          "sha256": "c9b2d290eb840026dfee5dda786159628f806bbb625ae8ef5f77c8bf98673220",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 33662,
+          "sha256": "0b3c276c5c28290eac42f5e3fc4e2931c9ef60b3b6d036135442e9eab7b13f2f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 42839,
+          "sha256": "e318075fa9a330102be97451621ee6b597e0f7cc1647c6e8eee97093f13fd445",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 23649,
+          "sha256": "5515c212a107eb20e2c2a4821bee8db63a43093abc8743c3a1ce194c371e7d5b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 35443,
+          "sha256": "e7efe3c6caf2be28e3796f718d6b069c6fbca3c4b5ee658e4721bec5762f2b37",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 37073,
+          "sha256": "402618e94ec45cc25410ac1d1b5b6a94b1d419d24ebca7a3de711d877d63694e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 22534,
+          "sha256": "3b793cb56ba38207fc63357eab3bc6613158b9650416d5b71fc9936c9d12e1fe",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 79924,
+          "sha256": "f70138b7ceb4598a8daad32d2e3939246b23f7d2870d0fdf94524b0e1b6877ff",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 66908,
+          "sha256": "323437ba0aadf98d4880885bb1e51b95e47dc5bbe6f2f370ae2e9ccf214f4869",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 87605,
+          "sha256": "a41e430fa13a5ac64f61ea4bb03878a7fc077cf89a33808b3f8834adccb25e30",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 78819,
+          "sha256": "a03c15f274d8c25249b2898170cc7e1cdc18066d7c0d722643cc29cdd6e0e9f6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 83483,
+          "sha256": "a448772fd3d8062753b784c4538a7cae4607ac734c9c091368fb27b6261dcac3",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 90935,
+          "sha256": "266bc273ae7086e9492719b469cf1bbb7e483f74a8a66193127d482b2ee187a0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 44409,
+          "sha256": "68a7864555147647f49bf965686c53caa0eccb6f32f2c631b31c01dc8753d324",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 79031,
+          "sha256": "76c8df768a3d08701389183b24d46c72e649284bd837839bf47e3d3b7cf71026",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 82210,
+          "sha256": "151dfd2d59ba4111aa07d987372533c9c0f4dbd29c46a7b8e6314f0f6f648018",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 94062,
+          "sha256": "a629837773970db4d78a48b2112116cdd6c780e285c93bf87cf238e553c25984",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 79339,
+          "sha256": "b558c5073ef71f445186762f9da699057d506492c5b90aec82d2984a6c3899d1",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 44724,
+          "sha256": "771182239877c5ba6884f5f0ca20b93e2038c59f18c89d5c4599a1fa3bc36aa8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_60-100cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 78903,
+          "sha256": "35a7282f4a53d49c02adad8d87caa707e1f270e27d7a340d331a58f8b402e68a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 61092,
+          "sha256": "6f3361a3a3028ee1c20e36861fbe5a128a48d26bfc3ac4e81cf9c7ebff3e6ba4",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 82184,
+          "sha256": "083e7372242daf11bd8e49bb63d6ba97c1601d148064d42623cdb933a2cf0d2b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 60980,
+          "sha256": "f311e71780fb1775c1738eef059d5b562f4bb21ab6d5906bab57a06fa4f2f9e5",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 91588,
+          "sha256": "fa1eb09ff2b7c4c013caf2fdaab078365d0ae319a5c4604499ab87c47470dfcf",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82433,
+          "sha256": "5aef261f62e59e6368dc04ca8cae744ae3a7e38e2c511c734709f2230ad9684b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 92016,
+          "sha256": "904424ded59c913f18f38dcea4e34085bf9dcd5c5ad0fdc806d0c65e2fc61dcd",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 51744,
+          "sha256": "51faa16621dfeeb18a529f0da11b43a793333da9f72a53483047f99341dfc876",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82372,
+          "sha256": "69150222a88ade22e0c0ada5760ca99f3dcb21b5b2b905a4209255f04efc0dbe",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 55409,
+          "sha256": "6fe5e52879e6c784e5a0965dea5ede8c45cce60713669290810f6fddfe25eb17",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 87721,
+          "sha256": "76a52541d59da5b5a9ec735bb34a750e5bbbea2630f9ed55a89d5aee2882d91a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 91826,
+          "sha256": "a002ce128e7c9a7c8784af8df1cba55918129102cfab0b7f857dca5bd9e8108f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 53737,
+          "sha256": "af9da184498c09ab26a95ea2c134eb830d2c7fd74c55213074605e94853130f1",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82555,
+          "sha256": "c988f699e84875a35e25a2ee7ff12a997e591ce46a81eb828f0413a006eeb773",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 87990,
+          "sha256": "951393319da31e9d6f4132a4b3ac90ddbd76172b2830d453084bf7a766f97d33",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 91843,
+          "sha256": "ab13bb65093f15a994f390328e66a6cd8df1d9ef73f9a2d2bd859412d4f2912e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 51199,
+          "sha256": "383cd4b93cbd1f38ee4afef6698fb78ac39b668234f61b1643118248cb0fcdcb",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82288,
+          "sha256": "6fd0dadfd1d2d04d3abfa57ccbb39eda32ea383a52b1a4e1954afcc0277db948",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 87216,
+          "sha256": "6e94ab51f63dd2857e31c2897a15833b2392671188fba202b7d51ed0644b7403",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 92041,
+          "sha256": "eefdfc5b1a933f31047cb39b124d570d478328dfefbfffaeda5a0b99f69be3ac",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 53573,
+          "sha256": "2430edf511ac9adf6369a84b360c3fb02b9eaba235b1f1efcff54de5bcf54352",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 78001,
+          "sha256": "a1ed7139f693d1a46af315520261ac42e82d0da347b0cc43211ba8e2314b5646",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 100259,
+          "sha256": "7360569a5bc763ebfb3686788800e2ab34aab426fce04a5ccf1d4c3c53218851",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 79207,
+          "sha256": "3fc029d09bb1730a850e5e6f23eeefbb141caf3940b2268867c3a32c163bc69a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 113030,
+          "sha256": "9109c12c83d6e44b14d322a26c01ed92637789b4d4b702fd9a9fa998e7e0aeca",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 85548,
+          "sha256": "f8c96f61e3be926c22e7c849daed600612beb4e26c7661343fe574b01de64c74",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 99135,
+          "sha256": "7cb708c924f1c172a331559c325fd314fe8ad1144b750b4df16e8b6e0178d137",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 112496,
+          "sha256": "5cee85a3a0b5b32ebbf2d8f11bfaac7d01efb96390867b49bf20a8587ad6d3a1",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 50915,
+          "sha256": "a38bea6fbf46ebdf94c357929e5394b5766db7217691c740cefb8ee1bf14a4e9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 104940,
+          "sha256": "ea99439d204251b45d55fcdf0c30dee82a12d82c3c3740e90a12cfb94b848b2f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 96664,
+          "sha256": "e4df46709083f5b180f5f8cd63e82ba213b0e5b7d998967dbcb861c820e645b4",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 113628,
+          "sha256": "19edecfc2c7792be7c64cc187a1c5ef21e421f9aef78d9e2f6dc3795dd96c958",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 89620,
+          "sha256": "3bb8f926aa6198800c5553597d7511c058bad0751d954f4f964fd43e919695bd",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 77446,
+          "sha256": "41b721a118c7c3d1c3ed60e2459caf493f3aecf97177a2d25842d4e474255226",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 106311,
+          "sha256": "1fc5d6782fb296c40094fd17efce464c60c89b8a73943018c7c36f69c57b7210",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 110601,
+          "sha256": "94f5cdaf704b13f6dc6e0ccdbce2e6d1ae567bdff6bbfd161e2a4fa39f4781ad",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+          "size_bytes": 34407738,
+          "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+          "extension": ".tif"
+        }
+      ],
+      "processed_datasets": [
+        {
+          "path": "data/processed/administrative_boundaries/admin_boundaries_validation_summary.json",
+          "size_bytes": 22553,
+          "sha256": "29286987c299577e7a078d2af6714641fbb0b50ec9908fadb85596cb1a6548a5",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm2_ratnapura_kalutara_epsg32644.geojson",
+          "size_bytes": 794595,
+          "sha256": "ace6e2993ed79d50bad39c8c9fd4819ab25d8c6402f8c9e129b4999984b62706",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm2_ratnapura_kalutara_epsg4326.geojson",
+          "size_bytes": 1212666,
+          "sha256": "4d086802272659bf0c2800e23954ba45a23ee92ea1c2c06b30fd81016ad96ff7",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm3_kalu_ganga_dsds_epsg32644.geojson",
+          "size_bytes": 5069727,
+          "sha256": "e5ef5e2fbeed097de77cd44bff270faf9a967ad9840fd6889c4fa46eb1261a65",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm3_kalu_ganga_dsds_epsg4326.geojson",
+          "size_bytes": 7708351,
+          "sha256": "15081311d160ac11fea406546464ba41cd4d708632cced28abbc5da7803cd9e5",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm4_ratnapura_kalutara_gnds_epsg4326.geojson",
+          "size_bytes": 34962612,
+          "sha256": "26fb3110632e8059679f33ee020cab1abc75ae6d44a6dbfbaaf1ec19259f1d29",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_daily_1981_2026_rnl_vs_sat_aoi.csv",
+          "size_bytes": 434833,
+          "sha256": "863fdaf96cd8be6a04c5a3cb6f5cc397a9edf42ebfd1b690ba9fe1822e7c4443",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_daily_rnl_vs_sat_aoi.csv",
+          "size_bytes": 234027,
+          "sha256": "bff183f1b28bdee8aae4adc5ea2f670a4f0d24ce504c6f98d0b583bb0ca77b45",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_historical_features_rnl.csv",
+          "size_bytes": 3368088,
+          "sha256": "4a9c789627cdaead607572c3c17da81aa395eaf79a8d06a2d283ce3fb2195024",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_historical_features_sat.csv",
+          "size_bytes": 2119493,
+          "sha256": "9f956da5dc9897a0360245958d87374cacde99e35862b350df9a2ab3c2ca8150",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_monthly_1981_2026_aoi.csv",
+          "size_bytes": 17053,
+          "sha256": "6127b84256654205a7afb46b35e15139be244133bdba4ed76c32cfd653f47907",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_rnl_2017_05_26_aoi.tif",
+          "size_bytes": 1641,
+          "sha256": "809846be088caa87e83a5bbd01f8d395930fcfe05d0501c97571b777da197460",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_sat_2017_05_26_aoi.tif",
+          "size_bytes": 1644,
+          "sha256": "9518090e9c354dd362ce00b10a46dc21fd85cbdde8343c1c8f7ee8f2febbc447",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_validation_summary.json",
+          "size_bytes": 5241,
+          "sha256": "f158fa477b573bf75b44fb77dbe43274e61cd7f056750708991a95e623ad9f81",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_chirps_research_dataset.json",
+          "size_bytes": 2597059,
+          "sha256": "f780a60c403ad3f04f635d127a2460d8804396112d65d01393bcb18a9121e346",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_chirps_spatial_evidence.json",
+          "size_bytes": 3992767,
+          "sha256": "6bcb2ae3979efa33e68e5fc5285d7531de9dfd73cf6c3de4d9e5d96c3685a22d",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_event_grouping_research.json",
+          "size_bytes": 1096761,
+          "sha256": "1dc7f72e53e389145f70700c15908a0ff16d94515a9615dbe16710414dd1cb23",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_ratnapura_kalutara_hydro_events.csv",
+          "size_bytes": 440961,
+          "sha256": "871e03db6abc85508c77ee9a3d86123757c960339924c8482f6b646068a7891e",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_ratnapura_kalutara_hydro_events.json",
+          "size_bytes": 2672700,
+          "sha256": "230b414c3c84ee46910cbb8b47ec95a98fee7d6ed256c5e36f21c5dc7aaad280",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_spatial_verified_research_dataset.json",
+          "size_bytes": 5923725,
+          "sha256": "f3ce6957a872b788368cb59c1492ac5d11579a3f76c04968ef6674dfc031e5f8",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_validation_summary.json",
+          "size_bytes": 7185,
+          "sha256": "9399222bf23db5b64d0b4301109417b861e51bc6efc0661cb4450ca92ab3e972",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/historical_dataset_analysis_summary.json",
+          "size_bytes": 47143,
+          "sha256": "148cd8a9e06054137e4140eb7ddeeabcc36f08c01ce8204afec9b61c00d2a5ad",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/evaluation/baseline_evaluation_manifest.json",
+          "size_bytes": 25983,
+          "sha256": "85c1fc6d250ef91c8711b9aac54b217220ffba84832ad38f97ed30fcc701f908",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/evaluation/baseline_evaluation_manifest_v2.json",
+          "size_bytes": 28549,
+          "sha256": "c830458595f0536ec47860268833d1787b97b630197660ca5d6400986d9eca6c",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/evaluation/baseline_integrity_review.json",
+          "size_bytes": 2395,
+          "sha256": "8130471e3f957fe64abb265efb4e177af07e7a990d1b9cf5e0933baa1021a012",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/geology/geology_gsmb_glim_assessment.json",
+          "size_bytes": 6054,
+          "sha256": "76992982100acb3ff532408414103fb1cf800f222b224c83c62f95bbbd55136c",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 46022,
+          "sha256": "1891129fc93b685cd60098172864225c7824c09c6c14f727c440ff82b3ed6aa1",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 23875,
+          "sha256": "99a949d5b4748c89be94ad5787ba2502a8066359f7c2c11a650a67de4d6d5e74",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 45257,
+          "sha256": "e9072614f9359016a70be1ad436b4b550eab92a97c67574634ef3f3fdb1ceaa0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 39936,
+          "sha256": "f47db069fa49c42765789b08c9f160dfbb3797691d264fd569a32f9f934ca17d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 43200,
+          "sha256": "b5f72c920f5e80423de9bab1a698ece0b30a43a4978286f087c18355a5692ea9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 23883,
+          "sha256": "d8879ef29221cb38d7ee841f319e5b1ea236dcd7e28ec0fb0f42863219df8540",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 44989,
+          "sha256": "cc135e53db1ca3a38ff78f98dc539bee1589a2997e6891285892a289a654b701",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 44141,
+          "sha256": "93ad3a79f868955b9b19af87510335331a5ff346b3ee649392c22a3525090724",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 45884,
+          "sha256": "1e1aae42aa68b23670a57f9c467f8ede70ef1bba410ba8e42ab8e7a421217af5",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 22982,
+          "sha256": "7fc1515d7502d81eb52c41307b4dd7700829b937029bced367fb7205fece155d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 45667,
+          "sha256": "8266628f179f8fb3a0799912e435ae1f43639cb17657ff9f8876a4938dc234e0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 36937,
+          "sha256": "5e3a6d9b8706da9940710b47026e37a9d93c710d5f94dad4611be8eb90f78f15",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 47582,
+          "sha256": "e93afd4d384c1ade94995cbd9034e08c7304cc77a8bf7201b63560a33c4c121c",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 23826,
+          "sha256": "6102190a31d9d09195cac055eff7dcdc4a7faf651c18f8db82cc8be084029f97",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 45161,
+          "sha256": "bdde41fa9e840299ae306f48fdf01d852f355b07f5c014fec1b775121f5d5ab3",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 45530,
+          "sha256": "cc7227116e793f1989c35c6e58ed8942295ea24b79c0150ea62558e026851906",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 57931,
+          "sha256": "a6c95019890701caeab5c7cf54f13e9c3a49967340110c453d23c295afb2ef10",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 88108,
+          "sha256": "65a4327054d4a760825934fc412e96f9be5405f487406ae89b73fb8e2e7cd4a9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 79346,
+          "sha256": "ef159a29e7e1c66cb5aa8563eb78f90fd2993c88cd01264b4e122f59233b053b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 56574,
+          "sha256": "dee994c16cb206bc77af6d1fd5c83610fe2740decd712b288b73fd678f9b4ed9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 72300,
+          "sha256": "f36a00561e8c2a687048a11c4a9cbf9b3ce88f97e53e38acdca016b8f66ef7d0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82945,
+          "sha256": "f7448e42b153cafcb0052ebe0f55e945276f4dbad5339050b34504c836b8d75d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 55485,
+          "sha256": "d97c5122e33a3cadab382ddbfe982f27f88d5fb2ef32ccd1ef856a273b07ca45",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 70479,
+          "sha256": "b3026120218dd811f98bc93a356ee3beef42cd3c86b463f18689cdcbdedb238e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 38292,
+          "sha256": "7eb4544fe4cebc205f84f0f219c7978a0d45b316b1aa0124eb99f94a66e449c6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 83890,
+          "sha256": "4ec06e7d7c975bfb5dc0148d2f63d1be7462f7c6c90ae9336423b524e5bbf8b6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 79386,
+          "sha256": "ff5b45cb6e795da70a7831494f06264a214e91d027b369f6b824e756cfdac9ab",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 39685,
+          "sha256": "5dbed1250664ee0b25817a6fa76e165f767436815ca100bd36f976bc27bd4fe5",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 70272,
+          "sha256": "294daafedf95bd777eab7b6029574ed15ac28200e1d4211cf0cc5e6c29f6a08e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 38297,
+          "sha256": "86297de4f3316e0d151c40a08d4b95a2572062c8ac03dd8196658124d1314079",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_kalu_ganga_aoi_summary.csv",
+          "size_bytes": 9779,
+          "sha256": "64ebe91f99d8103e0b44d4c6135292de81d34d71c5bb9dec55ed58c5e4d815bb",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 23028,
+          "sha256": "fe4b4e7ba7b7df0f2e7ceb9748f9763bd40da2f351da9c1b7f58cfb4d867be03",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 26152,
+          "sha256": "9953717c73db9e9cf17922e9f9c4dea144309cfdc3571a0b1b4761bbb2409b75",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 25226,
+          "sha256": "1787b7aadc51b247369939f988b41db05cf5301acefedd312b1f0fb0524fa14c",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 33606,
+          "sha256": "4ded1da9be6915bf1a02ecf7d7632b7b7560999189b2c7c8fe4d2ac94669a44e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 27210,
+          "sha256": "9fafe735dbf1dce2ba39d5d1ab7c8b697c9485fe086b35eb900af4aae47ac357",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 23362,
+          "sha256": "5905e766a8aedce39809d1e3e4b9320428a85df6719c0828251bba19ec8db693",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 27387,
+          "sha256": "be335e850e0d595a56527b9d7e907842cdcb9e89a7a38b183839e55f2ff093fe",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 34944,
+          "sha256": "3edfc7f9a171b68c35ed010a8d328ec199ccc7386bec1d39dc5cff4a3723ac34",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 15691,
+          "sha256": "da3cd1636de8a20788ef500f7852d584f4e79b2a5c529e2c2372a7d7fe94b52f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 27267,
+          "sha256": "c6fa9fe70a1ad0f4db48ace193dd2c29c914e645a9004ee50035f939d22962cd",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 25624,
+          "sha256": "97a3dd993ef265e7074dfc51a7973c0beb6ba4e55b4468b373df5affcecb86f4",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 32651,
+          "sha256": "9589a824c19c1229efd3bd8a52365b78c6a440a41f3b8c4f8a024f8b151e37aa",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 16871,
+          "sha256": "84992065073625f4d30de1d0a566442c9d710dbcfaa3968b116309682d4c361d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 26795,
+          "sha256": "129a925fb4107d3d837a330c21d3ffffdfc175c1b3b21821bfafd0574f76bcf8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 28019,
+          "sha256": "5b86d805384fdd75cd89ed43a723f462682865e906b50db26253ec0fe54c53be",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 16216,
+          "sha256": "da1f079461c7f41e65b19f52eda9b5dd71748d8a98433459acc359cc869a34c7",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 77330,
+          "sha256": "3fd0c4d0aaf3bcd8908992bdff5ec3fa1b6ff5952e80e9b651bac702263ace92",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 57340,
+          "sha256": "9150f8a2aaa453d5368caac229ebec49214a8ec4f829fa8e1e232b72ed66653a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 79749,
+          "sha256": "f337885849d98a12a914888569e81927776a2cc69d640127872af293f8050df2",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 77490,
+          "sha256": "9bc28ba23ae653f7f93c91fb0e06bad587b01684f5f8a15614912be64e9a26d8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 82647,
+          "sha256": "c6edad25395ae90773b098e926b7c56ebe176101ca8a181a5ec855efa0d52eee",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 83627,
+          "sha256": "da08510514afe5a340ecea62d0cc3efdabf1e07df89108498d8dfb5d325a3fab",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 35519,
+          "sha256": "941c1ba20d243c6b71ac8d2a7a3ba1913a4a53317797586ace1013b1a0023848",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 76640,
+          "sha256": "9ebeee1d7995e71a6b6a7df0a262dc467fcd2e01331f6611ca4d6a3e3f73a294",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 80139,
+          "sha256": "91d56c5406c362f95a78e8dd1f48bde1a4933c6f356b9b796aec078c31fc0827",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85115,
+          "sha256": "6c864fd84734a6d53b4452df06d889750d9f7df6f472f239d15b015f76317ac0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 76936,
+          "sha256": "63cf36e36f3406b6b9e431d2a92c6025c7336ea9fa025b35d411383639b5d0da",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 35840,
+          "sha256": "9ac76a8c71afef34838cdf351b59842c4d4fb3e6296d8ed0b87b2546b542469d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_60-100cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 76341,
+          "sha256": "8ce7a7b1f7b46b0470bfb3910c6bfa85af23024ab9574640ae834d1c27950798",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 51882,
+          "sha256": "fd593dc691a5c6d68153e927b1adbcb6b42d40d5857e3b0c09fa67f4267bdfdf",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 79764,
+          "sha256": "e46bc324d5a4d512b715351085abc0b22737af176dceacaa45b8f57dc08f9ad7",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 53329,
+          "sha256": "fbb43e7f4443feab5728bbc4773359753a8201cd7eabaec4e31f754c99de2733",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 84792,
+          "sha256": "37591afabcaeeece9833b0e3e01eea37c153b1d09b2812e576ed32cd2f5714f6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82822,
+          "sha256": "ee6761338ace0928b03e78764d9384a54589f16616aae286847e85ba715fe35b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 86125,
+          "sha256": "a552676f18638af6fd0216d97e73b14d785a7e810130a125e2253f8d68076c5f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 43303,
+          "sha256": "d0b63b50b181c5ad983ad009ecc432af0504a6f7233cd94a7b4ba30dc5f23d49",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82668,
+          "sha256": "0422a2de35973f250d5b0f750dcc10591998f0e6a709c60bf2de156568036013",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 46867,
+          "sha256": "95bb2dadc8de5be815a940ba9cea986f09e5e42c20e9a5bbeb87157d1844fcec",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 88026,
+          "sha256": "2e8e215d43076295c078a28f48a92353be1ed32d23cea5cb85f4eb805bb7b540",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85795,
+          "sha256": "8006f7e97cf6cb6d28a13552f0a8cf1becf47529cbe47cfee445e288128e5e9d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 45427,
+          "sha256": "3b95ba9fc0021cf378c1a91b6bfb7c7a9a15eb43e14e3fb4f10bd9808e129820",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82962,
+          "sha256": "bb657778dc4670ad531d9a1e31731bc7eebd4bf8dd7c79cb5c8662b5456d31f6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 88687,
+          "sha256": "7662f4ba2442263eb61f02ccaf4a6c5754644549bdceb770945271f183efbced",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85395,
+          "sha256": "9ac8b21bda6ebefb60acfbb967bce260bc03ae071968b39f1e0c41ebb9c96475",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 42598,
+          "sha256": "dfd1f7ea0a3ad9c4b1f1f3f1582003594b29bbabc46b18a2697fcec4e01db5c8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_60-100cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82296,
+          "sha256": "3544892d204e40601bdd8a3cc1e54262801f287c8d6b0615fa0dda9dfa115958",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 87262,
+          "sha256": "35ce30e848549bda6c8f90ad417409e24194af7c614161ef1fff137b95e20f95",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 86170,
+          "sha256": "1e5588d12cf1ec03c334f8bb2489ee910cb5501f3515009db58fa36b069c9dc6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 45364,
+          "sha256": "8d1ddf652620d6fbf5d3bc0d6d775566a991d06774130211bfa66b4ee4d5f797",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 64126,
+          "sha256": "4e6472a5844cde35e4d3c98449bd99cd5ddbd61022fc9c2efa07e80d3d529559",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 90325,
+          "sha256": "ec4762054e2fd6b2eaa7ca49b46885b4e806b0c727040c9559bca10c9859bf72",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 74142,
+          "sha256": "486a82c3291cff45dd8f93ba2be79330db584c6bf68a32ab4769dde6c084f721",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 111411,
+          "sha256": "67ea22722c84a38d631a24481b10bb166407317171bb6cc88030e2a06fb9a964",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 76106,
+          "sha256": "25500b43ae357a921cf9dd121e28e9dba44966ea26f28e3e7e6eda77848ae9d3",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 94659,
+          "sha256": "f05ee6d28a59999f514ed263173facc0e24d84fed40bbc28eac7b7cc9d334ed8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 111065,
+          "sha256": "ccb9d966495dc0825bb2d8f022816a550fea2c5b9c9b8ef233a5f8d5c46ec14e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 40253,
+          "sha256": "956a218b9bfa13f6dda8324b6e7674bf141a48e6fbb9593fe767869ac848f16e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 100115,
+          "sha256": "fcbfb66dc3925d4d66b8bd0828520469644a3bf0384fbf38dcbb730fd8c5f466",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 88253,
+          "sha256": "2c51021e6a7a61e4a5425ad70151fbf8385bfb9f53c54fe5757cd4cd4daab930",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 89202,
+          "sha256": "b3632c50c9fe2aa1c0bb7dd8dcad6eb48684f04e79ed459664a59f21694142e9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 83573,
+          "sha256": "7040cb100d0ad8f49710b58030b6577d6e4697f5de120c7066acea378e03e31d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 67466,
+          "sha256": "f6c68d4289901ca68dbc76eeac8c9c982527be2cadb779771f56e9ae140b34f9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 82971,
+          "sha256": "6a099f0284b878fd336dbee0b0582a3c033bf10cc8a24a35bc05ff149396606b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 105232,
+          "sha256": "78e1e73aa539b63cc7a18518de76e091bb71827a58b8c8f1b0aac2149ba4cb94",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_validation_summary.json",
+          "size_bytes": 48853,
+          "sha256": "4f6825252be7e5aa9ba83b1d8aecd01730ebbc209cb93839c22edc5a4792f6fa",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/worldcover_2021/worldcover_2021_kalu_ganga_aoi_class_stats.csv",
+          "size_bytes": 377,
+          "sha256": "aeddaacf3c687ef8590a4336cc6a05adbc4561a866bda725002c8f56680a2ebe",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/worldcover_2021/worldcover_2021_v200_kalu_ganga_aoi_epsg4326.tif",
+          "size_bytes": 1937208,
+          "sha256": "d768c012858b7a761d960b2e4e1416ed807bd9dced4e3c0cd5978dadf0fc1ea9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/worldcover_2021/worldcover_2021_validation_summary.json",
+          "size_bytes": 1876,
+          "sha256": "a93dbd263096b4347f12065bc8b7fccc42abdd84cca110b3feccf931402c3e63",
+          "extension": ".json"
+        }
+      ],
+      "geographic_boundaries": [
+        {
+          "path": "data/geo/boundaries/lka_admin0_simplified.geojson",
+          "size_bytes": 815045,
+          "sha256": "dec0bd428bafff1ca33cc607f3c2ee0ed50fd0e90a892423639d3a9e5cad2db4",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/geo/boundaries/lka_admin2_simplified.geojson",
+          "size_bytes": 237531,
+          "sha256": "2f86dac27878996e07cffbe929e931dd519cd82405f480ba3ce7b721f5e20973",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/admin_boundaries_validation_summary.json",
+          "size_bytes": 22553,
+          "sha256": "29286987c299577e7a078d2af6714641fbb0b50ec9908fadb85596cb1a6548a5",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm2_ratnapura_kalutara_epsg32644.geojson",
+          "size_bytes": 794595,
+          "sha256": "ace6e2993ed79d50bad39c8c9fd4819ab25d8c6402f8c9e129b4999984b62706",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm2_ratnapura_kalutara_epsg4326.geojson",
+          "size_bytes": 1212666,
+          "sha256": "4d086802272659bf0c2800e23954ba45a23ee92ea1c2c06b30fd81016ad96ff7",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm3_kalu_ganga_dsds_epsg32644.geojson",
+          "size_bytes": 5069727,
+          "sha256": "e5ef5e2fbeed097de77cd44bff270faf9a967ad9840fd6889c4fa46eb1261a65",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm3_kalu_ganga_dsds_epsg4326.geojson",
+          "size_bytes": 7708351,
+          "sha256": "15081311d160ac11fea406546464ba41cd4d708632cced28abbc5da7803cd9e5",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm4_ratnapura_kalutara_gnds_epsg4326.geojson",
+          "size_bytes": 34962612,
+          "sha256": "26fb3110632e8059679f33ee020cab1abc75ae6d44a6dbfbaaf1ec19259f1d29",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin0.geojson",
+          "size_bytes": 11818961,
+          "sha256": "ff0d1d055aab70159915f6b45a3c2ca20f56d4dabcdb75338ae3bfd762279bd3",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin1.geojson",
+          "size_bytes": 18283946,
+          "sha256": "56c74387ddd92a8b61d987a3d9461c46490dc4138cc84fa6e87fbcd16ffd26e2",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin2.geojson",
+          "size_bytes": 22237954,
+          "sha256": "3573803d55c6c751439e5819b8c7c21c72d28cd6fc32bdda9a52dc57ffeef639",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin3.geojson",
+          "size_bytes": 58506705,
+          "sha256": "ba7d0dc50965631b69ecdfb312213e84a4274b7c5a27c12703d26030318158ae",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin4.geojson",
+          "size_bytes": 312387872,
+          "sha256": "880c44198b682351325c95ed783f81aea3a54c24dda593b79d090776079d8148",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_adminlines.geojson",
+          "size_bytes": 44110419,
+          "sha256": "8b0d1742942b3555240cda04cd4316bd8059cfede483863e78bea3072a118099",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_adminpoints.geojson",
+          "size_bytes": 17182887,
+          "sha256": "c20925608f8a0b512b909491b195dfc5deabfcf6054cdf573eb1fc0c6daa3fb4",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/lka_admin_boundaries.geojson.zip",
+          "size_bytes": 133318694,
+          "sha256": "ae6af39f1d440d3b775f0936ff97e5b61c12b99264cc84721cf64e1070a703c7",
+          "extension": ".zip"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/lka_admin_boundaries.xlsx",
+          "size_bytes": 3530929,
+          "sha256": "b47d718c6d6e8d67b93a9769a2dc9f0bd73afcfa250c379110aacc3e4b52c95f",
+          "extension": ".xlsx"
+        }
+      ],
+      "raster_files": [
+        {
+          "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+          "size_bytes": 2995555,
+          "sha256": "74c8e6a977714030250e9ad9fcd6e0945494a421fb60ebb34e59b37f7aa3de8b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+          "size_bytes": 47653237,
+          "sha256": "bfa222f4daa21161409146061c752439eefdb3c6b16264799a25dae9f8f8655f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc",
+          "size_bytes": 43025640,
+          "sha256": "17afdcbf5618a717b1377b3c21c4551bf6dd873987d13a97f2d1c269dd5ba44f",
+          "extension": ".asc"
+        },
+        {
+          "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.tif",
+          "size_bytes": 19879048,
+          "sha256": "bf084a3285bd5d6415911e1a60faff9395770b44505e7b37dcc548c475adb9ac",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_rnl_2017_05_26_aoi.tif",
+          "size_bytes": 1641,
+          "sha256": "809846be088caa87e83a5bbd01f8d395930fcfe05d0501c97571b777da197460",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_sat_2017_05_26_aoi.tif",
+          "size_bytes": 1644,
+          "sha256": "9518090e9c354dd362ce00b10a46dc21fd85cbdde8343c1c8f7ee8f2febbc447",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 46022,
+          "sha256": "1891129fc93b685cd60098172864225c7824c09c6c14f727c440ff82b3ed6aa1",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 23875,
+          "sha256": "99a949d5b4748c89be94ad5787ba2502a8066359f7c2c11a650a67de4d6d5e74",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 45257,
+          "sha256": "e9072614f9359016a70be1ad436b4b550eab92a97c67574634ef3f3fdb1ceaa0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 39936,
+          "sha256": "f47db069fa49c42765789b08c9f160dfbb3797691d264fd569a32f9f934ca17d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 43200,
+          "sha256": "b5f72c920f5e80423de9bab1a698ece0b30a43a4978286f087c18355a5692ea9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 23883,
+          "sha256": "d8879ef29221cb38d7ee841f319e5b1ea236dcd7e28ec0fb0f42863219df8540",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 44989,
+          "sha256": "cc135e53db1ca3a38ff78f98dc539bee1589a2997e6891285892a289a654b701",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 44141,
+          "sha256": "93ad3a79f868955b9b19af87510335331a5ff346b3ee649392c22a3525090724",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 45884,
+          "sha256": "1e1aae42aa68b23670a57f9c467f8ede70ef1bba410ba8e42ab8e7a421217af5",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 22982,
+          "sha256": "7fc1515d7502d81eb52c41307b4dd7700829b937029bced367fb7205fece155d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 45667,
+          "sha256": "8266628f179f8fb3a0799912e435ae1f43639cb17657ff9f8876a4938dc234e0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 36937,
+          "sha256": "5e3a6d9b8706da9940710b47026e37a9d93c710d5f94dad4611be8eb90f78f15",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 47582,
+          "sha256": "e93afd4d384c1ade94995cbd9034e08c7304cc77a8bf7201b63560a33c4c121c",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 23826,
+          "sha256": "6102190a31d9d09195cac055eff7dcdc4a7faf651c18f8db82cc8be084029f97",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 45161,
+          "sha256": "bdde41fa9e840299ae306f48fdf01d852f355b07f5c014fec1b775121f5d5ab3",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_bdod_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 45530,
+          "sha256": "cc7227116e793f1989c35c6e58ed8942295ea24b79c0150ea62558e026851906",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 57931,
+          "sha256": "a6c95019890701caeab5c7cf54f13e9c3a49967340110c453d23c295afb2ef10",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 88108,
+          "sha256": "65a4327054d4a760825934fc412e96f9be5405f487406ae89b73fb8e2e7cd4a9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 79346,
+          "sha256": "ef159a29e7e1c66cb5aa8563eb78f90fd2993c88cd01264b4e122f59233b053b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 56574,
+          "sha256": "dee994c16cb206bc77af6d1fd5c83610fe2740decd712b288b73fd678f9b4ed9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 72300,
+          "sha256": "f36a00561e8c2a687048a11c4a9cbf9b3ce88f97e53e38acdca016b8f66ef7d0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82945,
+          "sha256": "f7448e42b153cafcb0052ebe0f55e945276f4dbad5339050b34504c836b8d75d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 55485,
+          "sha256": "d97c5122e33a3cadab382ddbfe982f27f88d5fb2ef32ccd1ef856a273b07ca45",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 70479,
+          "sha256": "b3026120218dd811f98bc93a356ee3beef42cd3c86b463f18689cdcbdedb238e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 38292,
+          "sha256": "7eb4544fe4cebc205f84f0f219c7978a0d45b316b1aa0124eb99f94a66e449c6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 83890,
+          "sha256": "4ec06e7d7c975bfb5dc0148d2f63d1be7462f7c6c90ae9336423b524e5bbf8b6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 79386,
+          "sha256": "ff5b45cb6e795da70a7831494f06264a214e91d027b369f6b824e756cfdac9ab",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 39685,
+          "sha256": "5dbed1250664ee0b25817a6fa76e165f767436815ca100bd36f976bc27bd4fe5",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 70272,
+          "sha256": "294daafedf95bd777eab7b6029574ed15ac28200e1d4211cf0cc5e6c29f6a08e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_clay_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 38297,
+          "sha256": "86297de4f3316e0d151c40a08d4b95a2572062c8ac03dd8196658124d1314079",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 23028,
+          "sha256": "fe4b4e7ba7b7df0f2e7ceb9748f9763bd40da2f351da9c1b7f58cfb4d867be03",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 26152,
+          "sha256": "9953717c73db9e9cf17922e9f9c4dea144309cfdc3571a0b1b4761bbb2409b75",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 25226,
+          "sha256": "1787b7aadc51b247369939f988b41db05cf5301acefedd312b1f0fb0524fa14c",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 33606,
+          "sha256": "4ded1da9be6915bf1a02ecf7d7632b7b7560999189b2c7c8fe4d2ac94669a44e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 27210,
+          "sha256": "9fafe735dbf1dce2ba39d5d1ab7c8b697c9485fe086b35eb900af4aae47ac357",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 23362,
+          "sha256": "5905e766a8aedce39809d1e3e4b9320428a85df6719c0828251bba19ec8db693",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 27387,
+          "sha256": "be335e850e0d595a56527b9d7e907842cdcb9e89a7a38b183839e55f2ff093fe",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 34944,
+          "sha256": "3edfc7f9a171b68c35ed010a8d328ec199ccc7386bec1d39dc5cff4a3723ac34",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 15691,
+          "sha256": "da3cd1636de8a20788ef500f7852d584f4e79b2a5c529e2c2372a7d7fe94b52f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 27267,
+          "sha256": "c6fa9fe70a1ad0f4db48ace193dd2c29c914e645a9004ee50035f939d22962cd",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 25624,
+          "sha256": "97a3dd993ef265e7074dfc51a7973c0beb6ba4e55b4468b373df5affcecb86f4",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 32651,
+          "sha256": "9589a824c19c1229efd3bd8a52365b78c6a440a41f3b8c4f8a024f8b151e37aa",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 16871,
+          "sha256": "84992065073625f4d30de1d0a566442c9d710dbcfaa3968b116309682d4c361d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 26795,
+          "sha256": "129a925fb4107d3d837a330c21d3ffffdfc175c1b3b21821bfafd0574f76bcf8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 28019,
+          "sha256": "5b86d805384fdd75cd89ed43a723f462682865e906b50db26253ec0fe54c53be",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_phh2o_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 16216,
+          "sha256": "da1f079461c7f41e65b19f52eda9b5dd71748d8a98433459acc359cc869a34c7",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 77330,
+          "sha256": "3fd0c4d0aaf3bcd8908992bdff5ec3fa1b6ff5952e80e9b651bac702263ace92",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 57340,
+          "sha256": "9150f8a2aaa453d5368caac229ebec49214a8ec4f829fa8e1e232b72ed66653a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 79749,
+          "sha256": "f337885849d98a12a914888569e81927776a2cc69d640127872af293f8050df2",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 77490,
+          "sha256": "9bc28ba23ae653f7f93c91fb0e06bad587b01684f5f8a15614912be64e9a26d8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 82647,
+          "sha256": "c6edad25395ae90773b098e926b7c56ebe176101ca8a181a5ec855efa0d52eee",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 83627,
+          "sha256": "da08510514afe5a340ecea62d0cc3efdabf1e07df89108498d8dfb5d325a3fab",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 35519,
+          "sha256": "941c1ba20d243c6b71ac8d2a7a3ba1913a4a53317797586ace1013b1a0023848",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 76640,
+          "sha256": "9ebeee1d7995e71a6b6a7df0a262dc467fcd2e01331f6611ca4d6a3e3f73a294",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 80139,
+          "sha256": "91d56c5406c362f95a78e8dd1f48bde1a4933c6f356b9b796aec078c31fc0827",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85115,
+          "sha256": "6c864fd84734a6d53b4452df06d889750d9f7df6f472f239d15b015f76317ac0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 76936,
+          "sha256": "63cf36e36f3406b6b9e431d2a92c6025c7336ea9fa025b35d411383639b5d0da",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 35840,
+          "sha256": "9ac76a8c71afef34838cdf351b59842c4d4fb3e6296d8ed0b87b2546b542469d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_60-100cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 76341,
+          "sha256": "8ce7a7b1f7b46b0470bfb3910c6bfa85af23024ab9574640ae834d1c27950798",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 51882,
+          "sha256": "fd593dc691a5c6d68153e927b1adbcb6b42d40d5857e3b0c09fa67f4267bdfdf",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_sand_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 79764,
+          "sha256": "e46bc324d5a4d512b715351085abc0b22737af176dceacaa45b8f57dc08f9ad7",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 53329,
+          "sha256": "fbb43e7f4443feab5728bbc4773359753a8201cd7eabaec4e31f754c99de2733",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 84792,
+          "sha256": "37591afabcaeeece9833b0e3e01eea37c153b1d09b2812e576ed32cd2f5714f6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82822,
+          "sha256": "ee6761338ace0928b03e78764d9384a54589f16616aae286847e85ba715fe35b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 86125,
+          "sha256": "a552676f18638af6fd0216d97e73b14d785a7e810130a125e2253f8d68076c5f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 43303,
+          "sha256": "d0b63b50b181c5ad983ad009ecc432af0504a6f7233cd94a7b4ba30dc5f23d49",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82668,
+          "sha256": "0422a2de35973f250d5b0f750dcc10591998f0e6a709c60bf2de156568036013",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 46867,
+          "sha256": "95bb2dadc8de5be815a940ba9cea986f09e5e42c20e9a5bbeb87157d1844fcec",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 88026,
+          "sha256": "2e8e215d43076295c078a28f48a92353be1ed32d23cea5cb85f4eb805bb7b540",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85795,
+          "sha256": "8006f7e97cf6cb6d28a13552f0a8cf1becf47529cbe47cfee445e288128e5e9d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 45427,
+          "sha256": "3b95ba9fc0021cf378c1a91b6bfb7c7a9a15eb43e14e3fb4f10bd9808e129820",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82962,
+          "sha256": "bb657778dc4670ad531d9a1e31731bc7eebd4bf8dd7c79cb5c8662b5456d31f6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 88687,
+          "sha256": "7662f4ba2442263eb61f02ccaf4a6c5754644549bdceb770945271f183efbced",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85395,
+          "sha256": "9ac8b21bda6ebefb60acfbb967bce260bc03ae071968b39f1e0c41ebb9c96475",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 42598,
+          "sha256": "dfd1f7ea0a3ad9c4b1f1f3f1582003594b29bbabc46b18a2697fcec4e01db5c8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_60-100cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82296,
+          "sha256": "3544892d204e40601bdd8a3cc1e54262801f287c8d6b0615fa0dda9dfa115958",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 87262,
+          "sha256": "35ce30e848549bda6c8f90ad417409e24194af7c614161ef1fff137b95e20f95",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 86170,
+          "sha256": "1e5588d12cf1ec03c334f8bb2489ee910cb5501f3515009db58fa36b069c9dc6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_silt_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 45364,
+          "sha256": "8d1ddf652620d6fbf5d3bc0d6d775566a991d06774130211bfa66b4ee4d5f797",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 64126,
+          "sha256": "4e6472a5844cde35e4d3c98449bd99cd5ddbd61022fc9c2efa07e80d3d529559",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 90325,
+          "sha256": "ec4762054e2fd6b2eaa7ca49b46885b4e806b0c727040c9559bca10c9859bf72",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 74142,
+          "sha256": "486a82c3291cff45dd8f93ba2be79330db584c6bf68a32ab4769dde6c084f721",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 111411,
+          "sha256": "67ea22722c84a38d631a24481b10bb166407317171bb6cc88030e2a06fb9a964",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 76106,
+          "sha256": "25500b43ae357a921cf9dd121e28e9dba44966ea26f28e3e7e6eda77848ae9d3",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 94659,
+          "sha256": "f05ee6d28a59999f514ed263173facc0e24d84fed40bbc28eac7b7cc9d334ed8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 111065,
+          "sha256": "ccb9d966495dc0825bb2d8f022816a550fea2c5b9c9b8ef233a5f8d5c46ec14e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 40253,
+          "sha256": "956a218b9bfa13f6dda8324b6e7674bf141a48e6fbb9593fe767869ac848f16e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 100115,
+          "sha256": "fcbfb66dc3925d4d66b8bd0828520469644a3bf0384fbf38dcbb730fd8c5f466",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 88253,
+          "sha256": "2c51021e6a7a61e4a5425ad70151fbf8385bfb9f53c54fe5757cd4cd4daab930",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 89202,
+          "sha256": "b3632c50c9fe2aa1c0bb7dd8dcad6eb48684f04e79ed459664a59f21694142e9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 83573,
+          "sha256": "7040cb100d0ad8f49710b58030b6577d6e4697f5de120c7066acea378e03e31d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 67466,
+          "sha256": "f6c68d4289901ca68dbc76eeac8c9c982527be2cadb779771f56e9ae140b34f9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 82971,
+          "sha256": "6a099f0284b878fd336dbee0b0582a3c033bf10cc8a24a35bc05ff149396606b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_soc_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 105232,
+          "sha256": "78e1e73aa539b63cc7a18518de76e091bb71827a58b8c8f1b0aac2149ba4cb94",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/processed/worldcover_2021/worldcover_2021_v200_kalu_ganga_aoi_epsg4326.tif",
+          "size_bytes": 1937208,
+          "sha256": "d768c012858b7a761d960b2e4e1416ed807bd9dced4e3c0cd5978dadf0fc1ea9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/geology/pangaea_788537_extracted/glim_wgs84_0point5deg.txt.asc",
+          "size_bytes": 1235039,
+          "sha256": "2323b29b970f032f6630332ba2aa04d648ee1275f96935efb532bdbeadea3f3a",
+          "extension": ".asc"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 53368,
+          "sha256": "6803ed2e7b442b5ceb8c2bf7ca372eb8461e955f699b0940af30c0aacfdcab41",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 31652,
+          "sha256": "15170c44014a51cf76c3bdca498b0cfba27311a1f647a9d52832c13f94ef8bc9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 52631,
+          "sha256": "532d6eb681d4c3eb1c663c22d624880c492779903db0f1a39ee83f14ce6a36b8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 51555,
+          "sha256": "d696c2b806f4f2ade004b31e215fadf337470e49d3a8451d6d0f176c15d41590",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 52349,
+          "sha256": "2e28559d41767ab37226186a3a431906b4ba87e2f7676aa50e030c1bfed6e25d",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 31685,
+          "sha256": "b83776f50ca772b8a9afcce5ad9e7705374438529c5085dd5f6728fa14f228f5",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 52144,
+          "sha256": "63be5513ff2c33d35a51eba380011316562a2c7a251eddc1647e97818caaa486",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 53082,
+          "sha256": "960fb47ad429fa7c9fa7d15f14206be0236aa50ff1db0fa5380e79632d91d463",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 55788,
+          "sha256": "f59fa5dc198b9d1b9e8dc0355e8ae81306df5e8baff511b55f0e3e29a495c96f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 30868,
+          "sha256": "7c7511c160ef8b28ad801345396fd46bb22ba82dca9de85cad3001b0b8b3f1ac",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 52998,
+          "sha256": "d894e453bb9be622a0b89b1828c67c00583f9d1442d248ee8cdad59d3224575e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 47814,
+          "sha256": "4b066c7df1b7f4ad54211e24f5d8be1248a54d106829fc37bf8eeae610145e74",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 57849,
+          "sha256": "2b9d1a5753f849c1640a7811eedf3b9c901bc8314414a1e42db0c06e1da63c7c",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 31746,
+          "sha256": "1a6d61d200882e3a3187b1223fa0036d47798d63209afba690f3bffb3a65dd46",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 54269,
+          "sha256": "326afd123526a9e38f3b1c81496d68bcdfd94fb29b31692811b6b15a62bf148e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_bdod_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 55843,
+          "sha256": "9c7e6d0b76dcfd5faf369852864e47839783b9e3f8fd75c5e1d17edf61141db2",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 65609,
+          "sha256": "d10031536298acc0631cbe25670de3661d691b585fa8e45a8a6311fdbdc3f7e2",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 89681,
+          "sha256": "10dd820591472153bb0a592cbe5bd2c75f39d127d67c11d3f5946458567fd84c",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85947,
+          "sha256": "9ad4045a9efa21e621d6c46ccd8c2116ae21979bc92871b93977e8819deb367b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 63636,
+          "sha256": "af4d004ea8cb2b545085a675038ff17e875a355772657ae46e2f9580e7671665",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 80473,
+          "sha256": "f1901d14d74c085ec7ac7166e83ee9bd59a28e6f7d221d229564ae67b02993dd",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 85860,
+          "sha256": "d2ddd387e4caa3710b0a564f0256b953790d04135168e522ca6668f13b3e0d3e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 62908,
+          "sha256": "90d0c0ad5446c4097ad9a173107904213476c3e4ddb03d1839a83e24471aa261",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 78604,
+          "sha256": "f3dca930df23a4a241da9d85e7dbfbf3c19a225294e13860802393768ada1205",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 47596,
+          "sha256": "3c39fde1f98e85be045bf78b129a1f1fbf1411d1f5b6d435fc992378787f0bb2",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 85890,
+          "sha256": "c035cec45cb03010e74409f11aca847e28afc883a2ee73770bcb5dcd0b829f4b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 85874,
+          "sha256": "8c5f5ce2b63d1fbc5ced280605b0d468dc0102993226c26ba95377f66b03caac",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 48477,
+          "sha256": "33dbb99d960ee4e9b52602e86b139b86b1f6c4633020d9a54258b59d045e8e0e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 78432,
+          "sha256": "7a4765d4484595e6f837fb4e575e105c56c72439ed8f8c7ad265a06fe1584e57",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_clay_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 47772,
+          "sha256": "8a00af4cdec74268ef84e4d26d69b5db17f632ec5daba9af7fa5ef3db4736fb3",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 30639,
+          "sha256": "6481a1d7f3d6b7df45d6139309ab57d94b47d72b63e99551dd449f679c42e38b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 34150,
+          "sha256": "dd35e1fa56efbc0351b70521694ebafa6a71730e7d5602687a5beb152a55dae6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 33488,
+          "sha256": "7606fa52c87f204d2a3393d046e3a3b57847027e9c63a5125cfbb41aafe2d36a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 43995,
+          "sha256": "637f2873ac827e48564b161246a236a4a625750786a0543b5fd57c2dedfa28a4",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 35718,
+          "sha256": "e0df91fbfb7171af4d443c9f372aba09fda8f04a6a7edbcf1ed078c7b070c0d6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 31234,
+          "sha256": "339efe372203eba43e2d28de56eede8b7dd245f070a94232281191222a33ad0b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 36128,
+          "sha256": "5d14b8e3916ec357a739c49ada018d67084e56a01d652b56896d6f98835a86af",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 45183,
+          "sha256": "f1ac3e5fd9616a3202cdb1b5201ed507eaf96fca9fb07d76b4f37936b88160a0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 21930,
+          "sha256": "59feb5c11593d51bbc0fa35276e437ddb8d5c2327ea0a54c0eb9f3f4e2ee8857",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 35624,
+          "sha256": "c9b2d290eb840026dfee5dda786159628f806bbb625ae8ef5f77c8bf98673220",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 33662,
+          "sha256": "0b3c276c5c28290eac42f5e3fc4e2931c9ef60b3b6d036135442e9eab7b13f2f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 42839,
+          "sha256": "e318075fa9a330102be97451621ee6b597e0f7cc1647c6e8eee97093f13fd445",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 23649,
+          "sha256": "5515c212a107eb20e2c2a4821bee8db63a43093abc8743c3a1ce194c371e7d5b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 35443,
+          "sha256": "e7efe3c6caf2be28e3796f718d6b069c6fbca3c4b5ee658e4721bec5762f2b37",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 37073,
+          "sha256": "402618e94ec45cc25410ac1d1b5b6a94b1d419d24ebca7a3de711d877d63694e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_phh2o_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 22534,
+          "sha256": "3b793cb56ba38207fc63357eab3bc6613158b9650416d5b71fc9936c9d12e1fe",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_0-5cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 79924,
+          "sha256": "f70138b7ceb4598a8daad32d2e3939246b23f7d2870d0fdf94524b0e1b6877ff",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 66908,
+          "sha256": "323437ba0aadf98d4880885bb1e51b95e47dc5bbe6f2f370ae2e9ccf214f4869",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 87605,
+          "sha256": "a41e430fa13a5ac64f61ea4bb03878a7fc077cf89a33808b3f8834adccb25e30",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 78819,
+          "sha256": "a03c15f274d8c25249b2898170cc7e1cdc18066d7c0d722643cc29cdd6e0e9f6",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 83483,
+          "sha256": "a448772fd3d8062753b784c4538a7cae4607ac734c9c091368fb27b6261dcac3",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 90935,
+          "sha256": "266bc273ae7086e9492719b469cf1bbb7e483f74a8a66193127d482b2ee187a0",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 44409,
+          "sha256": "68a7864555147647f49bf965686c53caa0eccb6f32f2c631b31c01dc8753d324",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 79031,
+          "sha256": "76c8df768a3d08701389183b24d46c72e649284bd837839bf47e3d3b7cf71026",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 82210,
+          "sha256": "151dfd2d59ba4111aa07d987372533c9c0f4dbd29c46a7b8e6314f0f6f648018",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 94062,
+          "sha256": "a629837773970db4d78a48b2112116cdd6c780e285c93bf87cf238e553c25984",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 79339,
+          "sha256": "b558c5073ef71f445186762f9da699057d506492c5b90aec82d2984a6c3899d1",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 44724,
+          "sha256": "771182239877c5ba6884f5f0ca20b93e2038c59f18c89d5c4599a1fa3bc36aa8",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_60-100cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 78903,
+          "sha256": "35a7282f4a53d49c02adad8d87caa707e1f270e27d7a340d331a58f8b402e68a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 61092,
+          "sha256": "6f3361a3a3028ee1c20e36861fbe5a128a48d26bfc3ac4e81cf9c7ebff3e6ba4",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_sand_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 82184,
+          "sha256": "083e7372242daf11bd8e49bb63d6ba97c1601d148064d42623cdb933a2cf0d2b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 60980,
+          "sha256": "f311e71780fb1775c1738eef059d5b562f4bb21ab6d5906bab57a06fa4f2f9e5",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 91588,
+          "sha256": "fa1eb09ff2b7c4c013caf2fdaab078365d0ae319a5c4604499ab87c47470dfcf",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82433,
+          "sha256": "5aef261f62e59e6368dc04ca8cae744ae3a7e38e2c511c734709f2230ad9684b",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 92016,
+          "sha256": "904424ded59c913f18f38dcea4e34085bf9dcd5c5ad0fdc806d0c65e2fc61dcd",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 51744,
+          "sha256": "51faa16621dfeeb18a529f0da11b43a793333da9f72a53483047f99341dfc876",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82372,
+          "sha256": "69150222a88ade22e0c0ada5760ca99f3dcb21b5b2b905a4209255f04efc0dbe",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 55409,
+          "sha256": "6fe5e52879e6c784e5a0965dea5ede8c45cce60713669290810f6fddfe25eb17",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 87721,
+          "sha256": "76a52541d59da5b5a9ec735bb34a750e5bbbea2630f9ed55a89d5aee2882d91a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 91826,
+          "sha256": "a002ce128e7c9a7c8784af8df1cba55918129102cfab0b7f857dca5bd9e8108f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 53737,
+          "sha256": "af9da184498c09ab26a95ea2c134eb830d2c7fd74c55213074605e94853130f1",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82555,
+          "sha256": "c988f699e84875a35e25a2ee7ff12a997e591ce46a81eb828f0413a006eeb773",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 87990,
+          "sha256": "951393319da31e9d6f4132a4b3ac90ddbd76172b2830d453084bf7a766f97d33",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 91843,
+          "sha256": "ab13bb65093f15a994f390328e66a6cd8df1d9ef73f9a2d2bd859412d4f2912e",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 51199,
+          "sha256": "383cd4b93cbd1f38ee4afef6698fb78ac39b668234f61b1643118248cb0fcdcb",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 82288,
+          "sha256": "6fd0dadfd1d2d04d3abfa57ccbb39eda32ea383a52b1a4e1954afcc0277db948",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 87216,
+          "sha256": "6e94ab51f63dd2857e31c2897a15833b2392671188fba202b7d51ed0644b7403",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 92041,
+          "sha256": "eefdfc5b1a933f31047cb39b124d570d478328dfefbfffaeda5a0b99f69be3ac",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 53573,
+          "sha256": "2430edf511ac9adf6369a84b360c3fb02b9eaba235b1f1efcff54de5bcf54352",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 78001,
+          "sha256": "a1ed7139f693d1a46af315520261ac42e82d0da347b0cc43211ba8e2314b5646",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 100259,
+          "sha256": "7360569a5bc763ebfb3686788800e2ab34aab426fce04a5ccf1d4c3c53218851",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 79207,
+          "sha256": "3fc029d09bb1730a850e5e6f23eeefbb141caf3940b2268867c3a32c163bc69a",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_15-30cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 113030,
+          "sha256": "9109c12c83d6e44b14d322a26c01ed92637789b4d4b702fd9a9fa998e7e0aeca",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 85548,
+          "sha256": "f8c96f61e3be926c22e7c849daed600612beb4e26c7661343fe574b01de64c74",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 99135,
+          "sha256": "7cb708c924f1c172a331559c325fd314fe8ad1144b750b4df16e8b6e0178d137",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_30-60cm_mean_kalu_ganga_aoi.tif",
+          "size_bytes": 112496,
+          "sha256": "5cee85a3a0b5b32ebbf2d8f11bfaac7d01efb96390867b49bf20a8587ad6d3a1",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+          "size_bytes": 50915,
+          "sha256": "a38bea6fbf46ebdf94c357929e5394b5766db7217691c740cefb8ee1bf14a4e9",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 104940,
+          "sha256": "ea99439d204251b45d55fcdf0c30dee82a12d82c3c3740e90a12cfb94b848b2f",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 96664,
+          "sha256": "e4df46709083f5b180f5f8cd63e82ba213b0e5b7d998967dbcb861c820e645b4",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 113628,
+          "sha256": "19edecfc2c7792be7c64cc187a1c5ef21e421f9aef78d9e2f6dc3795dd96c958",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 89620,
+          "sha256": "3bb8f926aa6198800c5553597d7511c058bad0751d954f4f964fd43e919695bd",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+          "size_bytes": 77446,
+          "sha256": "41b721a118c7c3d1c3ed60e2459caf493f3aecf97177a2d25842d4e474255226",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+          "size_bytes": 106311,
+          "sha256": "1fc5d6782fb296c40094fd17efce464c60c89b8a73943018c7c36f69c57b7210",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/soilgrids/soilgrids_soc_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+          "size_bytes": 110601,
+          "sha256": "94f5cdaf704b13f6dc6e0ccdbce2e6d1ae567bdff6bbfd161e2a4fa39f4781ad",
+          "extension": ".tif"
+        },
+        {
+          "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+          "size_bytes": 34407738,
+          "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+          "extension": ".tif"
+        }
+      ],
+      "geojson_files": [
+        {
+          "path": "data/geo/boundaries/lka_admin0_simplified.geojson",
+          "size_bytes": 815045,
+          "sha256": "dec0bd428bafff1ca33cc607f3c2ee0ed50fd0e90a892423639d3a9e5cad2db4",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/geo/boundaries/lka_admin2_simplified.geojson",
+          "size_bytes": 237531,
+          "sha256": "2f86dac27878996e07cffbe929e931dd519cd82405f480ba3ce7b721f5e20973",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/geo/kalu_ganga_basin.geojson",
+          "size_bytes": 2954,
+          "sha256": "ca6e4f9ac7723102e4cfce36f24988788ecde2171348154a92159c2d94c42fbb",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/geo/rivers/kalu_ganga_hydrorivers_candidate.geojson",
+          "size_bytes": 488113,
+          "sha256": "ab6729e52c5ec715045f7fc19f4229c076a41feb9fed25da17531ce91ba28af2",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/geo/watersheds/kalu_ganga_hydrobasins_l08_candidate.geojson",
+          "size_bytes": 115441,
+          "sha256": "d71b5c0e466a45c16acf1c30ddffe35d6db964cad90610bad781cfaee4ca387b",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm2_ratnapura_kalutara_epsg32644.geojson",
+          "size_bytes": 794595,
+          "sha256": "ace6e2993ed79d50bad39c8c9fd4819ab25d8c6402f8c9e129b4999984b62706",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm2_ratnapura_kalutara_epsg4326.geojson",
+          "size_bytes": 1212666,
+          "sha256": "4d086802272659bf0c2800e23954ba45a23ee92ea1c2c06b30fd81016ad96ff7",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm3_kalu_ganga_dsds_epsg32644.geojson",
+          "size_bytes": 5069727,
+          "sha256": "e5ef5e2fbeed097de77cd44bff270faf9a967ad9840fd6889c4fa46eb1261a65",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm3_kalu_ganga_dsds_epsg4326.geojson",
+          "size_bytes": 7708351,
+          "sha256": "15081311d160ac11fea406546464ba41cd4d708632cced28abbc5da7803cd9e5",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/lka_adm4_ratnapura_kalutara_gnds_epsg4326.geojson",
+          "size_bytes": 34962612,
+          "sha256": "26fb3110632e8059679f33ee020cab1abc75ae6d44a6dbfbaaf1ec19259f1d29",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin0.geojson",
+          "size_bytes": 11818961,
+          "sha256": "ff0d1d055aab70159915f6b45a3c2ca20f56d4dabcdb75338ae3bfd762279bd3",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin1.geojson",
+          "size_bytes": 18283946,
+          "sha256": "56c74387ddd92a8b61d987a3d9461c46490dc4138cc84fa6e87fbcd16ffd26e2",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin2.geojson",
+          "size_bytes": 22237954,
+          "sha256": "3573803d55c6c751439e5819b8c7c21c72d28cd6fc32bdda9a52dc57ffeef639",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin3.geojson",
+          "size_bytes": 58506705,
+          "sha256": "ba7d0dc50965631b69ecdfb312213e84a4274b7c5a27c12703d26030318158ae",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin4.geojson",
+          "size_bytes": 312387872,
+          "sha256": "880c44198b682351325c95ed783f81aea3a54c24dda593b79d090776079d8148",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_adminlines.geojson",
+          "size_bytes": 44110419,
+          "sha256": "8b0d1742942b3555240cda04cd4316bd8059cfede483863e78bea3072a118099",
+          "extension": ".geojson"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_adminpoints.geojson",
+          "size_bytes": 17182887,
+          "sha256": "c20925608f8a0b512b909491b195dfc5deabfcf6054cdf573eb1fc0c6daa3fb4",
+          "extension": ".geojson"
+        }
+      ],
+      "csv_and_json_datasets": [
+        {
+          "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc.meta.json",
+          "size_bytes": 415,
+          "sha256": "11d838c741266730402295194c3853cce002ab4e2f20600607be3222db32abce",
+          "extension": ".json"
+        },
+        {
+          "path": "data/geo/dem/kalu_ganga_terrain_summary.json",
+          "size_bytes": 14160,
+          "sha256": "c15cd5dec73563b102381b31d25f3cac1c47b1996ada52667c78b8d13e85a010",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/administrative_boundaries/admin_boundaries_validation_summary.json",
+          "size_bytes": 22553,
+          "sha256": "29286987c299577e7a078d2af6714641fbb0b50ec9908fadb85596cb1a6548a5",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_daily_1981_2026_rnl_vs_sat_aoi.csv",
+          "size_bytes": 434833,
+          "sha256": "863fdaf96cd8be6a04c5a3cb6f5cc397a9edf42ebfd1b690ba9fe1822e7c4443",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_daily_rnl_vs_sat_aoi.csv",
+          "size_bytes": 234027,
+          "sha256": "bff183f1b28bdee8aae4adc5ea2f670a4f0d24ce504c6f98d0b583bb0ca77b45",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_historical_features_rnl.csv",
+          "size_bytes": 3368088,
+          "sha256": "4a9c789627cdaead607572c3c17da81aa395eaf79a8d06a2d283ce3fb2195024",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_historical_features_sat.csv",
+          "size_bytes": 2119493,
+          "sha256": "9f956da5dc9897a0360245958d87374cacde99e35862b350df9a2ab3c2ca8150",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_monthly_1981_2026_aoi.csv",
+          "size_bytes": 17053,
+          "sha256": "6127b84256654205a7afb46b35e15139be244133bdba4ed76c32cfd653f47907",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/chirps_v3/chirps_v3_validation_summary.json",
+          "size_bytes": 5241,
+          "sha256": "f158fa477b573bf75b44fb77dbe43274e61cd7f056750708991a95e623ad9f81",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_chirps_research_dataset.json",
+          "size_bytes": 2597059,
+          "sha256": "f780a60c403ad3f04f635d127a2460d8804396112d65d01393bcb18a9121e346",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_chirps_spatial_evidence.json",
+          "size_bytes": 3992767,
+          "sha256": "6bcb2ae3979efa33e68e5fc5285d7531de9dfd73cf6c3de4d9e5d96c3685a22d",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_event_grouping_research.json",
+          "size_bytes": 1096761,
+          "sha256": "1dc7f72e53e389145f70700c15908a0ff16d94515a9615dbe16710414dd1cb23",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_ratnapura_kalutara_hydro_events.csv",
+          "size_bytes": 440961,
+          "sha256": "871e03db6abc85508c77ee9a3d86123757c960339924c8482f6b646068a7891e",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_ratnapura_kalutara_hydro_events.json",
+          "size_bytes": 2672700,
+          "sha256": "230b414c3c84ee46910cbb8b47ec95a98fee7d6ed256c5e36f21c5dc7aaad280",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_spatial_verified_research_dataset.json",
+          "size_bytes": 5923725,
+          "sha256": "f3ce6957a872b788368cb59c1492ac5d11579a3f76c04968ef6674dfc031e5f8",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/desinventar_validation_summary.json",
+          "size_bytes": 7185,
+          "sha256": "9399222bf23db5b64d0b4301109417b861e51bc6efc0661cb4450ca92ab3e972",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/desinventar/historical_dataset_analysis_summary.json",
+          "size_bytes": 47143,
+          "sha256": "148cd8a9e06054137e4140eb7ddeeabcc36f08c01ce8204afec9b61c00d2a5ad",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/evaluation/baseline_evaluation_manifest.json",
+          "size_bytes": 25983,
+          "sha256": "85c1fc6d250ef91c8711b9aac54b217220ffba84832ad38f97ed30fcc701f908",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/evaluation/baseline_evaluation_manifest_v2.json",
+          "size_bytes": 28549,
+          "sha256": "c830458595f0536ec47860268833d1787b97b630197660ca5d6400986d9eca6c",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/evaluation/baseline_integrity_review.json",
+          "size_bytes": 2395,
+          "sha256": "8130471e3f957fe64abb265efb4e177af07e7a990d1b9cf5e0933baa1021a012",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/geology/geology_gsmb_glim_assessment.json",
+          "size_bytes": 6054,
+          "sha256": "76992982100acb3ff532408414103fb1cf800f222b224c83c62f95bbbd55136c",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_kalu_ganga_aoi_summary.csv",
+          "size_bytes": 9779,
+          "sha256": "64ebe91f99d8103e0b44d4c6135292de81d34d71c5bb9dec55ed58c5e4d815bb",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/soilgrids/soilgrids_validation_summary.json",
+          "size_bytes": 48853,
+          "sha256": "4f6825252be7e5aa9ba83b1d8aecd01730ebbc209cb93839c22edc5a4792f6fa",
+          "extension": ".json"
+        },
+        {
+          "path": "data/processed/worldcover_2021/worldcover_2021_kalu_ganga_aoi_class_stats.csv",
+          "size_bytes": 377,
+          "sha256": "aeddaacf3c687ef8590a4336cc6a05adbc4561a866bda725002c8f56680a2ebe",
+          "extension": ".csv"
+        },
+        {
+          "path": "data/processed/worldcover_2021/worldcover_2021_validation_summary.json",
+          "size_bytes": 1876,
+          "sha256": "a93dbd263096b4347f12065bc8b7fccc42abdd84cca110b3feccf931402c3e63",
+          "extension": ".json"
+        },
+        {
+          "path": "data/raw/desinventar/pilot/pilot_validation_summary.json",
+          "size_bytes": 1508,
+          "sha256": "fa32b1d5508c261a91736ecaacb6e9f58b22a1fe312cdb429dc320b77208b79f",
+          "extension": ".json"
+        },
+        {
+          "path": "data/raw/official_reference/meteo_content.json",
+          "size_bytes": 22705,
+          "sha256": "6defa83de3b4833ba0ea8ae5ce0a2caacccd6a9a330cb32f6fa5501d56e64939",
+          "extension": ".json"
+        },
+        {
+          "path": "data/reference/official_thresholds.json",
+          "size_bytes": 3995,
+          "sha256": "917afa066f96e373abcef18a3967df25c0e16dcf5fe4553a6f6a063ad20958ae",
+          "extension": ".json"
+        }
+      ],
+      "databases": [
+        {
+          "path": "data/weather.db",
+          "size_bytes": 430080,
+          "sha256": "98b537e2bc6635a07110479ae89e87746a78c66f3a4ea64b28b206855bb88d29",
+          "extension": ".db"
+        }
+      ],
+      "reference_files": [],
+      "other_files": []
+    }
+  },
+  "manifests": [
+    {
+      "path": "data/manifests/administrative-boundaries-manifest.json",
+      "size_bytes": 12186,
+      "sha256": "a69d97689b11ee24173a6a23dc86617e2808ac0125b1afea581747ed818cfbd0",
+      "dataset_id": "hdx-cod-ab-lka-admin-boundaries",
+      "dataset_title": "Sri Lanka Subnational Administrative Boundaries (ADM0-ADM4) - Survey Department via HDX COD-AB",
+      "publisher": "OCHA Field Information Services Section (originating from Survey Department of Sri Lanka)",
+      "license": "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)",
+      "files_listed": 8
+    },
+    {
+      "path": "data/manifests/chirps-v3-coverage-completion-manifest.json",
+      "size_bytes": 21127,
+      "sha256": "2754dfb09247e44eebf8fe02a7a5ec4f2c4b99824b7c6339b38745fb294aa035",
+      "dataset_id": "chirps-v3-0-daily-coverage-completion",
+      "dataset_title": "CHIRPS v3.0 Daily Final Coverage Completion (1981-2026 rnl & 1998-2026 sat AOI)",
+      "publisher": "UCSB Climate Hazards Center (original); WFP Open Data Source Cooperative S3 mirror (bit-identical COGs)",
+      "license": "Public domain / CC0-equivalent open scientific distribution by UCSB CHC",
+      "files_listed": 76
+    },
+    {
+      "path": "data/manifests/chirps-v3-manifest.json",
+      "size_bytes": 10486,
+      "sha256": "aa3b6bb2bcea94e1187394136a814c4a2d3192c8d8176d051db832a251e104b3",
+      "dataset_id": "chirps-v3-0-daily-final-and-monthly",
+      "dataset_title": "CHIRPS v3.0 Daily Final (`rnl` ERA5-disaggregated & `sat` IMERG-disaggregated) and Monthly AOI Extracts",
+      "publisher": "Climate Hazards Center (CHC), University of California Santa Barbara (UCSB)",
+      "license": "Public domain / CC0-equivalent open scientific distribution by UCSB CHC (with citation requested)",
+      "files_listed": 30
+    },
+    {
+      "path": "data/manifests/desinventar-manifest.json",
+      "size_bytes": 8888,
+      "sha256": "80911a0f12c7f583955d9f1541378d2e99ce9315874add0da66ab13e9dc21e7d",
+      "dataset_id": "desinventar-lka-ratnapura-kalutara",
+      "dataset_title": "DesInventar Sendai Historical Disaster Loss Inventory (Sri Lanka - Ratnapura & Kalutara Districts)",
+      "publisher": "UNDRR / LA RED (sourced from Disaster Management Centre Sri Lanka compilation)",
+      "license": "Open public disaster loss inventory (UNDRR / LA RED DesInventar; Sri Lanka DMC compilation)",
+      "files_listed": 12
+    },
+    {
+      "path": "data/manifests/geographic-coverage-registry.json",
+      "size_bytes": 7617,
+      "sha256": "9b5ee3a417e9699684720b58c121ecd278897bab529e97078f2b50fede8cf224",
+      "dataset_id": "climateguard-geographic-coverage-registry",
+      "dataset_title": "Sri Lanka National Flood & Landslide Research Prototype",
+      "publisher": null,
+      "license": null,
+      "files_listed": 0
+    },
+    {
+      "path": "data/manifests/geology-manifest.json",
+      "size_bytes": 4903,
+      "sha256": "f6c8e368900f50a847ba562fa99ee7ec067996b8831873e04e1a0fb7f37f7781",
+      "dataset_id": "sri-lanka-geology-gsmb-and-glim",
+      "dataset_title": "Sri Lanka Geological Context: GSMB Access Assessment & Global GLiM v1.0 (PANGAEA 788537)",
+      "publisher": "Geological Survey and Mines Bureau (GSMB) Sri Lanka (formal request); University of Hamburg / PANGAEA (GLiM v1.0)",
+      "license": "GSMB: restricted/commercial purchase; GLiM v1.0 PANGAEA 788537: CC BY 3.0",
+      "files_listed": 2
+    },
+    {
+      "path": "data/manifests/glofas-manifest.json",
+      "size_bytes": 4418,
+      "sha256": "b4e49da5d5d919a0e052b9063b5fcd202cd24024615a94bca5d20de2ca3bbbf7",
+      "dataset_id": "cems-glofas-historical-v4-v5",
+      "dataset_title": "Copernicus Emergency Management Service (CEMS) GloFAS Historical River Discharge Reanalysis",
+      "publisher": "ECMWF / Copernicus Emergency Management Service (EWDS - Early Warning Data Store)",
+      "license": "CEMS-FLOODS datasets licence (free registration + licence acceptance required in EWDS portal)",
+      "files_listed": 0
+    },
+    {
+      "path": "data/manifests/ground-truth-acquisition-register.json",
+      "size_bytes": 6543,
+      "sha256": "acb942938231eac9de9ee284fbca2cdd14c746fd3a689bcdc09faa80115f290f",
+      "dataset_id": null,
+      "dataset_title": null,
+      "publisher": null,
+      "license": null,
+      "files_listed": 0
+    },
+    {
+      "path": "data/manifests/imerg-v07-manifest.json",
+      "size_bytes": 4492,
+      "sha256": "17200513fcbe23d7ab3952b65210fbd7e2ec238162c8da688992cee414ae6155",
+      "dataset_id": "nasa-gpm-imerg-v07-daily-final",
+      "dataset_title": "NASA GPM IMERG Final Precipitation L3 1 day 0.1 degree x 0.1 degree V07 (GPM_3IMERGDF.07)",
+      "publisher": "NASA GES DISC (Goddard Earth Sciences Data and Information Services Center)",
+      "license": "NASA Earth Science Data Policy (free & open; NASA Earthdata Login required)",
+      "files_listed": 0
+    },
+    {
+      "path": "data/manifests/institutional-ground-truth-request-register.json",
+      "size_bytes": 7013,
+      "sha256": "bdb678df03943a84457927d76845b12e9b8a6a4a0fc136222f02868e5a010ba5",
+      "dataset_id": null,
+      "dataset_title": null,
+      "publisher": null,
+      "license": null,
+      "files_listed": 0
+    },
+    {
+      "path": "data/manifests/national-risk-map-acceptance-results.json",
+      "size_bytes": 2418,
+      "sha256": "25122e438ec0c04bb4509a5b851b58cbd4abf288b31ea81a5a5d16ef57efca7c",
+      "dataset_id": null,
+      "dataset_title": null,
+      "publisher": null,
+      "license": null,
+      "files_listed": 0
+    },
+    {
+      "path": "data/manifests/official-disaster-ref-manifest.json",
+      "size_bytes": 3584,
+      "sha256": "94e2ab9447774568e835d17f9c18cbbc9d57cd23e7311398783f5f142207dd4a",
+      "dataset_id": "sri-lanka-official-disaster-ref-dmc-nbro",
+      "dataset_title": "Sri Lanka Official Disaster & Landslide Reference Bulletins/Inventories (DMC & NBRO)",
+      "publisher": "Disaster Management Centre (DMC); National Building Research Organisation (NBRO / NBRI)",
+      "license": "Government of Sri Lanka public operational bulletins (historical inventory archives require institutional request to DMC/NBRO)",
+      "files_listed": 0
+    },
+    {
+      "path": "data/manifests/official-gauges-manifest.json",
+      "size_bytes": 4310,
+      "sha256": "42e4378eb033e8673fe3b7d52e2280fafeb20d8b21bacf771a5a9172407ee578",
+      "dataset_id": "sri-lanka-official-gauges-meteo-irrigation",
+      "dataset_title": "Sri Lanka Official Hydro-Meteorological Station Observations (Department of Meteorology & Department of Irrigation / HMIS)",
+      "publisher": "Department of Meteorology Sri Lanka; Hydrology & Disaster Management Division, Department of Irrigation Sri Lanka",
+      "license": "Government of Sri Lanka restricted/formal data request (subject to Department of Meteorology data charges / Irrigation RTI & academic MoU)",
+      "files_listed": 0
+    },
+    {
+      "path": "data/manifests/official_reference/institutional-reference-registry-manifest.json",
+      "size_bytes": 5039,
+      "sha256": "019e3e1ffaaddd5ae164b701e3cd577ad42cf0a7e6959b775b5666c992330abd",
+      "dataset_id": null,
+      "dataset_title": null,
+      "publisher": null,
+      "license": null,
+      "files_listed": 0
+    },
+    {
+      "path": "data/manifests/official_reference/official-reference-portal-samples-manifest.json",
+      "size_bytes": 2458,
+      "sha256": "aa8471a8a4b0a3a9b8fef552663142d70a2c765489ad8f6484c34484c56ec7ac",
+      "dataset_id": null,
+      "dataset_title": null,
+      "publisher": null,
+      "license": null,
+      "files_listed": 3
+    },
+    {
+      "path": "data/manifests/soilgrids-manifest.json",
+      "size_bytes": 28245,
+      "sha256": "0fbf6dc4152553bc9a5c024019b315bbcc4a130b4d67aa7f6341a996981e9c35",
+      "dataset_id": "isric-soilgrids-250m-v2-kalu-ganga",
+      "dataset_title": "ISRIC SoilGrids 250m v2.0 Predictive Soil Property Maps & Uncertainty Layers (Kalu Ganga AOI)",
+      "publisher": "ISRIC - World Soil Information",
+      "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+      "files_listed": 96
+    },
+    {
+      "path": "data/manifests/worldcover-2021-manifest.json",
+      "size_bytes": 4624,
+      "sha256": "285305bcff4a11f5bd4b2ab2dbc9478b20e7651e672cd65810ec6e9628c83bf9",
+      "dataset_id": "esa-worldcover-2021-v200-n06e078",
+      "dataset_title": "ESA WorldCover 10m 2021 v200 Land Cover Map (Tile N06E078 & Kalu Ganga AOI)",
+      "publisher": "European Space Agency (ESA) WorldCover Consortium",
+      "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+      "files_listed": 3
+    }
+  ],
+  "download_scripts": [
+    {
+      "path": "backend/scripts/acquire_admin_boundaries.py",
+      "size_bytes": 19229
+    },
+    {
+      "path": "backend/scripts/acquire_chirps_v3.py",
+      "size_bytes": 31711
+    },
+    {
+      "path": "backend/scripts/acquire_desinventar.py",
+      "size_bytes": 32454
+    },
+    {
+      "path": "backend/scripts/acquire_geology.py",
+      "size_bytes": 12841
+    },
+    {
+      "path": "backend/scripts/acquire_river_and_watershed_data.py",
+      "size_bytes": 2062
+    },
+    {
+      "path": "backend/scripts/acquire_soilgrids.py",
+      "size_bytes": 16559
+    },
+    {
+      "path": "backend/scripts/acquire_worldcover.py",
+      "size_bytes": 10135
+    },
+    {
+      "path": "backend/scripts/acquisition_utils.py",
+      "size_bytes": 21037
+    },
+    {
+      "path": "backend/scripts/complete_chirps_daily_coverage.py",
+      "size_bytes": 29064
+    },
+    {
+      "path": "backend/scripts/cross_validate_and_master_report.py",
+      "size_bytes": 29023
+    },
+    {
+      "path": "backend/scripts/document_auth_paused_datasets.py",
+      "size_bytes": 13952
+    },
+    {
+      "path": "backend/scripts/document_official_agencies.py",
+      "size_bytes": 14140
+    },
+    {
+      "path": "backend/scripts/fetch_osm_rivers.py",
+      "size_bytes": 3289
+    },
+    {
+      "path": "backend/scripts/gis_pure_utils.py",
+      "size_bytes": 17830
+    },
+    {
+      "path": "backend/scripts/inspect_hydrosheds_candidates.py",
+      "size_bytes": 5337
+    },
+    {
+      "path": "backend/scripts/inventory_existing_data.py",
+      "size_bytes": 17264
+    },
+    {
+      "path": "backend/scripts/prepare_hydrosheds_candidates.py",
+      "size_bytes": 6362
+    },
+    {
+      "path": "backend/scripts/prepare_kalu_ganga_dem.py",
+      "size_bytes": 3749
+    },
+    {
+      "path": "backend/scripts/probe_details.py",
+      "size_bytes": 6740
+    },
+    {
+      "path": "backend/scripts/probe_sources.py",
+      "size_bytes": 8176
+    },
+    {
+      "path": "backend/scripts/stage2_probe.py",
+      "size_bytes": 7414
+    }
+  ],
+  "weather_db": {
+    "exists": true,
+    "path": "data/weather.db",
+    "size_bytes": 430080,
+    "sha256": "98b537e2bc6635a07110479ae89e87746a78c66f3a4ea64b28b206855bb88d29",
+    "tables": {
+      "weather_observations": {
+        "row_count": 1080,
+        "columns": [
+          "id",
+          "station_id",
+          "latitude",
+          "longitude",
+          "observation_timestamp",
+          "collection_timestamp",
+          "precipitation_mm",
+          "rain_mm",
+          "soil_moisture_0_to_1cm",
+          "soil_moisture_1_to_3cm",
+          "soil_moisture_3_to_9cm",
+          "soil_moisture_9_to_27cm",
+          "temperature_2m_c",
+          "data_source",
+          "provenance",
+          "is_synthetic",
+          "validation_status",
+          "is_forecast"
+        ]
+      },
+      "sqlite_sequence": {
+        "row_count": 2,
+        "columns": [
+          "name",
+          "seq"
+        ]
+      },
+      "collection_runs": {
+        "row_count": 3,
+        "columns": [
+          "run_id",
+          "started_at",
+          "completed_at",
+          "trigger_type",
+          "stations_attempted",
+          "stations_succeeded",
+          "stations_failed",
+          "status",
+          "error_summary"
+        ]
+      },
+      "station_collection_logs": {
+        "row_count": 27,
+        "columns": [
+          "id",
+          "run_id",
+          "station_id",
+          "collected_at",
+          "status",
+          "records_stored",
+          "error_message"
+        ]
+      }
+    }
+  },
+  "logical_datasets": [
+    {
+      "dataset_id": "lka-adm-boundaries-hdx-cod-ab",
+      "name": "Sri Lanka Administrative Boundaries (ADM0-ADM4)",
+      "source": "Survey Department of Sri Lanka via OCHA HDX COD-AB (cod-ab-lka)",
+      "file_location": [
+        "data/raw/administrative_boundaries/lka_admin_boundaries.geojson.zip",
+        "data/raw/administrative_boundaries/lka_admin_boundaries.xlsx",
+        "data/raw/administrative_boundaries/geojson_extracted/lka_admin0.geojson",
+        "data/raw/administrative_boundaries/geojson_extracted/lka_admin1.geojson",
+        "data/raw/administrative_boundaries/geojson_extracted/lka_admin2.geojson",
+        "data/raw/administrative_boundaries/geojson_extracted/lka_admin3.geojson",
+        "data/raw/administrative_boundaries/geojson_extracted/lka_admin4.geojson",
+        "data/geo/boundaries/lka_admin0_simplified.geojson",
+        "data/geo/boundaries/lka_admin2_simplified.geojson"
+      ],
+      "original_spatial_coverage": "National Sri Lanka (1 ADM0, 9 ADM1, 25 ADM2, 339 ADM3, 14,043 ADM4)",
+      "temporal_coverage": "2022-08-16 to 2025-10-30 (v03 HDX release 2026-01-26)",
+      "crs": "EPSG:4326 (raw & simplified); EPSG:32644 (Kalu Ganga processed subsets)",
+      "spatial_resolution": "Vector polygons (full Survey Dept cadastral & simplified web copies)",
+      "data_format": "GeoJSON / ZIP / XLSX",
+      "ground_truth_classification": "OFFICIAL_MAP_REFERENCE",
+      "validation_status": "VERIFIED",
+      "licence": "CC BY-IGO",
+      "known_limitations": "Administrative divisions cross river-basin divides; not watershed boundaries.",
+      "total_size_bytes": 561137637,
+      "file_checks": [
+        {
+          "path": "data/raw/administrative_boundaries/lka_admin_boundaries.geojson.zip",
+          "size_bytes": 133318694,
+          "sha256": "ae6af39f1d440d3b775f0936ff97e5b61c12b99264cc84721cf64e1070a703c7"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/lka_admin_boundaries.xlsx",
+          "size_bytes": 3530929,
+          "sha256": "b47d718c6d6e8d67b93a9769a2dc9f0bd73afcfa250c379110aacc3e4b52c95f"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin0.geojson",
+          "size_bytes": 11818961,
+          "sha256": "ff0d1d055aab70159915f6b45a3c2ca20f56d4dabcdb75338ae3bfd762279bd3"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin1.geojson",
+          "size_bytes": 18283946,
+          "sha256": "56c74387ddd92a8b61d987a3d9461c46490dc4138cc84fa6e87fbcd16ffd26e2"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin2.geojson",
+          "size_bytes": 22237954,
+          "sha256": "3573803d55c6c751439e5819b8c7c21c72d28cd6fc32bdda9a52dc57ffeef639"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin3.geojson",
+          "size_bytes": 58506705,
+          "sha256": "ba7d0dc50965631b69ecdfb312213e84a4274b7c5a27c12703d26030318158ae"
+        },
+        {
+          "path": "data/raw/administrative_boundaries/geojson_extracted/lka_admin4.geojson",
+          "size_bytes": 312387872,
+          "sha256": "880c44198b682351325c95ed783f81aea3a54c24dda593b79d090776079d8148"
+        },
+        {
+          "path": "data/geo/boundaries/lka_admin0_simplified.geojson",
+          "size_bytes": 815045,
+          "sha256": "dec0bd428bafff1ca33cc607f3c2ee0ed50fd0e90a892423639d3a9e5cad2db4"
+        },
+        {
+          "path": "data/geo/boundaries/lka_admin2_simplified.geojson",
+          "size_bytes": 237531,
+          "sha256": "2f86dac27878996e07cffbe929e931dd519cd82405f480ba3ce7b721f5e20973"
+        }
+      ]
+    },
+    {
+      "dataset_id": "copernicus-dem-glo30-kalu-ganga",
+      "name": "Copernicus DEM GLO-30 (2 raw 1x1 deg tiles + Kalu Ganga clipped DEM)",
+      "source": "ESA / Airbus Copernicus DEM GLO-30 (AWS Open Data)",
+      "file_location": [
+        "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+        "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+        "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.tif",
+        "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc"
+      ],
+      "original_spatial_coverage": "Tiles N06E079 & N06E080 (6N-7N, 79E-81E); clipped to Kalu Ganga AOI (79.90E-80.70E, 6.40N-6.95N)",
+      "temporal_coverage": "Static (2011-2015 TanDEM-X mission epoch)",
+      "crs": "EPSG:4326 (horizontal), EGM2008 (vertical, meters)",
+      "spatial_resolution": "1 arc-second (~30.8 m)",
+      "data_format": "GeoTIFF (COG) / ESRI ASCII Grid",
+      "ground_truth_classification": "SATELLITE_ESTIMATED_DSM",
+      "validation_status": "VERIFIED_WITH_LIMITATIONS",
+      "licence": "Copernicus DEM Free and Open License",
+      "known_limitations": "Covers Kalu Ganga AOI & southern Sri Lanka tiles only; northern/eastern tiles not yet acquired.",
+      "total_size_bytes": 113553480,
+      "file_checks": [
+        {
+          "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+          "size_bytes": 2995555,
+          "sha256": "74c8e6a977714030250e9ad9fcd6e0945494a421fb60ebb34e59b37f7aa3de8b"
+        },
+        {
+          "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+          "size_bytes": 47653237,
+          "sha256": "bfa222f4daa21161409146061c752439eefdb3c6b16264799a25dae9f8f8655f"
+        },
+        {
+          "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.tif",
+          "size_bytes": 19879048,
+          "sha256": "bf084a3285bd5d6415911e1a60faff9395770b44505e7b37dcc548c475adb9ac"
+        },
+        {
+          "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc",
+          "size_bytes": 43025640,
+          "sha256": "17afdcbf5618a717b1377b3c21c4551bf6dd873987d13a97f2d1c269dd5ba44f"
+        }
+      ]
+    },
+    {
+      "dataset_id": "hydrosheds-asia-raw-and-kalu-ganga-candidate",
+      "name": "HydroSHEDS HydroRIVERS v1.0 & HydroBASINS v1.c L08 (Asia raw + Kalu Ganga candidate)",
+      "source": "WWF / HydroSHEDS (Lehner & Grill, 2013)",
+      "file_location": [
+        "data/geo/rivers/raw/HydroRIVERS_v10_as_shp.zip",
+        "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.shp",
+        "data/geo/watersheds/raw/hybas_as_lev08_v1c.zip",
+        "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.shp",
+        "data/geo/rivers/kalu_ganga_hydrorivers_candidate.geojson",
+        "data/geo/watersheds/kalu_ganga_hydrobasins_l08_candidate.geojson"
+      ],
+      "original_spatial_coverage": "Raw shapefiles cover Asia; processed GeoJSONs cover Kalu Ganga candidate only (MAIN_RIV=41407423, MAIN_BAS=4080049010)",
+      "temporal_coverage": "Static",
+      "crs": "EPSG:4326",
+      "spatial_resolution": "15 arc-seconds (~500 m)",
+      "data_format": "Shapefile (ZIP) / GeoJSON",
+      "ground_truth_classification": "CANDIDATE_HYDROLOGICAL_MODEL",
+      "validation_status": "CANDIDATE_UNVERIFIED",
+      "licence": "CC-BY 4.0 / HydroSHEDS Open License",
+      "known_limitations": "Derived from SRTM 15s; not an official Irrigation/Survey Dept river or basin dataset.",
+      "total_size_bytes": 416536940,
+      "file_checks": [
+        {
+          "path": "data/geo/rivers/raw/HydroRIVERS_v10_as_shp.zip",
+          "size_bytes": 90510995,
+          "sha256": "29780b0a75f90024f22e7e2029e5e3045f7325cda0528db65c5cc4c864b98525"
+        },
+        {
+          "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.shp",
+          "size_bytes": 207445068,
+          "sha256": "827e03a8e419b9578d5f246bcce1c93de1a0bd561a9f572fe84606c5d36d31fa"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c.zip",
+          "size_bytes": 34308015,
+          "sha256": "878c56bb4253a7c86273dbf5babb0b7093d344f8448d71163b88605860074c16"
+        },
+        {
+          "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.shp",
+          "size_bytes": 83669308,
+          "sha256": "eb54a8060e7220f3f54d2143a1f59d349d17f7bafc28f2d95bea94421e3acd16"
+        },
+        {
+          "path": "data/geo/rivers/kalu_ganga_hydrorivers_candidate.geojson",
+          "size_bytes": 488113,
+          "sha256": "ab6729e52c5ec715045f7fc19f4229c076a41feb9fed25da17531ce91ba28af2"
+        },
+        {
+          "path": "data/geo/watersheds/kalu_ganga_hydrobasins_l08_candidate.geojson",
+          "size_bytes": 115441,
+          "sha256": "d71b5c0e466a45c16acf1c30ddffe35d6db964cad90610bad781cfaee4ca387b"
+        }
+      ]
+    },
+    {
+      "dataset_id": "chirps-v3-kalu-ganga",
+      "name": "CHIRPS v3.0 Daily (RNL & SAT) and Monthly (Kalu Ganga AOI)",
+      "source": "UCSB Climate Hazards Center (CHC)",
+      "file_location": [
+        "data/raw/chirps_v3/daily_rnl_aoi/",
+        "data/raw/chirps_v3/daily_sat_aoi/",
+        "data/raw/chirps_v3/monthly_aoi/",
+        "data/processed/chirps_v3/"
+      ],
+      "original_spatial_coverage": "Kalu Ganga padded AOI (79.80E-80.80E, 6.30N-7.05N; 20x15 pixels)",
+      "temporal_coverage": "RNL: 1981-01-01 to 2026-10-31; SAT: 1998-01-01 to 2026-10-31; Monthly: 1981-01 to 2026-10",
+      "crs": "EPSG:4326",
+      "spatial_resolution": "0.05 deg (~5.5 km)",
+      "data_format": "NPZ / CSV / JSON",
+      "ground_truth_classification": "SATELLITE_AND_REANALYSIS_ESTIMATE",
+      "validation_status": "VERIFIED_WITH_LIMITATIONS",
+      "licence": "Public domain / CC0-equivalent",
+      "known_limitations": "Extracted for Kalu Ganga AOI only; pentadal disaggregation.",
+      "total_size_bytes": 34740491,
+      "file_checks": [
+        {
+          "dir": "data/raw/chirps_v3/daily_rnl_aoi/",
+          "file_count": 46,
+          "size_bytes": 17984652
+        },
+        {
+          "dir": "data/raw/chirps_v3/daily_sat_aoi/",
+          "file_count": 29,
+          "size_bytes": 9937826
+        },
+        {
+          "dir": "data/raw/chirps_v3/monthly_aoi/",
+          "file_count": 1,
+          "size_bytes": 635993
+        },
+        {
+          "dir": "data/processed/chirps_v3/",
+          "file_count": 8,
+          "size_bytes": 6182020
+        }
+      ]
+    },
+    {
+      "dataset_id": "worldcover-2021-n06e078-kalu-ganga",
+      "name": "ESA WorldCover 2021 v200 (Tile N06E078 + Kalu Ganga AOI)",
+      "source": "ESA WorldCover Consortium",
+      "file_location": [
+        "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+        "data/processed/worldcover_2021/worldcover_2021_v200_kalu_ganga_aoi_epsg4326.tif",
+        "data/processed/worldcover_2021/worldcover_2021_kalu_ganga_aoi_class_stats.csv"
+      ],
+      "original_spatial_coverage": "Tile N06E078 (6N-9N, 78E-81E); clipped to Kalu Ganga AOI (79.90E-80.70E, 6.40N-6.95N)",
+      "temporal_coverage": "2021 epoch",
+      "crs": "EPSG:4326",
+      "spatial_resolution": "10 m (0.000083333 deg)",
+      "data_format": "GeoTIFF (COG) / CSV",
+      "ground_truth_classification": "SATELLITE_DERIVED_LAND_COVER",
+      "validation_status": "VERIFIED_WITH_LIMITATIONS",
+      "licence": "CC BY 4.0",
+      "known_limitations": "Remaining Sri Lanka tiles (N03E078, N06E081, N09E078, N09E081) not yet acquired; conflates natural forest and tea/rubber.",
+      "total_size_bytes": 36345323,
+      "file_checks": [
+        {
+          "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+          "size_bytes": 34407738,
+          "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899"
+        },
+        {
+          "path": "data/processed/worldcover_2021/worldcover_2021_v200_kalu_ganga_aoi_epsg4326.tif",
+          "size_bytes": 1937208,
+          "sha256": "d768c012858b7a761d960b2e4e1416ed807bd9dced4e3c0cd5978dadf0fc1ea9"
+        },
+        {
+          "path": "data/processed/worldcover_2021/worldcover_2021_kalu_ganga_aoi_class_stats.csv",
+          "size_bytes": 377,
+          "sha256": "aeddaacf3c687ef8590a4336cc6a05adbc4561a866bda725002c8f56680a2ebe"
+        }
+      ]
+    },
+    {
+      "dataset_id": "soilgrids-v2-kalu-ganga",
+      "name": "ISRIC SoilGrids 250m v2.0 (Kalu Ganga AOI)",
+      "source": "ISRIC World Soil Information (WCS)",
+      "file_location": [
+        "data/raw/soilgrids/",
+        "data/processed/soilgrids/"
+      ],
+      "original_spatial_coverage": "Kalu Ganga AOI (79.90E-80.70E, 6.40N-6.95N; 244x356)",
+      "temporal_coverage": "Static global ML prediction",
+      "crs": "EPSG:4326",
+      "spatial_resolution": "~250 m (0.00225 deg)",
+      "data_format": "GeoTIFF / CSV",
+      "ground_truth_classification": "MODEL_PREDICTED_SOIL_PROPERTIES",
+      "validation_status": "VERIFIED_WITH_LIMITATIONS",
+      "licence": "CC BY 4.0",
+      "known_limitations": "94 of 129 WCS layers acquired (35 failed upstream); Kalu Ganga AOI only.",
+      "total_size_bytes": 11887338,
+      "file_checks": [
+        {
+          "dir": "data/raw/soilgrids/",
+          "file_count": 94,
+          "size_bytes": 6245649
+        },
+        {
+          "dir": "data/processed/soilgrids/",
+          "file_count": 96,
+          "size_bytes": 5641689
+        }
+      ]
+    },
+    {
+      "dataset_id": "desinventar-ratnapura-kalutara",
+      "name": "UNDRR DesInventar Hydro-Meteorological Events (Ratnapura & Kalutara)",
+      "source": "UNDRR DesInventar Sendai (countrycode=lka) / DMC Sri Lanka",
+      "file_location": [
+        "data/raw/desinventar/",
+        "data/processed/desinventar/"
+      ],
+      "original_spatial_coverage": "Ratnapura & Kalutara Districts (2 of 25 districts)",
+      "temporal_coverage": "1974-10-01 to 2019-12-31 (2,300 rows)",
+      "crs": "Admin DSD + optional EPSG:4326",
+      "spatial_resolution": "DSD (ADM3) / sparse point coords",
+      "data_format": "XLS (BIFF8) / CSV / JSON",
+      "ground_truth_classification": "HISTORICAL_IMPACT_ARCHIVE_NOT_CALIBRATED",
+      "validation_status": "VERIFIED_WITH_LIMITATIONS",
+      "licence": "Open public disaster loss inventory (UNDRR / DMC)",
+      "known_limitations": "Only 2 of 25 districts acquired; 2020-2026 missing; 99.43% ungeocoded.",
+      "total_size_bytes": 17696975,
+      "file_checks": [
+        {
+          "dir": "data/raw/desinventar/",
+          "file_count": 13,
+          "size_bytes": 918674
+        },
+        {
+          "dir": "data/processed/desinventar/",
+          "file_count": 8,
+          "size_bytes": 16778301
+        }
+      ]
+    },
+    {
+      "dataset_id": "geology-pangaea-788537",
+      "name": "Sri Lanka Geological Reference (PANGAEA 788537)",
+      "source": "PANGAEA / Dissanayake & Chandrajith",
+      "file_location": [
+        "data/raw/geology/",
+        "data/processed/geology/"
+      ],
+      "original_spatial_coverage": "Sri Lanka lithotectonic point/attribute sample",
+      "temporal_coverage": "Static",
+      "crs": "EPSG:4326",
+      "spatial_resolution": "Point samples",
+      "data_format": "TAB / ZIP / JSON",
+      "ground_truth_classification": "LITERATURE_REFERENCE",
+      "validation_status": "VERIFIED_WITH_LIMITATIONS",
+      "licence": "CC-BY / PANGAEA Open",
+      "known_limitations": "Not a full GSMB 1:100,000 geological polygon map.",
+      "total_size_bytes": 1280215,
+      "file_checks": [
+        {
+          "dir": "data/raw/geology/",
+          "file_count": 3,
+          "size_bytes": 1274161
+        },
+        {
+          "dir": "data/processed/geology/",
+          "file_count": 1,
+          "size_bytes": 6054
+        }
+      ]
+    },
+    {
+      "dataset_id": "open-meteo-weather-db",
+      "name": "Local Open-Meteo SQLite Weather Cache",
+      "source": "Open-Meteo API",
+      "file_location": [
+        "data/weather.db"
+      ],
+      "original_spatial_coverage": "Kalu Ganga 4 reference stations",
+      "temporal_coverage": "Stale at 2026-11-26",
+      "crs": "EPSG:4326",
+      "spatial_resolution": "~9-11 km NWP grid",
+      "data_format": "SQLite",
+      "ground_truth_classification": "MODELLED_NWP_NOT_GROUND_TRUTH",
+      "validation_status": "VERIFIED_WITH_LIMITATIONS",
+      "licence": "CC BY 4.0",
+      "known_limitations": "Covers 4 Kalu Ganga stations only; stale.",
+      "total_size_bytes": 430080,
+      "file_checks": [
+        {
+          "path": "data/weather.db",
+          "size_bytes": 430080,
+          "sha256": "98b537e2bc6635a07110479ae89e87746a78c66f3a4ea64b28b206855bb88d29"
+        }
+      ]
+    }
+  ]
+}

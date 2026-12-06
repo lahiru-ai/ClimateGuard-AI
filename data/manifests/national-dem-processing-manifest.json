@@ -1,0 +1,132 @@
+{
+  "manifest_id": "climateguard-national-dem-processing",
+  "generated_at_utc": "2026-12-06T05:07:37.229026+00:00",
+  "source_tiles_count": 12,
+  "source_tiles": {
+    "Copernicus_DSM_COG_10_N05_00_E080_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N05_00_E080_00_DEM.tif",
+      "size_bytes": 1213814,
+      "sha256": "4f8276c4efe55a684b298e4892704d3a0a05d10035fc57851752aed7e660dbbb"
+    },
+    "Copernicus_DSM_COG_10_N06_00_E079_00_DEM": {
+      "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+      "size_bytes": 2995555,
+      "sha256": "74c8e6a977714030250e9ad9fcd6e0945494a421fb60ebb34e59b37f7aa3de8b"
+    },
+    "Copernicus_DSM_COG_10_N06_00_E080_00_DEM": {
+      "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+      "size_bytes": 47653237,
+      "sha256": "bfa222f4daa21161409146061c752439eefdb3c6b16264799a25dae9f8f8655f"
+    },
+    "Copernicus_DSM_COG_10_N06_00_E081_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N06_00_E081_00_DEM.pc.tif",
+      "size_bytes": 27972083,
+      "sha256": "2392d0a7741db9817f13997c487f62c6b2682997eeca29df3ab8b40c2af05119"
+    },
+    "Copernicus_DSM_COG_10_N07_00_E079_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N07_00_E079_00_DEM.pc.tif",
+      "size_bytes": 10303568,
+      "sha256": "cafc8ab8fc0a8e78e6e0d302d9cda529ffda04f83b02d2bacad1832061de71ec"
+    },
+    "Copernicus_DSM_COG_10_N07_00_E080_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N07_00_E080_00_DEM.pc.tif",
+      "size_bytes": 48214034,
+      "sha256": "3a3a3660c8e3610e3ee4c0f08e9228019523469ec0a59bbd1a30c9e0c4cb97c5"
+    },
+    "Copernicus_DSM_COG_10_N07_00_E081_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N07_00_E081_00_DEM.pc.tif",
+      "size_bytes": 36719130,
+      "sha256": "82d8b6a7a8795b991fa91ca7279e24610afa8c773ebf6d1c7ca20e09578c5b96"
+    },
+    "Copernicus_DSM_COG_10_N08_00_E079_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N08_00_E079_00_DEM.pc.tif",
+      "size_bytes": 7163233,
+      "sha256": "b604679f24df54d2ac69617152eee1938f6ce9e7454b26e0b856c49653958cd2"
+    },
+    "Copernicus_DSM_COG_10_N08_00_E080_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N08_00_E080_00_DEM.pc.tif",
+      "size_bytes": 47178603,
+      "sha256": "1309abc1a4ed6295974c584280e2dc7dfbf78e414bbdeff7e4b04f73803270eb"
+    },
+    "Copernicus_DSM_COG_10_N08_00_E081_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N08_00_E081_00_DEM.pc.tif",
+      "size_bytes": 13937931,
+      "sha256": "57adff3068a794878300e04b2b62af2530f3215b1875812ab7082aa3fed9c8b1"
+    },
+    "Copernicus_DSM_COG_10_N09_00_E079_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N09_00_E079_00_DEM.pc.tif",
+      "size_bytes": 4582827,
+      "sha256": "1531a6b3c891ecd5ca1ccfbc7ebaeda20eb2d281200c762588fa817ac938551f"
+    },
+    "Copernicus_DSM_COG_10_N09_00_E080_00_DEM": {
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N09_00_E080_00_DEM.pc.tif",
+      "size_bytes": 22354499,
+      "sha256": "e727e9f730ebd5a2033d012f354a8c683b600ccbe9be4bd60f55c11247d20722"
+    }
+  },
+  "processing_method": {
+    "runtime": "Python 3.14.7",
+    "windowed_reader": "_read_tiff_window_manual (1024-row bands)",
+    "adm0_clipping": "Pixel-centre inclusion against lka_admin0.geojson",
+    "slope_aspect_method": "Horn 3x3 finite difference with row-exact WGS84 ellipsoidal dx(phi), dy(phi) and 1-row band halos; 3x3 valid neighbor requirement",
+    "temp_uncompressed_rasters_created": 0
+  },
+  "performance": {
+    "elapsed_seconds": 59.16,
+    "peak_rss_mb": 0.0
+  },
+  "outputs": {
+    "dsm_tif": {
+      "path": "data/processed/national/dem/sri_lanka_copernicus_glo30_dsm.tif",
+      "size_bytes": 240355753,
+      "sha256": "fea6fa89351f1e5a0b14e77ade4858c14b3c5a2542ad0418b81ab164669aebf7",
+      "shape": [
+        14580,
+        9000
+      ],
+      "dtype": "float32",
+      "crs": "EPSG:4326",
+      "vertical_datum": "EGM2008 (meters)",
+      "nodata": -9999.0
+    },
+    "slope_tif": {
+      "path": "data/processed/national/dem/sri_lanka_slope_degrees.tif",
+      "size_bytes": 247765922,
+      "sha256": "ddec5890ea2e4499e6fe5be14ed32bb2e66cf1cba359ace9055e9437b7744ec6",
+      "units": "degrees"
+    },
+    "aspect_tif": {
+      "path": "data/processed/national/dem/sri_lanka_aspect_degrees.tif",
+      "size_bytes": 245747428,
+      "sha256": "b33afcf1adae85eb092dfacc7ba69d450dcef79cbcd4b6844c4c3ce8360c178a",
+      "units": "degrees clockwise from North (-1.0 = flat)"
+    }
+  },
+  "dem_stats": {
+    "adm0_land_pixels": 70193121,
+    "valid_pixels_inside_adm0": 70193121,
+    "nodata_inside_adm0": 0,
+    "nodata_outside_adm0": 61026879,
+    "min_m": -21.441,
+    "max_m": 2523.122,
+    "mean_m": 174.529
+  },
+  "terrain_stats": {
+    "slope_valid_pixels": 70075389,
+    "slope_min_deg": 0.0,
+    "slope_max_deg": 74.37,
+    "aspect_valid_pixels": 70075389,
+    "aspect_flat_pixels": 1295227,
+    "slope_mean_deg": 6.151
+  },
+  "independent_qa": {
+    "passed": true,
+    "checks": [
+      "Dimensions [14580, 9000], CRS EPSG:4326, float32, NoData=-9999.0, tiled 1024x1024 ADOBE_DEFLATE verified for DSM, slope, and aspect",
+      "Output SHA-256 checksums verified for all 3 GeoTIFFs",
+      "Source-to-mosaic pixel-for-pixel agreement verified across all 12 source tiles",
+      "Ocean corners verified 100% NoData=-9999.0",
+      "Slope (0.0 to 74.37 deg, mean 6.151 deg) and Aspect (-1.0 or [0, 360)) verified across 70,075,389 valid pixels"
+    ]
+  }
+}

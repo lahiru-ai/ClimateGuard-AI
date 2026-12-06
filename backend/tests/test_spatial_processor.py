@@ -204,6 +204,75 @@ class TestSpatialTerrainProcessor(unittest.TestCase):
         expected_twi = math.log(300.0 / 0.5)
         self.assertAlmostEqual(float(twi.data[2, 2]), expected_twi, places=3)
 
+    def test_d8_flow_accumulation_converging_outlets_nodata_and_no_tolist(self):
+        """Verify D8 flow accumulation on converging, multi-outlet, NoData, and disconnected DEMs without .tolist()."""
+        import inspect
+
+        # 1. Converging V-valley draining to bottom-center outlet (25 cells total)
+        v_arr = np.array([
+            [10, 9, 8, 9, 10],
+            [9,  8, 7, 8,  9],
+            [8,  7, 6, 7,  8],
+            [7,  6, 5, 6,  7],
+            [6,  5, 4, 5,  6],
+        ], dtype=np.float32)
+        meta_5 = RasterMetadata("EPSG:32644", 5, 5, 30.0, 30.0, 0.0, 150.0, -9999.0, is_synthetic=True)
+        fa_v = self.processor.calculate_flow_accumulation(RasterDataset(v_arr, meta_5))
+        self.assertEqual(fa_v.data.dtype, np.float32)
+        self.assertEqual(fa_v.data.shape, (5, 5))
+        self.assertEqual(float(fa_v.data[4, 2]), 25.0)
+
+        # 2. Disconnected regions separated by NoData column
+        disc_arr = np.array([
+            [10, 9, np.nan, 20, 19],
+            [ 8, 7, np.nan, 18, 17],
+        ], dtype=np.float32)
+        meta_disc = RasterMetadata("EPSG:32644", 5, 2, 30.0, 30.0, 0.0, 60.0, -9999.0, is_synthetic=True)
+        fa_disc = self.processor.calculate_flow_accumulation(RasterDataset(disc_arr, meta_disc))
+        self.assertTrue(np.all(np.isnan(fa_disc.data[:, 2])))
+        self.assertEqual(float(fa_disc.data[1, 1]), 4.0)
+        self.assertEqual(float(fa_disc.data[1, 4]), 4.0)
+
+        # 3. Ensure .tolist() is not used in calculate_flow_accumulation
+        src = inspect.getsource(self.processor.calculate_flow_accumulation)
+        self.assertNotIn(".tolist(", src)
+
+    def test_ascii_grid_loader_streaming_validation_and_edge_cases(self):
+        """Verify streaming ASCII loader handles negative values, NoData, and rejects malformed files."""
+        import inspect
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tdir = Path(tmpdir)
+            valid_p = tdir / "valid.asc"
+            valid_p.write_text(
+                "ncols 3\nnrows 2\nxllcorner 79.9\nyllcorner 6.4\ncellsize 0.01\nnodata_value -9999\n"
+                "-5.5 -9999 12.25\n0.0 100.5 -1.25\n",
+                encoding="utf-8",
+            )
+            ds = self.processor.load_dem(valid_p, crs_override="EPSG:4326")
+            self.assertEqual(ds.data.shape, (2, 3))
+            self.assertEqual(ds.data.dtype, np.float32)
+            self.assertTrue(np.isnan(ds.data[0, 1]))
+            self.assertAlmostEqual(float(ds.data[0, 0]), -5.5, places=4)
+            self.assertAlmostEqual(float(ds.data[1, 2]), -1.25, places=4)
+
+            bad_cases = [
+                "ncols 2\nnrows 2\n1 2\n",
+                "ncols 2\nnrows 2\ncellsize 10\n1 2\n3 4\n",
+                "ncols 3\nnrows 2\nxllcorner 0\nyllcorner 0\ncellsize 1\nnodata_value -9999\n1 2 3\n4 5\n",
+                "ncols 2\nnrows 2\nxllcorner 0\nyllcorner 0\ncellsize 1\nnodata_value -9999\n1 2\n3 4 5\n",
+                "ncols 2\nnrows 2\nxllcorner 0\nyllcorner 0\ncellsize 1\nnodata_value -9999\n1 2\n",
+                "ncols 2\nnrows 2\nxllcorner 0\nyllcorner 0\ncellsize 1\nnodata_value -9999\n1 abc\n3 4\n",
+            ]
+            for i, content in enumerate(bad_cases):
+                bp = tdir / f"bad_{i}.asc"
+                bp.write_text(content, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    self.processor.load_dem(bp, crs_override="EPSG:4326")
+
+        src_load = inspect.getsource(self.processor._load_ascii_grid)
+        self.assertIn("np.fromstring", src_load)
+
 
 if __name__ == "__main__":
     unittest.main()

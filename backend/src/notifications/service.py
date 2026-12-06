@@ -7,6 +7,7 @@ from channel delivery, enforces idempotency keys, and isolates per-user state.
 from datetime import datetime
 import hashlib
 import json
+import os
 import uuid
 from typing import Any, Dict, List, Optional
 
@@ -25,6 +26,11 @@ from backend.src.notifications.models import (
     NotificationSubscription,
     UserNotificationPreferences,
 )
+from backend.src.notifications.repository import (
+    NotificationRepository,
+    PostgresNotificationRepository,
+    SQLiteNotificationRepository,
+)
 from backend.src.services.warning_service import (
     OfficialWarningRecord,
     OfficialWarningStatus,
@@ -41,12 +47,19 @@ class NotificationService:
     VALID_CHANNELS = {c.value for c in NotificationChannel}
     VALID_LANGUAGES = {"en", "si", "ta"}
 
-    def __init__(self, adapters: Optional[Dict[str, DeliveryAdapter]] = None):
-        self._preferences: Dict[str, UserNotificationPreferences] = {}
-        self._subscriptions: Dict[str, List[NotificationSubscription]] = {}
-        self._notifications: Dict[str, List[NotificationEvent]] = {}
-        self._seen_idempotency_keys: set[str] = set()
-        self._last_material_hash: Dict[str, str] = {}  # (user_id:warning_id) -> material_hash
+    def __init__(
+        self,
+        adapters: Optional[Dict[str, DeliveryAdapter]] = None,
+        repository: Optional[NotificationRepository] = None,
+    ):
+        if repository is not None:
+            self.repository = repository
+        else:
+            db_url = os.getenv("DATABASE_URL", "").strip()
+            if db_url.startswith(("postgres://", "postgresql://")):
+                self.repository = PostgresNotificationRepository(db_url)
+            else:
+                self.repository = SQLiteNotificationRepository()
 
         self._adapters: Dict[str, DeliveryAdapter] = adapters or {
             NotificationChannel.IN_APP.value: InAppDeliveryAdapter(),
@@ -58,12 +71,14 @@ class NotificationService:
     # --- Preferences ---
 
     def get_preferences(self, user_id: str) -> UserNotificationPreferences:
-        if user_id not in self._preferences:
-            self._preferences[user_id] = UserNotificationPreferences(
-                user_id=user_id,
-                updated_at=datetime.now(COLOMBO_TZ).isoformat(),
-            )
-        return self._preferences[user_id]
+        existing = self.repository.get_preferences(user_id)
+        if existing is not None:
+            return existing
+        default_prefs = UserNotificationPreferences(
+            user_id=user_id,
+            updated_at=datetime.now(COLOMBO_TZ).isoformat(),
+        )
+        return self.repository.upsert_preferences(default_prefs)
 
     def update_preferences(
         self,
@@ -99,8 +114,7 @@ class NotificationService:
             explicit_external_opt_in=explicit_external_opt_in,
             updated_at=datetime.now(COLOMBO_TZ).isoformat(),
         )
-        self._preferences[user_id] = prefs
-        return prefs
+        return self.repository.upsert_preferences(prefs)
 
     # --- Subscriptions ---
 
@@ -129,19 +143,13 @@ class NotificationService:
             active=True,
             created_at=datetime.now(COLOMBO_TZ).isoformat(),
         )
-        self._subscriptions.setdefault(user_id, []).append(sub)
-        return sub
+        return self.repository.create_subscription(sub)
 
     def list_subscriptions(self, user_id: str) -> List[NotificationSubscription]:
-        return list(self._subscriptions.get(user_id, []))
+        return self.repository.list_subscriptions(user_id)
 
     def delete_subscription(self, user_id: str, subscription_id: str) -> bool:
-        subs = self._subscriptions.get(user_id, [])
-        for idx, sub in enumerate(subs):
-            if sub.subscription_id == subscription_id:
-                subs.pop(idx)
-                return True
-        return False
+        return self.repository.delete_subscription(user_id, subscription_id)
 
     # --- Generation & Delivery ---
 
@@ -203,9 +211,8 @@ class NotificationService:
             ):
                 return None
 
-        user_warn_key = f"{user_id}:{warning.warning_id}"
         mat_hash = self._compute_material_hash(warning)
-        prev_hash = self._last_material_hash.get(user_warn_key)
+        prev_hash = self.repository.get_last_material_hash(user_id, warning.warning_id)
 
         if prev_hash == mat_hash:
             # Duplicate / unchanged source event
@@ -216,7 +223,7 @@ class NotificationService:
 
         idem_raw = f"{user_id}:{warning.warning_id}:{category}:{mat_hash}"
         idem_key = hashlib.sha256(idem_raw.encode("utf-8")).hexdigest()
-        if idem_key in self._seen_idempotency_keys:
+        if self.repository.has_idempotency_key(idem_key):
             return None
 
         affected = (
@@ -257,10 +264,7 @@ class NotificationService:
                 rec = adapter.deliver(event, prefs)
                 event.delivery_records.append(rec)
 
-        self._seen_idempotency_keys.add(idem_key)
-        self._last_material_hash[user_warn_key] = mat_hash
-        self._notifications.setdefault(user_id, []).insert(0, event)
-        return event
+        return self.repository.save_event_and_state(event)
 
     # --- Inbox Queries ---
 
@@ -270,27 +274,24 @@ class NotificationService:
         unread_only: bool = False,
         category: Optional[str] = None,
         hazard_type: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: int = 0,
     ) -> List[NotificationEvent]:
-        items = self._notifications.get(user_id, [])
-        out: List[NotificationEvent] = []
-        for n in items:
-            if unread_only and n.read:
-                continue
-            if category and n.category != category:
-                continue
-            if hazard_type and n.hazard_type != hazard_type:
-                continue
-            out.append(n)
-        return out
+        return self.repository.list_notifications(
+            user_id=user_id,
+            unread_only=unread_only,
+            category=category,
+            hazard_type=hazard_type,
+            limit=limit,
+            offset=offset,
+        )
 
     def get_unread_count(self, user_id: str) -> int:
-        return sum(1 for n in self._notifications.get(user_id, []) if not n.read)
+        return self.repository.get_unread_count(user_id)
 
     def mark_as_read(self, user_id: str, notification_id: str) -> Optional[NotificationEvent]:
-        for n in self._notifications.get(user_id, []):
-            if n.notification_id == notification_id:
-                if not n.read:
-                    n.read = True
-                    n.read_at = datetime.now(COLOMBO_TZ).isoformat()
-                return n
-        return None
+        return self.repository.mark_as_read(
+            user_id=user_id,
+            notification_id=notification_id,
+            read_at=datetime.now(COLOMBO_TZ).isoformat(),
+        )

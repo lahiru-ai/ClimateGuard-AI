@@ -1,0 +1,719 @@
+{
+  "manifest_version": "2.0",
+  "baseline_v1_link": {
+    "v1_manifest_path": "data/processed/evaluation/baseline_evaluation_manifest.json",
+    "v1_manifest_sha256": "85c1fc6d250ef91c8711b9aac54b217220ffba84832ad38f97ed30fcc701f908",
+    "reproduces_v1_baseline_outputs": true
+  },
+  "execution_provenance": {
+    "generation_timestamp": "2026-12-05T19:12:52.214658+05:30",
+    "reference_assessment_timestamp": "2026-11-26T22:30:00+05:30",
+    "evaluation_script_path": "backend/src/models/baseline_evaluation.py",
+    "evaluation_script_sha256": "069848d9c031e1e511e8d5cb24dc0184ff7698efa5db6ded11c1c9911bbf3177",
+    "application_name": "ClimateGuard AI Research API",
+    "application_version": "0.7.0-prototype",
+    "python_version": "3.14.7",
+    "dependency_versions": {
+      "numpy": "2.5.3",
+      "pydantic": "2.14.4",
+      "fastapi": "0.165.0",
+      "sqlite3": "3.50.4"
+    }
+  },
+  "source_file_hashes": {
+    "weather_db": {
+      "path": "data/weather.db",
+      "description": "Open-Meteo NWP SQLite station archive",
+      "exists": true,
+      "size_bytes": 430080,
+      "sha256": "98b537e2bc6635a07110479ae89e87746a78c66f3a4ea64b28b206855bb88d29"
+    },
+    "terrain_summary_cache": {
+      "path": "data/geo/dem/kalu_ganga_terrain_summary.json",
+      "description": "Copernicus DEM GLO-30 cached station terrain summary",
+      "exists": true,
+      "size_bytes": 14160,
+      "sha256": "c15cd5dec73563b102381b31d25f3cac1c47b1996ada52667c78b8d13e85a010"
+    },
+    "copernicus_dem_ascii": {
+      "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc",
+      "description": "Copernicus DEM GLO-30 clipped raster",
+      "exists": true,
+      "size_bytes": 43025640,
+      "sha256": "17afdcbf5618a717b1377b3c21c4551bf6dd873987d13a97f2d1c269dd5ba44f"
+    },
+    "copernicus_dem_meta": {
+      "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc.meta.json",
+      "description": "Copernicus DEM GLO-30 raster metadata",
+      "exists": true,
+      "size_bytes": 415,
+      "sha256": "11d838c741266730402295194c3853cce002ab4e2f20600607be3222db32abce"
+    }
+  },
+  "weather_db_coverage": {
+    "available": true,
+    "earliest_observation_timestamp": "2026-11-23T00:00:00+05:30",
+    "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+    "past_observations_count": 855,
+    "forecast_observations_count": 225,
+    "timezone_and_timestamp_interpretation": "ISO-8601 Asia/Colombo (+05:30); past hours have is_forecast=0, future hours have is_forecast=1."
+  },
+  "evaluation_metadata": {
+    "evaluation_type": "DETERMINISTIC_SOFTWARE_AND_INPUT_BASELINE",
+    "predictive_validation_status": "UNVALIDATED_NO_LOCAL_GROUND_TRUTH",
+    "reference_assessment_time": "2026-11-26T22:30:00+05:30",
+    "python_version": "3.14.7",
+    "kalu_ganga_aoi_bbox": {
+      "min_lon": 79.9,
+      "min_lat": 6.4,
+      "max_lon": 80.7,
+      "max_lat": 6.95
+    },
+    "hydrology_validated": false,
+    "verified_river_geometry": false
+  },
+  "model_configuration": {
+    "flood_weights": {
+      "rainfall_intensity_weight": 0.3,
+      "accumulated_rainfall_weight": 0.4,
+      "terrain_drainage_weight": 0.2,
+      "historical_evidence_weight": 0.1,
+      "intensity_1h_ref_mm": 50.0,
+      "intensity_3h_ref_mm": 90.0,
+      "accum_24h_ref_mm": 150.0,
+      "accum_72h_ref_mm": 250.0,
+      "api_7d_ref_mm": 200.0,
+      "assumption_label": "PROVISIONAL_RESEARCH_ASSUMPTION (Uncalibrated)"
+    },
+    "landslide_weights": {
+      "rainfall_intensity_weight": 0.25,
+      "antecedent_wetness_weight": 0.25,
+      "slope_terrain_weight": 0.25,
+      "soil_geology_weight": 0.1,
+      "land_cover_weight": 0.05,
+      "historical_evidence_weight": 0.1,
+      "intensity_1h_ref_mm": 75.0,
+      "intensity_3h_ref_mm": 110.0,
+      "accum_24h_ref_mm": 150.0,
+      "accum_72h_ref_mm": 200.0,
+      "api_7d_ref_mm": 200.0,
+      "slope_critical_deg": 35.0,
+      "assumption_label": "PROVISIONAL_RESEARCH_ASSUMPTION (Uncalibrated)"
+    },
+    "category_cutoffs": {
+      "Low": "< 0.25",
+      "Moderate": "0.25 to < 0.50",
+      "Elevated": "0.50 to < 0.75",
+      "High": ">= 0.75"
+    },
+    "nbro_reference_criteria": {
+      "LEVEL_1_YELLOW": {
+        "name_en": "Reference Criterion Level 1 (Watch / Yellow)",
+        "name_si": "\u0dc0\u0dd2\u0db8\u0dbb\u0dca\u0dc1\u0db1 \u0db8\u0da7\u0dca\u0da7\u0db8 1 (\u0d85\u0dc0\u0db0\u0dcf\u0db1\u0dba / \u0d9a\u0dc4)",
+        "name_ta": "\u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bc1 \u0ba8\u0bbf\u0bb2\u0bc8 1 (\u0b95\u0bb5\u0ba9\u0bae\u0bcd / \u0bae\u0b9e\u0bcd\u0b9a\u0bb3\u0bcd)",
+        "rainfall_24h_mm": 75.0,
+        "operator": ">",
+        "unit": "mm",
+        "source": "National Building Research Organisation (NBRO), Sri Lanka",
+        "source_url": "https://www.nbro.gov.lk/",
+        "action_en": "Informational indicator: more than 75 mm in 24 hours (Level 1 reference). Monitor official NBRO/DMC advisories."
+      },
+      "LEVEL_2_AMBER": {
+        "name_en": "Reference Criterion Level 2 (Alert / Amber)",
+        "name_si": "\u0dc0\u0dd2\u0db8\u0dbb\u0dca\u0dc1\u0db1 \u0db8\u0da7\u0dca\u0da7\u0db8 2 (\u0d85\u0dc0\u0dc0\u0dcf\u0daf\u0dba / \u0d87\u0db8\u0dca\u0db6\u0dbb\u0dca)",
+        "name_ta": "\u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bc1 \u0ba8\u0bbf\u0bb2\u0bc8 2 (\u0b8e\u0b9a\u0bcd\u0b9a\u0bb0\u0bbf\u0b95\u0bcd\u0b95\u0bc8 / \u0b85\u0bae\u0bcd\u0baa\u0bb0\u0bcd)",
+        "rainfall_24h_mm": 100.0,
+        "operator": ">",
+        "unit": "mm",
+        "source": "National Building Research Organisation (NBRO), Sri Lanka",
+        "source_url": "https://www.nbro.gov.lk/",
+        "action_en": "Informational indicator: more than 100 mm in 24 hours (Level 2 reference). Follow official NBRO/DMC advisories closely."
+      },
+      "LEVEL_3_RED": {
+        "name_en": "Reference Criterion Level 3 (Critical Threshold / Red)",
+        "name_si": "\u0dc0\u0dd2\u0db8\u0dbb\u0dca\u0dc1\u0db1 \u0db8\u0da7\u0dca\u0da7\u0db8 3 (\u0d89\u0dc4\u0dc5 \u0d85\u0dc0\u0daf\u0dcf\u0db1\u0db8\u0dca \u0dc3\u0dd3\u0db8\u0dcf\u0dc0 / \u0dbb\u0dad\u0dd4)",
+        "name_ta": "\u0b95\u0bc1\u0bb1\u0bbf\u0baa\u0bcd\u0baa\u0bc1 \u0ba8\u0bbf\u0bb2\u0bc8 3 (\u0b89\u0baf\u0bb0\u0bcd \u0b85\u0baa\u0bbe\u0baf \u0bb5\u0bb0\u0bae\u0bcd\u0baa\u0bc1 / \u0b9a\u0bbf\u0bb5\u0baa\u0bcd\u0baa\u0bc1)",
+        "rainfall_24h_mm": 150.0,
+        "rainfall_1h_mm": 75.0,
+        "operator": ">",
+        "unit": "mm",
+        "source": "National Building Research Organisation (NBRO), Sri Lanka",
+        "source_url": "https://www.nbro.gov.lk/",
+        "action_en": "Informational indicator: more than 150 mm in 24 hours or more than 75 mm in 1 hour (Level 3 reference). Check official NBRO and DMC directives immediately."
+      }
+    }
+  },
+  "dataset_coverage": {
+    "chirps_v3_rnl": {
+      "evidence_tier": "satellite_and_reanalysis_estimate",
+      "is_ground_truth": false,
+      "coverage": "1981-01-01 to 2026-10-31 (16,740 days, 100.0% complete)",
+      "resolution": "0.05 deg (~5.5 km), daily",
+      "local_path": "data/processed/chirps_v3/chirps_v3_historical_features_rnl.csv"
+    },
+    "chirps_v3_sat": {
+      "evidence_tier": "satellite_estimate",
+      "is_ground_truth": false,
+      "coverage": "1998-01-01 to 2026-10-31 (10,531 days, 100.0% of sat availability)",
+      "resolution": "0.05 deg (~5.5 km), daily",
+      "local_path": "data/processed/chirps_v3/chirps_v3_historical_features_sat.csv"
+    },
+    "open_meteo_nwp": {
+      "evidence_tier": "model_estimated",
+      "is_ground_truth": false,
+      "coverage": "Live 72h past + 24h forecast on demand; station weather.db snapshot ends 2026-11-26 (stale)",
+      "resolution": "~9-11 km NWP grid, hourly",
+      "local_path": "data/weather.db"
+    },
+    "desinventar_lka": {
+      "evidence_tier": "historical_administrative_event_record",
+      "is_ground_truth": false,
+      "coverage": "1974-10-01 to 2019-12-31 (2,300 rows; 1,014 spatially eligible / 293 unique episodes; 6 verified inside-basin coords; 2020-2026 missing)",
+      "resolution": "DSD/GN administrative units (99.43% ungeocoded)",
+      "local_path": "data/processed/desinventar/desinventar_chirps_spatial_evidence.json"
+    },
+    "copernicus_dem_glo30": {
+      "evidence_tier": "satellite_estimated_dsm",
+      "is_ground_truth": false,
+      "coverage": "Kalu Ganga AOI (79.90E-80.70E, 6.40N-6.95N; 2880x1980; elevation & slope verified; D8/TWI unvalidated)",
+      "resolution": "~30.8 m (0.000278 deg)",
+      "local_path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.tif"
+    },
+    "hydrosheds_candidates": {
+      "evidence_tier": "derived_candidate_model_data",
+      "is_ground_truth": false,
+      "coverage": "403 HydroRIVERS segments + 9 HydroBASINS L08 sub-basins (MAIN_BAS=4080049010, candidate_unverified)",
+      "resolution": "~500 m (15 arc-sec)",
+      "local_path": "data/geo/watersheds/kalu_ganga_hydrobasins_l08_candidate.geojson"
+    },
+    "esa_worldcover_2021": {
+      "evidence_tier": "satellite_derived_land_cover",
+      "is_ground_truth": false,
+      "coverage": "Kalu Ganga AOI (6600x9600, 2021 epoch, 0 NoData)",
+      "resolution": "10 m (0.000083 deg)",
+      "local_path": "data/processed/worldcover_2021/worldcover_2021_v200_kalu_ganga_aoi_epsg4326.tif"
+    },
+    "isric_soilgrids_250m": {
+      "evidence_tier": "model_predicted_soil_properties",
+      "is_ground_truth": false,
+      "coverage": "94/129 WCS layers acquired (244x356, 0-100 cm; 35 upstream WCS read failures)",
+      "resolution": "~250 m (0.00225 deg)",
+      "local_path": "data/processed/soilgrids/soilgrids_validation_summary.json"
+    },
+    "missing_official_ground_truth": {
+      "evidence_tier": "measured",
+      "available_locally": false,
+      "missing_datasets": [
+        "Department of Irrigation river stage, discharge, rating curves & official basin GIS (REQ-IRR-2026-01)",
+        "Department of Meteorology 08:30 SLST & sub-daily rain-gauge observations (REQ-MET-2026-01)",
+        "NBRO verified historical landslide inventory & 1:10k/1:50k hazard zonation GIS (REQ-NBRO-2026-01)",
+        "DMC 2020-2026 structured disaster records (desinventar.lk HTTP 500)",
+        "GSMB 1:100,000 / 1:50,000 digital geology sheets"
+      ]
+    }
+  },
+  "station_baseline_assessments": [
+    {
+      "station_id": "KG-RAT",
+      "station_name": "Ratnapura Town / Muwagama",
+      "district": "Ratnapura",
+      "coordinates_note": "Approximate town/slope reference (NOT surveyed gauge GPS)",
+      "inputs": {
+        "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+        "rain_1h_mm": 0.8,
+        "rain_3h_mm": 1.5,
+        "rain_24h_mm": 15.9,
+        "rain_72h_mm": 51.3,
+        "api_7d_mm": null,
+        "soil_moisture_pct": 95.11,
+        "elevation_m": 44.04,
+        "slope_degrees": 15.61,
+        "flow_accumulation_cells_raw": 1.0,
+        "twi_raw": 4.705
+      },
+      "flood_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.1613,
+        "is_official_warning": false,
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "flow_accumulation_cells (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "distance_to_river_km (verified)",
+          "flow_accumulation_cells (excluded: unvalidated hydrology)",
+          "verified_historical_flood_records"
+        ]
+      },
+      "landslide_assessment": {
+        "risk_category": "Moderate",
+        "provisional_composite_index": 0.2992,
+        "is_official_warning": false,
+        "nbro_reference_level": "NONE",
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "twi (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "twi (excluded: unvalidated hydrology)",
+          "verified_soil_properties",
+          "verified_geological_unit",
+          "verified_land_cover_class",
+          "verified_historical_landslide_records"
+        ]
+      }
+    },
+    {
+      "station_id": "KG-ELL",
+      "station_name": "Ellagawa (Kuruwita Confluence)",
+      "district": "Ratnapura",
+      "coordinates_note": "Approximate town/slope reference (NOT surveyed gauge GPS)",
+      "inputs": {
+        "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+        "rain_1h_mm": 0.3,
+        "rain_3h_mm": 0.4,
+        "rain_24h_mm": 16.6,
+        "rain_72h_mm": 44.7,
+        "api_7d_mm": null,
+        "soil_moisture_pct": 100.0,
+        "elevation_m": 58.71,
+        "slope_degrees": 14.84,
+        "flow_accumulation_cells_raw": 1.0,
+        "twi_raw": 4.758
+      },
+      "flood_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.1409,
+        "is_official_warning": false,
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "flow_accumulation_cells (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "distance_to_river_km (verified)",
+          "flow_accumulation_cells (excluded: unvalidated hydrology)",
+          "verified_historical_flood_records"
+        ]
+      },
+      "landslide_assessment": {
+        "risk_category": "Moderate",
+        "provisional_composite_index": 0.2909,
+        "is_official_warning": false,
+        "nbro_reference_level": "NONE",
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "twi (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "twi (excluded: unvalidated hydrology)",
+          "verified_soil_properties",
+          "verified_geological_unit",
+          "verified_land_cover_class",
+          "verified_historical_landslide_records"
+        ]
+      }
+    },
+    {
+      "station_id": "KG-PUT",
+      "station_name": "Putupaula (Bulathsinhala / Horana)",
+      "district": "Kalutara",
+      "coordinates_note": "Approximate town/slope reference (NOT surveyed gauge GPS)",
+      "inputs": {
+        "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+        "rain_1h_mm": 0.0,
+        "rain_3h_mm": 0.7,
+        "rain_24h_mm": 15.9,
+        "rain_72h_mm": 66.8,
+        "api_7d_mm": null,
+        "soil_moisture_pct": 100.0,
+        "elevation_m": 12.82,
+        "slope_degrees": 2.66,
+        "flow_accumulation_cells_raw": 1.0,
+        "twi_raw": 6.498
+      },
+      "flood_assessment": {
+        "risk_category": "Moderate",
+        "provisional_composite_index": 0.2787,
+        "is_official_warning": false,
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "flow_accumulation_cells (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "distance_to_river_km (verified)",
+          "flow_accumulation_cells (excluded: unvalidated hydrology)",
+          "verified_historical_flood_records"
+        ]
+      },
+      "landslide_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.1875,
+        "is_official_warning": false,
+        "nbro_reference_level": "NONE",
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "twi (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "twi (excluded: unvalidated hydrology)",
+          "verified_soil_properties",
+          "verified_geological_unit",
+          "verified_land_cover_class",
+          "verified_historical_landslide_records"
+        ]
+      }
+    },
+    {
+      "station_id": "KG-MIL",
+      "station_name": "Millakanda (Kuda Ganga tributary)",
+      "district": "Kalutara",
+      "coordinates_note": "Approximate town/slope reference (NOT surveyed gauge GPS)",
+      "inputs": {
+        "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+        "rain_1h_mm": 1.2,
+        "rain_3h_mm": 1.5,
+        "rain_24h_mm": 13.2,
+        "rain_72h_mm": 42.6,
+        "api_7d_mm": null,
+        "soil_moisture_pct": 100.0,
+        "elevation_m": 115.77,
+        "slope_degrees": 23.53,
+        "flow_accumulation_cells_raw": 1.0,
+        "twi_raw": 4.261
+      },
+      "flood_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.0654,
+        "is_official_warning": false,
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "flow_accumulation_cells (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "distance_to_river_km (verified)",
+          "flow_accumulation_cells (excluded: unvalidated hydrology)",
+          "verified_historical_flood_records"
+        ]
+      },
+      "landslide_assessment": {
+        "risk_category": "Moderate",
+        "provisional_composite_index": 0.374,
+        "is_official_warning": false,
+        "nbro_reference_level": "NONE",
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "twi (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "twi (excluded: unvalidated hydrology)",
+          "verified_soil_properties",
+          "verified_geological_unit",
+          "verified_land_cover_class",
+          "verified_historical_landslide_records"
+        ]
+      }
+    },
+    {
+      "station_id": "KG-MAG",
+      "station_name": "Magura (Maguru Ganga tributary)",
+      "district": "Kalutara",
+      "coordinates_note": "Approximate town/slope reference (NOT surveyed gauge GPS)",
+      "inputs": {
+        "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+        "rain_1h_mm": 0.7,
+        "rain_3h_mm": 1.7,
+        "rain_24h_mm": 22.2,
+        "rain_72h_mm": 55.1,
+        "api_7d_mm": null,
+        "soil_moisture_pct": 100.0,
+        "elevation_m": 45.83,
+        "slope_degrees": 17.44,
+        "flow_accumulation_cells_raw": 4.0,
+        "twi_raw": 5.974
+      },
+      "flood_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.1626,
+        "is_official_warning": false,
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "flow_accumulation_cells (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "distance_to_river_km (verified)",
+          "flow_accumulation_cells (excluded: unvalidated hydrology)",
+          "verified_historical_flood_records"
+        ]
+      },
+      "landslide_assessment": {
+        "risk_category": "Moderate",
+        "provisional_composite_index": 0.3294,
+        "is_official_warning": false,
+        "nbro_reference_level": "NONE",
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "twi (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "twi (excluded: unvalidated hydrology)",
+          "verified_soil_properties",
+          "verified_geological_unit",
+          "verified_land_cover_class",
+          "verified_historical_landslide_records"
+        ]
+      }
+    },
+    {
+      "station_id": "KG-KAL",
+      "station_name": "Kalutara South (Estuary / Coastal Outfall)",
+      "district": "Kalutara",
+      "coordinates_note": "Approximate town/slope reference (NOT surveyed gauge GPS)",
+      "inputs": {
+        "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+        "rain_1h_mm": 0.7,
+        "rain_3h_mm": 1.1,
+        "rain_24h_mm": 10.9,
+        "rain_72h_mm": 58.4,
+        "api_7d_mm": null,
+        "soil_moisture_pct": 100.0,
+        "elevation_m": 6.05,
+        "slope_degrees": 2.43,
+        "flow_accumulation_cells_raw": 4.0,
+        "twi_raw": 7.977
+      },
+      "flood_assessment": {
+        "risk_category": "Moderate",
+        "provisional_composite_index": 0.2747,
+        "is_official_warning": false,
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "flow_accumulation_cells (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "distance_to_river_km (verified)",
+          "flow_accumulation_cells (excluded: unvalidated hydrology)",
+          "verified_historical_flood_records"
+        ]
+      },
+      "landslide_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.1781,
+        "is_official_warning": false,
+        "nbro_reference_level": "NONE",
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "twi (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "twi (excluded: unvalidated hydrology)",
+          "verified_soil_properties",
+          "verified_geological_unit",
+          "verified_land_cover_class",
+          "verified_historical_landslide_records"
+        ]
+      }
+    },
+    {
+      "station_id": "KG-PEL",
+      "station_name": "Pelmadulla (Upper Catchment Slopes)",
+      "district": "Ratnapura",
+      "coordinates_note": "Approximate town/slope reference (NOT surveyed gauge GPS)",
+      "inputs": {
+        "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+        "rain_1h_mm": 0.1,
+        "rain_3h_mm": 1.0,
+        "rain_24h_mm": 17.4,
+        "rain_72h_mm": 45.4,
+        "api_7d_mm": null,
+        "soil_moisture_pct": 100.0,
+        "elevation_m": 145.5,
+        "slope_degrees": 8.04,
+        "flow_accumulation_cells_raw": 16.0,
+        "twi_raw": 8.16
+      },
+      "flood_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.1363,
+        "is_official_warning": false,
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "flow_accumulation_cells (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "distance_to_river_km (verified)",
+          "flow_accumulation_cells (excluded: unvalidated hydrology)",
+          "verified_historical_flood_records"
+        ]
+      },
+      "landslide_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.2288,
+        "is_official_warning": false,
+        "nbro_reference_level": "NONE",
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "twi (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "twi (excluded: unvalidated hydrology)",
+          "verified_soil_properties",
+          "verified_geological_unit",
+          "verified_land_cover_class",
+          "verified_historical_landslide_records"
+        ]
+      }
+    },
+    {
+      "station_id": "KG-KUR",
+      "station_name": "Kuruwita (Northern Slopes)",
+      "district": "Ratnapura",
+      "coordinates_note": "Approximate town/slope reference (NOT surveyed gauge GPS)",
+      "inputs": {
+        "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+        "rain_1h_mm": 0.7,
+        "rain_3h_mm": 1.0,
+        "rain_24h_mm": 8.0,
+        "rain_72h_mm": 31.4,
+        "api_7d_mm": null,
+        "soil_moisture_pct": 100.0,
+        "elevation_m": 29.18,
+        "slope_degrees": 8.04,
+        "flow_accumulation_cells_raw": 7.0,
+        "twi_raw": 7.333
+      },
+      "flood_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.1896,
+        "is_official_warning": false,
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "flow_accumulation_cells (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "distance_to_river_km (verified)",
+          "flow_accumulation_cells (excluded: unvalidated hydrology)",
+          "verified_historical_flood_records"
+        ]
+      },
+      "landslide_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.2141,
+        "is_official_warning": false,
+        "nbro_reference_level": "NONE",
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "twi (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "twi (excluded: unvalidated hydrology)",
+          "verified_soil_properties",
+          "verified_geological_unit",
+          "verified_land_cover_class",
+          "verified_historical_landslide_records"
+        ]
+      }
+    },
+    {
+      "station_id": "KG-ELA",
+      "station_name": "Elapatha (High Landslide Vulnerability Zone)",
+      "district": "Ratnapura",
+      "coordinates_note": "Approximate town/slope reference (NOT surveyed gauge GPS)",
+      "inputs": {
+        "latest_observation_timestamp": "2026-11-26T22:00:00+05:30",
+        "rain_1h_mm": 0.8,
+        "rain_3h_mm": 1.5,
+        "rain_24h_mm": 15.9,
+        "rain_72h_mm": 51.3,
+        "api_7d_mm": null,
+        "soil_moisture_pct": 95.11,
+        "elevation_m": 118.95,
+        "slope_degrees": 13.88,
+        "flow_accumulation_cells_raw": 29.0,
+        "twi_raw": 8.195
+      },
+      "flood_assessment": {
+        "risk_category": "Low",
+        "provisional_composite_index": 0.1087,
+        "is_official_warning": false,
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "flow_accumulation_cells (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "distance_to_river_km (verified)",
+          "flow_accumulation_cells (excluded: unvalidated hydrology)",
+          "verified_historical_flood_records"
+        ]
+      },
+      "landslide_assessment": {
+        "risk_category": "Moderate",
+        "provisional_composite_index": 0.2827,
+        "is_official_warning": false,
+        "nbro_reference_level": "NONE",
+        "evidence_quality": "Moderate",
+        "model_uncertainty_level": "ELEVATED_UNCERTAINTY",
+        "excluded_unvalidated_indicators": [
+          "twi (unvalidated D8 hydrology)"
+        ],
+        "missing_features": [
+          "api_7d_mm",
+          "twi (excluded: unvalidated hydrology)",
+          "verified_soil_properties",
+          "verified_geological_unit",
+          "verified_land_cover_class",
+          "verified_historical_landslide_records"
+        ]
+      }
+    }
+  ],
+  "edge_case_behaviour": {
+    "missing_terrain_reduced_capability": {
+      "flood_category": "Low",
+      "flood_index": 0.1828,
+      "flood_evidence_quality": "Moderate",
+      "landslide_category": "Low",
+      "landslide_index": 0.1795,
+      "landslide_evidence_quality": "Moderate"
+    },
+    "missing_rainfall_insufficient_data": {
+      "flood_category": "Insufficient Data",
+      "flood_index": null,
+      "landslide_category": "Insufficient Data",
+      "landslide_index": null
+    }
+  }
+}

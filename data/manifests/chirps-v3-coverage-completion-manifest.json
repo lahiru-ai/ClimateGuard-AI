@@ -1,0 +1,544 @@
+{
+  "dataset_id": "chirps-v3-0-daily-coverage-completion",
+  "dataset_title": "CHIRPS v3.0 Daily Final Coverage Completion (1981-2026 rnl & 1998-2026 sat AOI)",
+  "publisher": "UCSB Climate Hazards Center (original); WFP Open Data Source Cooperative S3 mirror (bit-identical COGs)",
+  "official_source_url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+  "download_urls": [
+    "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/",
+    "https://s3.eu-central-1.amazonaws.com/eu-central-1.opendata.source.coop/wfp/chirps-rnl-daily/v3.0/",
+    "https://s3.eu-central-1.amazonaws.com/eu-central-1.opendata.source.coop/wfp/chirps-sat-daily/v3.0/"
+  ],
+  "retrieved_at_utc": "2026-12-05T12:26:25.313155+00:00",
+  "version": "CHIRPS v3.0 Final (1981-01-01 to 2026-10-31)",
+  "license": "Public domain / CC0-equivalent open scientific distribution by UCSB CHC",
+  "attribution": "Funk et al. / Climate Hazards Center, UC Santa Barbara - CHIRPS v3.0 (`rnl` & `sat` Final); WFP S3 mirror",
+  "files": [
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1981_aoi.npz",
+      "size_bytes": 396744,
+      "sha256": "a856adf0a5a5b4492e40ea95776ec096e837b0d257f90e52942e2e986a8ba2b7",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1982_aoi.npz",
+      "size_bytes": 376873,
+      "sha256": "5733fd3199c6474196478a24a6697ea584d7f43b1d75b41716ec10fe5cf0dd9b",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1983_aoi.npz",
+      "size_bytes": 358855,
+      "sha256": "16c28beb858dae3464796eb4332e867bdacb6e9a317cf075932340cf9a01a4bf",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1984_aoi.npz",
+      "size_bytes": 397976,
+      "sha256": "877f404351d88bd51bdb2d730a55f3d9d3132a667684086eb1ae6596f72d36ce",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1985_aoi.npz",
+      "size_bytes": 395678,
+      "sha256": "1d31830f996081bcadb19b4b3cdb612704cf4dfe5fa9f77766232ea8e88adbb4",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1986_aoi.npz",
+      "size_bytes": 395240,
+      "sha256": "04fdbd16c05b567b8365520313b94079d8f1cbc961b5a038f60698aa8881ffa4",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1987_aoi.npz",
+      "size_bytes": 371189,
+      "sha256": "e845ea2cf92cc89b41361bb642fbc933047e8c99f107ea6cd7e49fb79e109ca3",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1988_aoi.npz",
+      "size_bytes": 399651,
+      "sha256": "2af2e5ee980444f80eb49d58588bbe2815744fa04350b64d1bfebf022f886285",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1989_aoi.npz",
+      "size_bytes": 387760,
+      "sha256": "8544e8420bcb1e73a15f5aa527cccb76db739bed9056ed05f97d905bb0bdb27c",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1990_aoi.npz",
+      "size_bytes": 384794,
+      "sha256": "c95a531ac64fe7f2297cd3040efca120d6d5bf8c4f1f5532cdaa2bd074ee0fde",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1991_aoi.npz",
+      "size_bytes": 383892,
+      "sha256": "91e65dc78b80961cd2e98ce4f3a0015842bbeba4be58e86e822611c7c3a52154",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1992_aoi.npz",
+      "size_bytes": 347615,
+      "sha256": "747162afc0d6116599ecea8b0575c656ded3c0eaa2610356bdd3c45a0f853aef",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1993_aoi.npz",
+      "size_bytes": 393307,
+      "sha256": "b2729b3dfd40fe332ef2e7a7c1f4b98132839758a38d61050fa391595d8d41be",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1994_aoi.npz",
+      "size_bytes": 392018,
+      "sha256": "94c8b6ab88c6ce82ff07d8ec9278e90d12156b0fe3bf60bf5041cc2bd3d26680",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1995_aoi.npz",
+      "size_bytes": 375839,
+      "sha256": "bafbc176b70fee4efb573e623cb3bfa71ea6fe4b31847c0808694b1e4753c710",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1996_aoi.npz",
+      "size_bytes": 362676,
+      "sha256": "7c2c023abb2dc7824b403edd3a12f822506b1bb9d31dee7c90e265cfa2f712a3",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1997_aoi.npz",
+      "size_bytes": 359679,
+      "sha256": "fd3016a1b2904a4f02388bb0d983a7f2360e1008c7eb28fa2d7269ea072b2a05",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1998_aoi.npz",
+      "size_bytes": 366001,
+      "sha256": "5d1121a46c22780484e5456f264c48fb3067f187a688560c13e8c2316a6cde57",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_1999_aoi.npz",
+      "size_bytes": 377777,
+      "sha256": "d6f7e6b04ed75fbe669d66df81b3285bb3a9f6d511412e46b77a7c50399c0171",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2000_aoi.npz",
+      "size_bytes": 397889,
+      "sha256": "b65e5066cf6f74b8ffc3031a1b5fcad256c593a3f5cd05f2fbb771a2647e634b",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2001_aoi.npz",
+      "size_bytes": 401447,
+      "sha256": "2ed58c2f8adb7db9a8766f0b543a87d96b2872b5d2740619e2e7386df9406065",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2002_aoi.npz",
+      "size_bytes": 406675,
+      "sha256": "0a203c31222a43156f635fa5f321fb55a0f4a18666b96727eeb0385a82c984d7",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2003_aoi.npz",
+      "size_bytes": 398986,
+      "sha256": "a77b9d3ba53c8d043a7d9db5735bfddedc20eb8e954e9b49ec3cc03ac9a4b7a3",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2004_aoi.npz",
+      "size_bytes": 403067,
+      "sha256": "01c389c7dc1e9393455a23a97ba49e14882817ae1787947aad60899079ba059f",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2005_aoi.npz",
+      "size_bytes": 402034,
+      "sha256": "a2f32ef4cf2a616eb1562b1551be6cfbdedd93e98e6e3c9a52b20da8f55a5702",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2006_aoi.npz",
+      "size_bytes": 402535,
+      "sha256": "52d1ec7faed4e3103428589a772f5e4dfdbc23d9385d22ef350eb89de9ff3a11",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2007_aoi.npz",
+      "size_bytes": 393750,
+      "sha256": "492f5f657480ba80580f289d557ab9cac3ec86ecb729b416f232ad91ec626fe9",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2008_aoi.npz",
+      "size_bytes": 396034,
+      "sha256": "3cf3a459eb9100e6120516185e92c11d55e1483a302f4bf9dbff3845a11e7fed",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2009_aoi.npz",
+      "size_bytes": 385387,
+      "sha256": "c7c388943a636878d505d32ab10bca279f67cd9b98ad296362f8e5b8b6917014",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2010_aoi.npz",
+      "size_bytes": 399357,
+      "sha256": "c584e845709955b94f942cd647efe5111a2f2b731f96ac0047a6253d3ca7fb89",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2011_aoi.npz",
+      "size_bytes": 415014,
+      "sha256": "6305a15be4ba84b06e6cd24fccddd3375cd7f415b09da2a90e9014bdd44345b5",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2012_aoi.npz",
+      "size_bytes": 393678,
+      "sha256": "defd6638067acd90b43f3c2686df98f13d422541aa50eef392c518cc86554931",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2013_aoi.npz",
+      "size_bytes": 401423,
+      "sha256": "aa7aa4a5d28c57fcff37ddc55c585a381257e48b558af33b165a75ceb43f6c13",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2014_aoi.npz",
+      "size_bytes": 402903,
+      "sha256": "e8aea8e6bb26dcecdf1b2eac7f28ed07d43046dad7b6d54e6b1baee86f462be9",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2015_aoi.npz",
+      "size_bytes": 398377,
+      "sha256": "2d3329a3e325025eff5b4b9002fa1c5b579076de99f3772bbaae10d04bfb6b72",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2016_aoi.npz",
+      "size_bytes": 394212,
+      "sha256": "d85edf2a8ae8e3a3c8d5ff38d2af64b65459566c8f7a4a9557efb1fd5f94f42d",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2017_aoi.npz",
+      "size_bytes": 386119,
+      "sha256": "455ca2fbfa2a99b14ef23d8d6bbb2afe095b17d753f1be4e5107d23e02d90fd1",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2018_aoi.npz",
+      "size_bytes": 410076,
+      "sha256": "fa3226452153ecfa66040dbaaf83a5145f9ce3628f7b0cb45912a03b90626af2",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2019_aoi.npz",
+      "size_bytes": 404671,
+      "sha256": "003edfd259d491578b5a4cd283590f568a7339f5a4d9b5c54443de550893c794",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2020_aoi.npz",
+      "size_bytes": 402546,
+      "sha256": "eb0b74ffc0323a922daf90fb4cd6f0ced092000f0ce073b4cfaf52a22c88bdb4",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2021_aoi.npz",
+      "size_bytes": 408803,
+      "sha256": "86143fa6de956d54ffa2d67ca479e9996bbefa3b012ee4d3e950f1d275215a38",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2022_aoi.npz",
+      "size_bytes": 410484,
+      "sha256": "beb6cb384eeb3d733aa9d07249772ab2f56546513c156b1d847d1e0281528519",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2023_aoi.npz",
+      "size_bytes": 407388,
+      "sha256": "8a07b5ad7bcbe7b813ac0003b937a5edf51accbb15d23d35951f1522ab9c420e",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2024_aoi.npz",
+      "size_bytes": 403404,
+      "sha256": "65021d85d3514b4b98b98a22d6700629444521f2c28466f1e5d048f29237daac",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2025_aoi.npz",
+      "size_bytes": 413488,
+      "sha256": "2e21d841eb66f1af8f1ec6bc9301766b78d89dd7e6774e096ad5975097657816",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_rnl_aoi/chirps_v3_daily_rnl_2026_aoi.npz",
+      "size_bytes": 321341,
+      "sha256": "96e91c33c4441534705f90d8aa110fc8f1915ad32788bb8797bb9a2500b926f8",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_1998_aoi.npz",
+      "size_bytes": 313959,
+      "sha256": "3278cce0f4e523dd481f1f7bf225b377f4211e2caa4aa212e0bced7dbf130d3f",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_1999_aoi.npz",
+      "size_bytes": 331027,
+      "sha256": "18c05331c79d55637ccb033660d5bccec45d488b8843f672953dec775f2433b8",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2000_aoi.npz",
+      "size_bytes": 347345,
+      "sha256": "fee16e4087aca5279b23fa3279921a3faa24770bcadbe70a453cbd044318bc41",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2001_aoi.npz",
+      "size_bytes": 342683,
+      "sha256": "c7cfd69c95f09b9bce52ff77f02f718160b014db4ffee5af31b398a773d717e9",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2002_aoi.npz",
+      "size_bytes": 351335,
+      "sha256": "e5e9f0999f4f8907ea49a71292e273cb751d2b2b3757353f234ad00bc79fa980",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2003_aoi.npz",
+      "size_bytes": 344484,
+      "sha256": "59e6d13c1b01fa16dd73d12fe5c4034e961ea0e7a474d05291e17fd44beb78ae",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2004_aoi.npz",
+      "size_bytes": 362164,
+      "sha256": "e1d74400b548674cd11f10e49a3a9675d399842782e761ebd261573cebe412c2",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2005_aoi.npz",
+      "size_bytes": 347396,
+      "sha256": "4950c1d1257c0f3a21b3cbf502cbce6c6ba658312ace69f1196dc387a723e152",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2006_aoi.npz",
+      "size_bytes": 359069,
+      "sha256": "39b4cebcf5156d18291164b4116e3e254ef7136de25eb09b015824d4888a60a5",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2007_aoi.npz",
+      "size_bytes": 335234,
+      "sha256": "cf632106611931c4ff9aa0581ce8223550ba7cbb351f0644874265de0a24ec04",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2008_aoi.npz",
+      "size_bytes": 357234,
+      "sha256": "4bda22f60ef70b3fe08b05370585b47cb1d8c1455dedc97de885bc970a5ad640",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2009_aoi.npz",
+      "size_bytes": 341989,
+      "sha256": "5f13b30e85868167af7b20e290a1fc0e870c88414b65ad8c7d78f47756528b94",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2010_aoi.npz",
+      "size_bytes": 357594,
+      "sha256": "d8b1a4f0a21b05017b2972a838a0c72ea4ee3aea49d451e691af2c2138fcbbf8",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2011_aoi.npz",
+      "size_bytes": 367000,
+      "sha256": "7aa94f7cd2449c6fb49523eae34a362e276b91fb6b5c17629f40410e9b96ba4a",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2012_aoi.npz",
+      "size_bytes": 332442,
+      "sha256": "0c5077e5fa3ba1e6658ff96fe7ba4adf51e4dedcb2099084d3f5dcc06402bf64",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2013_aoi.npz",
+      "size_bytes": 346568,
+      "sha256": "dc69dba1567502e97cb0deee1548e45a33fd3af6e089197076496877f32197d3",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2014_aoi.npz",
+      "size_bytes": 338449,
+      "sha256": "3fbc1a66c88345fcea5ea42ed86246877900b158450f4e4720800179224be4ba",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2015_aoi.npz",
+      "size_bytes": 343818,
+      "sha256": "3bf7ad861d1f5b6bed7de72a7c924f5018c615fd9ce7100141b73ff35d56a89c",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2016_aoi.npz",
+      "size_bytes": 309813,
+      "sha256": "9cdf5a2cd8bd76ca42b7a568a5f9113f0020ad1127c1e57c9a7c949adedc08bf",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2017_aoi.npz",
+      "size_bytes": 324138,
+      "sha256": "fe13f4ba13d4e66db354014bf4c57e5e55f246a97287a2135dabc76a8296a1fd",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2018_aoi.npz",
+      "size_bytes": 347145,
+      "sha256": "d9dc5e594587683047699fa5e2adc5780920234a864a3a0433fcdd04202cf8f2",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2019_aoi.npz",
+      "size_bytes": 340943,
+      "sha256": "5e8390fdc338a0e30aa8526f2781c93f0d58aa232e5d9c65732acefda8ca0349",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2020_aoi.npz",
+      "size_bytes": 334611,
+      "sha256": "d14359fbb19a6e6812729ff990249ff1006a201f8d2110fba2278472661f5a5d",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2021_aoi.npz",
+      "size_bytes": 352692,
+      "sha256": "52e8242ce7b16c61deef8f2b56e0e0e416330c54a470c4d4ab82604712cc4d0a",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2022_aoi.npz",
+      "size_bytes": 347241,
+      "sha256": "a26bf617815b4e9327096e0479d29a2741a09fe9d845a9184c5db3e38f4c779f",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2023_aoi.npz",
+      "size_bytes": 361303,
+      "sha256": "669fb47ff9f63344c8fa33bde6a329d236b56271bc1a6b8a44f9a58275daa976",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2024_aoi.npz",
+      "size_bytes": 354412,
+      "sha256": "fc21bc502cc859f3a3d3103a75dcba630cfe81e335ffc4901ad32eb3acb31ec8",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2025_aoi.npz",
+      "size_bytes": 358605,
+      "sha256": "7b4c401943573954d5657715b4ddf1d6b267c221d6ef6cd225989b28afe74e08",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/raw/chirps_v3/daily_sat_aoi/chirps_v3_daily_sat_2026_aoi.npz",
+      "size_bytes": 287133,
+      "sha256": "921be5cb4f51a88be9ef66d7bb10bed2a1b83cba4bd931e0313c4a131378a842",
+      "format": "NPZ"
+    },
+    {
+      "path": "data/processed/chirps_v3/chirps_v3_daily_1981_2026_rnl_vs_sat_aoi.csv",
+      "size_bytes": 434833,
+      "sha256": "863fdaf96cd8be6a04c5a3cb6f5cc397a9edf42ebfd1b690ba9fe1822e7c4443",
+      "format": "CSV"
+    }
+  ],
+  "crs": "EPSG:4326 (WGS 84 Geographic Grid)",
+  "resolution": "0.05 deg x 0.05 deg (~5.5 km at 6.7 deg N)",
+  "spatial_extent": {
+    "padded_bounds": [
+      79.8,
+      6.3,
+      80.8,
+      7.05
+    ],
+    "strict_aoi_bounds": [
+      79.9,
+      6.4,
+      80.7,
+      6.95
+    ],
+    "strict_aoi_pixels": 176
+  },
+  "temporal_extent": {
+    "rnl": "1981-01-01 to 2026-10-31 (16740/16740 days = 100.00%)",
+    "sat": "1998-01-01 to 2026-10-31 (10531 days; 100% of 1998-2026 official sat span)"
+  },
+  "variables_or_fields": [
+    "precipitation_daily_rnl (mm/day)",
+    "precipitation_daily_sat (mm/day)"
+  ],
+  "units": {
+    "precipitation": "mm/day"
+  },
+  "nodata_representation": "-9999.0 (Float32)",
+  "record_or_dimension_summary": {
+    "rnl_total_days": 16740,
+    "sat_total_days": 10531,
+    "overlapping_rnl_sat_days": 10531
+  },
+  "missing_value_statistics": {
+    "rnl_neg_or_nodata": 0,
+    "sat_neg_or_nodata": 0
+  },
+  "validation_results": {
+    "rnl_max_abs_monthly_diff_mm": 7.6e-05,
+    "sat_max_abs_monthly_diff_mm": 7.9e-05,
+    "daily_rnl_vs_sat_pearson_r": 0.7652,
+    "daily_rnl_vs_sat_mae_mm": 5.4951,
+    "desinventar_temporal_overlap": {
+      "rnl": {
+        "valid_calendar_events": 2298,
+        "on_event_date": 2267,
+        "ant_1d": 2267,
+        "ant_3d": 2267,
+        "ant_7d": 2267,
+        "ant_14d": 2267,
+        "outside_coverage": 31
+      },
+      "sat": {
+        "valid_calendar_events": 2298,
+        "on_event_date": 1998,
+        "ant_1d": 1998,
+        "ant_3d": 1998,
+        "ant_7d": 1998,
+        "ant_14d": 1998,
+        "outside_coverage": 300
+      }
+    }
+  },
+  "known_limitations": [
+    "CHIRPS v3 daily `sat` begins 1998-01-01 globally; 1981-1997 does not exist (`SOURCE_UNAVAILABLE`).",
+    "2026 coverage ends 2026-10-31 (latest finalized CHIRPS v3.0 month at acquisition date).",
+    "Daily CHIRPS values remain pentadal ERA5 (`rnl`) or IMERG (`sat`) disaggregations without daily gauge blending."
+  ],
+  "acquisition_status": "ACQUIRED_VALIDATED",
+  "scientific_suitability_status": "ACQUIRED_WITH_LIMITATIONS"
+}

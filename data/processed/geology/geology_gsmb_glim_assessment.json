@@ -1,0 +1,112 @@
+{
+  "gsmb_probe": {
+    "gsmb_141": {
+      "url": "https://www.gsmb.gov.lk/index.php?option=com_content&view=article&id=141&Itemid=195&lang=en",
+      "status": 200,
+      "public_gis_links": [],
+      "excerpt": "ts Home Information Maps Maps Geological Mapping A major function of the Geological Survey and Mines Bureau (GSMB), as mandated by its Act, is to prepare and publish different types of geological maps of the country. Its Cartography Unit is one of the main supporting branches. Twenty-one (21) maps, titled \u2018SRI LANKA 1:100,000 Geology (Provisional Series)\u2019 cover the entire land area of the country. Of these, one (1) composite map at 1:250 000 scale featuring seven (7) 1:100,000 scale maps were published under the sponsorship of the British Geological Survey (BGS) in 1994 and another fourteen (14) maps published under Australian finance and technical assistance (AusAID) in 1999. The remaining seven (7) maps were completed and published through in-house expertise. As of now, the Cartography unit has completed the following maps. SRI LANKA 1:50,000 Quaternary Geology (Provisional Series) Kalutara (Sheet 73) \u2013 2012 Balapitiya \u2013 Ambalangoda (Sheets 85-86) \u2013 2012 Matara (Sheet 91) \u2013 2009 1:250 000 scale Provisional Geology 2016 SRI LANKA 1:250 000 Geology (North-East Quadrant) SRI LANKA 1:250 000 Geology (South-East Quadrant) SRI LANKA 1:250 000 Geology (South-West Quadrant) SRI LANKA 1:250 000 Geology (North-West Quadrant) SRI LANKA PROVINCIAL MINERAL MAPS Series CENTRAL PROVINCE (1:50,000) \u2013 2016 GEOCHEMICAL ATLAS OF SRI LANKA \u2013 Environmental Series \u2013 SOIL Vol. Env. 1, Sheet 20; RAKWANA\u2013TANGALLA, 2016 Earthquake Earthquake Seismic Data and Tsunami Alert Centre To reflect core activities and international obligations, it is proposed to rename as: SEISMIC DATA ANALYSIS CENTRE (SDAC) Although GSMB has been involved in earthquake monitoring since the year 2000, there was no compelling reason to establish an earthquake monitoring facility on a 24/7 basis until occurrence of the 2004 disaster. Having commenced"
+    },
+    "gsmb_153": {
+      "url": "https://www.gsmb.gov.lk/index.php?option=com_content&view=article&id=153&Itemid=196&lang=en",
+      "status": 200,
+      "public_gis_links": [],
+      "excerpt": " Geological Survey &amp; Mines Bureau #camera_wrap_107 .camera_pag_ul li img, #camera_wrap_107 .camera_thumbs_cont ul li > img {height:75px;} #camera_wrap_107 .camera_caption { display: block; position: absolute; } #camera_wrap_107 .camera_caption > div { } #camera_wrap_107 .camera_caption > div div.camera_caption_title { } #camera_wrap_107 .camera_caption > div div.camera_caption_desc { } @media screen and (max-width: 480px) { #camera_wrap_107 .camera_caption { font-size: 0.6em !important; } } {\"csrf.token\":\"da6565900a04c86affd2a86bb324ac26\",\"system.paths\":{\"root\":\"\",\"base\":\"\"},\"rl_sliders\":{\"use_hash\":1,\"reload_iframes\":0,\"init_timeout\":0,\"urlscroll\":0}} jQuery(window).on('load', function() { new JCaption('img.caption'); }); jQuery(document).ready(function(){ new Slideshowck('#camera_wrap_107', { height: '200', minHeight: '150', pauseOnClick: false, hover: 0, fx: 'simpleFade', loader: 'pie', pagination: 0, thumbnails: 0, thumbheight: 75, thumbwidth: 100, time: 7000, transPeriod: 1500"
+    }
+  },
+  "glim_global_gdb": {
+    "url": "https://www.dropbox.com/s/9vuowtebp9f1iud/LiMW_GIS%202015.gdb.zip?dl=1",
+    "http_status": 200,
+    "content_length_bytes": 0,
+    "downloaded": false,
+    "decision_reason": "1.14 GB FileGDB global compilation (1:3,750,000 average scale; Sri Lanka generalized at global scale) requires GDAL/OpenFileGDB C-extensions currently blocked by OS App Control and cannot substitute GSMB 1:100,000 maps for Kalu Ganga landslide slope stability; lightweight PANGAEA 788537 (0.5 deg) acquired instead to prove GLiM global resolution limits transparently."
+  },
+  "glim_pangaea_788537": {
+    "files_in_zip": [
+      "Classnames.txt",
+      "glim_wgs84_0point5deg.txt.asc"
+    ],
+    "class_map": {},
+    "header": {
+      "ncols": 720.0,
+      "nrows": 360.0,
+      "xllcorner": -180.0,
+      "yllcorner": -90.0,
+      "cellsize": 0.5,
+      "nodata_value": -9999.0
+    },
+    "kalu_ganga_window_cells": [
+      {
+        "row": 165,
+        "col": 519,
+        "cell_center_lon": 79.75,
+        "cell_center_lat": 7.25,
+        "glim_code": null,
+        "lithology_label": "NoData"
+      },
+      {
+        "row": 165,
+        "col": 520,
+        "cell_center_lon": 80.25,
+        "cell_center_lat": 7.25,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 165,
+        "col": 521,
+        "cell_center_lon": 80.75,
+        "cell_center_lat": 7.25,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 166,
+        "col": 519,
+        "cell_center_lon": 79.75,
+        "cell_center_lat": 6.75,
+        "glim_code": null,
+        "lithology_label": "NoData"
+      },
+      {
+        "row": 166,
+        "col": 520,
+        "cell_center_lon": 80.25,
+        "cell_center_lat": 6.75,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 166,
+        "col": 521,
+        "cell_center_lon": 80.75,
+        "cell_center_lat": 6.75,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 167,
+        "col": 519,
+        "cell_center_lon": 79.75,
+        "cell_center_lat": 6.25,
+        "glim_code": null,
+        "lithology_label": "NoData"
+      },
+      {
+        "row": 167,
+        "col": 520,
+        "cell_center_lon": 80.25,
+        "cell_center_lat": 6.25,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      },
+      {
+        "row": 167,
+        "col": 521,
+        "cell_center_lon": 80.75,
+        "cell_center_lat": 6.25,
+        "glim_code": 8,
+        "lithology_label": "code_8"
+      }
+    ]
+  }
+}

@@ -9,6 +9,7 @@ import {
   BellRing,
   Bot,
   CloudRain,
+  Compass,
   Database,
   Droplets,
   Info,
@@ -17,6 +18,7 @@ import {
   Menu,
   Moon,
   Mountain,
+  Route,
   ShieldCheck,
   Sun,
   X,
@@ -35,7 +37,9 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Overview", href: "/", icon: LayoutDashboard },
-  { label: "Risk Map", href: "/risk-map", icon: Map, badge: "Day 9" },
+  { label: "Weather Explorer", href: "/weather-explorer", icon: Compass },
+  { label: "Journey Weather", href: "/journey-weather", icon: Route },
+  { label: "Risk Map", href: "/risk-map", icon: Map },
   { label: "Flood Assessment", href: "/flood-assessment", icon: Droplets },
   { label: "Landslide Assessment", href: "/landslide-assessment", icon: Mountain },
   { label: "Rainfall Analytics", href: "/rainfall-analytics", icon: CloudRain },
@@ -105,7 +109,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Sidebar */}
       <aside
         aria-label="Primary Navigation"
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform duration-200 dark:border-slate-800 dark:bg-navy-900 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform duration-200 dark:border-slate-800 dark:bg-navy-900 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -185,9 +189,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <div className="border-t border-slate-200 p-4 text-[11px] text-slate-500 dark:border-slate-800 dark:text-slate-400">
           <p className="font-medium text-slate-700 dark:text-slate-300">
-            Study Area
+            Geographic Scope
           </p>
-          <p className="mt-0.5">Kalu Ganga Basin (Approximate AOI)</p>
+          <p className="mt-0.5">Sri Lanka (Kalu Ganga Local Focus)</p>
           <p className="mt-2 font-mono text-[10px] opacity-80">
             {health ? `API v${health.application_version}` : "API version unknown"}
           </p>
@@ -211,7 +215,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {currentNav.label}
               </h1>
               <p className="hidden text-[11px] text-slate-500 dark:text-slate-400 sm:block">
-                Kalu Ganga Basin (Ratnapura &amp; Kalutara) • Research Prototype
+                Sri Lanka • National Flood &amp; Landslide Research Prototype
               </p>
             </div>
           </div>

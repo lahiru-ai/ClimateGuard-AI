@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Bell, CheckCircle2, ExternalLink, PhoneCall } from "lucide-react";
-import { climateGuardApi, ApiClientError } from "@/lib/api-client";
+import { Bell, CheckCircle2, ExternalLink, KeyRound, PhoneCall } from "lucide-react";
+import { climateGuardApi, ApiClientError, type NotificationAuth } from "@/lib/api-client";
 import type {
   NotificationEventItem,
   UserNotificationPreferences,
@@ -14,6 +14,7 @@ import {
 } from "@/components/StatusPrimitives";
 
 const DEV_USER_ID = "dev-researcher-1";
+const SESSION_TOKEN_KEY = "cg_notification_bearer_token";
 
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState<NotificationEventItem[]>([]);
@@ -21,46 +22,96 @@ export default function NotificationsPage() {
   const [prefs, setPrefs] = useState<UserNotificationPreferences | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [authStatusNote, setAuthStatusNote] = useState<string | null>(null);
   const [saveMsg, setSaveMsg] = useState<string | null>(null);
+  const [bearerInput, setBearerInput] = useState<string>("");
+  const [activeToken, setActiveToken] = useState<string>("");
 
-  const loadAll = async () => {
+  const buildAuth = (tokenOverride?: string): NotificationAuth => {
+    const tok = (tokenOverride !== undefined ? tokenOverride : activeToken).trim();
+    return tok ? { accessToken: tok } : { userId: DEV_USER_ID };
+  };
+
+  const clearSessionToken = () => {
+    setBearerInput("");
+    setActiveToken("");
+    if (typeof window !== "undefined") {
+      window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
+    }
+  };
+
+  const formatApiError = (err: unknown, fallback: string): string => {
+    if (err instanceof ApiClientError) {
+      if (err.status === 401) {
+        clearSessionToken();
+        return `Authentication required or session expired (HTTP 401; session cleared): ${err.message}`;
+      }
+      if (err.status === 403) {
+        return `Production authentication enforced (HTTP 403): ${err.message}`;
+      }
+      return err.message;
+    }
+    return fallback;
+  };
+
+  const loadAll = async (tokenOverride?: string) => {
     setLoading(true);
     setError(null);
+    setAuthStatusNote(null);
+    const auth = buildAuth(tokenOverride);
     try {
       const [listRes, countRes, prefRes] = await Promise.all([
-        climateGuardApi.listNotifications(DEV_USER_ID),
-        climateGuardApi.getUnreadCount(DEV_USER_ID),
-        climateGuardApi.getNotificationPreferences(DEV_USER_ID),
+        climateGuardApi.listNotifications(auth),
+        climateGuardApi.getUnreadCount(auth),
+        climateGuardApi.getNotificationPreferences(auth),
       ]);
       setNotifications(listRes.notifications);
       setUnreadCount(countRes.unread_count);
       setPrefs(prefRes);
-    } catch (err: unknown) {
-      setError(
-        err instanceof ApiClientError
-          ? err.message
-          : "Unable to load notifications from backend."
+      setAuthStatusNote(
+        typeof auth !== "string" && auth.accessToken
+          ? `Authenticated via Bearer JWT (${prefRes.user_id})`
+          : `Development identity (${prefRes.user_id})`
       );
+    } catch (err: unknown) {
+      setError(formatApiError(err, "Unable to load notifications from backend."));
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    void loadAll();
+    const stored =
+      typeof window !== "undefined" ? window.sessionStorage.getItem(SESSION_TOKEN_KEY) || "" : "";
+    setBearerInput(stored);
+    setActiveToken(stored);
+    void loadAll(stored);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const handleApplyToken = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = bearerInput.trim();
+    if (typeof window !== "undefined") {
+      if (cleaned) {
+        window.sessionStorage.setItem(SESSION_TOKEN_KEY, cleaned);
+      } else {
+        window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
+      }
+    }
+    setActiveToken(cleaned);
+    void loadAll(cleaned);
+  };
 
   const handleMarkRead = async (id: string) => {
     try {
-      const updated = await climateGuardApi.markNotificationRead(DEV_USER_ID, id);
+      const updated = await climateGuardApi.markNotificationRead(buildAuth(), id);
       setNotifications((prev) =>
         prev.map((n) => (n.notification_id === id ? updated : n))
       );
       setUnreadCount((c) => Math.max(0, c - 1));
     } catch (err: unknown) {
-      setError(
-        err instanceof ApiClientError ? err.message : "Failed to mark as read."
-      );
+      setError(formatApiError(err, "Failed to mark as read."));
     }
   };
 
@@ -71,7 +122,7 @@ export default function NotificationsPage() {
     setError(null);
     try {
       const saved = await climateGuardApi.updateNotificationPreferences(
-        DEV_USER_ID,
+        buildAuth(),
         {
           hazard_types: prefs.hazard_types,
           districts: prefs.districts,
@@ -111,7 +162,7 @@ export default function NotificationsPage() {
             </div>
           </div>
           <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] dark:bg-slate-800">
-            User: {DEV_USER_ID}
+            {authStatusNote || `User: ${DEV_USER_ID}`}
           </span>
         </div>
 
@@ -129,6 +180,46 @@ export default function NotificationsPage() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
+        {/* Session Bearer Token Control (for Production JWT Auth when configured) */}
+        <div className="lg:col-span-3">
+          <form
+            onSubmit={handleApplyToken}
+            className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-xs dark:border-slate-800 dark:bg-navy-900"
+          >
+            <KeyRound className="h-4 w-4 shrink-0 text-slate-500" />
+            <input
+              type="password"
+              value={bearerInput}
+              onChange={(e) => setBearerInput(e.target.value)}
+              placeholder="Optional Bearer JWT (required in production; leave blank for dev X-User-Id)"
+              aria-label="Bearer JWT Token"
+              className="min-w-[240px] flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-navy-950"
+            />
+            <button
+              type="submit"
+              className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+            >
+              Apply Session
+            </button>
+            {activeToken && (
+              <button
+                type="button"
+                onClick={() => {
+                  setBearerInput("");
+                  setActiveToken("");
+                  if (typeof window !== "undefined") {
+                    window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
+                  }
+                  void loadAll("");
+                }}
+                className="rounded-lg border border-rose-300 px-2.5 py-1.5 text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/30"
+              >
+                Clear Token
+              </button>
+            )}
+          </form>
+        </div>
+
         {/* Left 2 Cols: Notification Inbox & History */}
         <div className="lg:col-span-2">
           <SectionCard

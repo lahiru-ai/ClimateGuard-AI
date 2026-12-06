@@ -1,0 +1,87 @@
+{
+  "review_id": "climateguard-p0-institutional-request-final-review",
+  "generated_at_utc": "2026-12-06T15:48:00+00:00",
+  "overall_status": "READY_FOR_USER_REVIEW",
+  "any_request_submitted": false,
+  "applicant_checklist_path": "docs/research/institutional-request-applicant-information-checklist.md",
+  "requests": [
+    {
+      "request_id": "REQ-IRR-2026-01",
+      "institution": "Department of Irrigation, Sri Lanka",
+      "priority": "P0",
+      "submission_ready_document": "docs/research/p0-requests/REQ-IRR-2026-01-irrigation-submission-ready.md",
+      "original_draft_preserved": "docs/research/irrigation-department-data-request-final-draft.md",
+      "attachment_register": "docs/research/irrigation-station-verification-register.csv",
+      "document_completeness": "COMPLETE",
+      "technical_completeness": "COMPLETE",
+      "missing_applicant_details": [
+        "APPLICANT_FULL_NAME",
+        "UNIVERSITY_AND_FACULTY",
+        "DEPARTMENT_OR_PROGRAMME",
+        "SUPERVISOR_NAME_AND_TITLE_IF_APPLICABLE",
+        "SUPERVISOR_EMAIL_IF_APPLICABLE",
+        "APPLICANT_EMAIL",
+        "APPLICANT_PHONE",
+        "APPLICANT_POSTAL_ADDRESS",
+        "DATE",
+        "APPLICANT_SIGNATURE"
+      ],
+      "recipient_verification_status": "POSTAL_ADDRESS_VERIFIED_INCUMBENT_AND_EMAIL_REQUIRE_USER_CONFIRMATION_ON_IRRIGATION_GOV_LK",
+      "signature_requirements": "Applicant signature required; institutional endorsement letter or RTI Form RTI_01_english.pdf if submitted under RTI Act.",
+      "submission_status": "NOT_SUBMITTED",
+      "final_readiness_status": "READY_FOR_USER_REVIEW"
+    },
+    {
+      "request_id": "REQ-MET-2026-01",
+      "institution": "Department of Meteorology, Sri Lanka",
+      "priority": "P0",
+      "submission_ready_document": "docs/research/p0-requests/REQ-MET-2026-01-meteorology-submission-ready.md",
+      "original_draft_preserved": "docs/research/meteorology-data-request-final-draft.md",
+      "attachment_register": "docs/research/meteorology-station-verification-register.csv",
+      "document_completeness": "COMPLETE",
+      "technical_completeness": "COMPLETE",
+      "missing_applicant_details": [
+        "APPLICANT_FULL_NAME",
+        "UNIVERSITY_AND_FACULTY",
+        "DEPARTMENT_OR_PROGRAMME",
+        "SUPERVISOR_NAME_AND_TITLE_IF_APPLICABLE",
+        "SUPERVISOR_EMAIL_IF_APPLICABLE",
+        "APPLICANT_EMAIL",
+        "APPLICANT_PHONE",
+        "APPLICANT_POSTAL_ADDRESS",
+        "DATE",
+        "APPLICANT_SIGNATURE"
+      ],
+      "recipient_verification_status": "POSTAL_ADDRESS_VERIFIED_INCUMBENT_EMAIL_AND_FEE_SCHEDULE_REQUIRE_USER_CONFIRMATION_ON_METEO_GOV_LK",
+      "signature_requirements": "Applicant signature required; academic supervisor/institutional letter if applying under student/academic fee tier.",
+      "submission_status": "NOT_SUBMITTED",
+      "final_readiness_status": "READY_FOR_USER_REVIEW"
+    },
+    {
+      "request_id": "REQ-NBRO-2026-01",
+      "institution": "National Building Research Organisation (NBRO)",
+      "priority": "P0",
+      "submission_ready_document": "docs/research/p0-requests/REQ-NBRO-2026-01-nbro-submission-ready.md",
+      "original_draft_preserved": "docs/research/nbro-landslide-data-request-final-draft.md",
+      "attachment_register": "docs/research/nbro-landslide-inventory-requirements.csv",
+      "document_completeness": "COMPLETE",
+      "technical_completeness": "COMPLETE",
+      "missing_applicant_details": [
+        "APPLICANT_FULL_NAME",
+        "UNIVERSITY_AND_FACULTY",
+        "DEPARTMENT_OR_PROGRAMME",
+        "SUPERVISOR_NAME_AND_TITLE_IF_APPLICABLE",
+        "SUPERVISOR_EMAIL_IF_APPLICABLE",
+        "APPLICANT_EMAIL",
+        "APPLICANT_PHONE",
+        "APPLICANT_POSTAL_ADDRESS",
+        "DATE",
+        "APPLICANT_SIGNATURE"
+      ],
+      "recipient_verification_status": "POSTAL_ADDRESS_VERIFIED_INCUMBENT_EMAIL_AND_MOU_TERMS_REQUIRE_USER_CONFIRMATION_ON_NBRO_GOV_LK",
+      "signature_requirements": "Applicant signature required; institutional endorsement or MoU may be required by NBRO (LRRMD) for 1:10k/1:50k GIS layers.",
+      "submission_status": "NOT_SUBMITTED",
+      "final_readiness_status": "READY_FOR_USER_REVIEW"
+    }
+  ]
+}

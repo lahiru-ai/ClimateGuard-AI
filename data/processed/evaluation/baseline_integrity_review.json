@@ -1,0 +1,56 @@
+{
+  "review_id": "climateguard-baseline-integrity-review",
+  "review_date": "2026-12-05T19:09:30+05:30",
+  "overall_reproducibility_status": "REPRODUCIBLE_WITH_METADATA_GAPS",
+  "deterministic_execution_check": {
+    "repeated_run_exact_match": true,
+    "matches_saved_manifest": true,
+    "stations_evaluated": 9,
+    "differences_found": 0
+  },
+  "observed_hashes_and_environment": {
+    "baseline_evaluation_py_sha256": "9ba20feedab285d6115930beb4c8722895ac95223813a63fe7d8fd97da274f6a",
+    "weather_db_sha256": "98b537e2bc6635a07110479ae89e87746a78c66f3a4ea64b28b206855bb88d29",
+    "weather_db_past_observation_range": {
+      "min_timestamp": "2026-11-23T00:00:00+05:30",
+      "max_timestamp": "2026-11-26T22:00:00+05:30",
+      "past_hourly_records_total": 855
+    },
+    "python_version": "3.14.7",
+    "dependency_versions": {
+      "numpy": "2.5.3",
+      "pydantic": "2.14.4",
+      "fastapi": "0.165.0",
+      "sqlite3": "3.50.4"
+    }
+  },
+  "manifest_metadata_audit": {
+    "captured": [
+      "reference_assessment_time with +05:30 timezone",
+      "python_version",
+      "flood_weights, landslide_weights, category_cutoffs, nbro_reference_criteria",
+      "dataset_coverage with is_ground_truth=false",
+      "per-station inputs, missing api_7d_mm=null, excluded_unvalidated_indicators, evidence_quality, model_uncertainty_level"
+    ],
+    "missing_metadata_gaps": [
+      "Source dataset SHA-256 hashes (weather.db, Copernicus DEM GeoTIFF/ASC) not embedded in baseline_evaluation_manifest.json",
+      "Evaluation script source hash and application version (0.7.0-prototype) not embedded in evaluation_metadata",
+      "Third-party dependency versions (numpy, pydantic, fastapi, sqlite3) not embedded in evaluation_metadata",
+      "Wall-clock manifest generation timestamp (distinct from fixed reference_assessment_time) not recorded",
+      "Exact min/max ISO observation_timestamp range of weather.db not recorded in dataset_coverage"
+    ]
+  },
+  "scientific_communication_audit": {
+    "claims_validated_predictive_accuracy": false,
+    "claims_official_disaster_warnings": false,
+    "presents_indices_as_probabilities": false,
+    "claims_safety_from_low_category": false,
+    "synthetic_data_mixed_into_real_baseline": false
+  },
+  "qa_tests": {
+    "test_file": "backend/tests/test_baseline_evaluation.py",
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0
+  }
+}

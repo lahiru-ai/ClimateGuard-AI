@@ -1,0 +1,190 @@
+{
+  "manifest_id": "climateguard-national-extreme-rainfall-research",
+  "generated_at_utc": "2026-12-06T15:35:35.151782+00:00",
+  "parameters": {
+    "daily_thresholds_mm": [
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "rolling_windows_days": [
+      3,
+      7,
+      14
+    ],
+    "cwd_threshold_mm": 1.0,
+    "chd_threshold_mm": 50.0,
+    "episode_trigger": ">=24 valid ADM0 pixels (>=1.0% of 2,357) exceeding 50 mm/day",
+    "episode_separation_rule": "merge gaps <= 1 day; >= 2 non-qualifying days separates episodes",
+    "complete_years_only_for_climatology": true,
+    "rnl_complete_years": "1981_2025",
+    "sat_complete_years": "1998_2025"
+  },
+  "input_checksums": {
+    "rnl_npz_sha256": "8c52702accd292c80923d3707dabe5a6ba86312966e41b3bbb728dbc7bdd9ef3",
+    "sat_npz_sha256": "cd309bef0b1af37fe178b9886cd49b3eab7320696830454c89c03abf56890535",
+    "adm2_geojson_sha256": "3573803d55c6c751439e5819b8c7c21c72d28cd6fc32bdda9a52dc57ffeef639",
+    "desinventar_evidence_sha256": "6bcb2ae3979efa33e68e5fc5285d7531de9dfd73cf6c3de4d9e5d96c3685a22d",
+    "desinventar_groups_sha256": "1dc7f72e53e389145f70700c15908a0ff16d94515a9615dbe16710414dd1cb23"
+  },
+  "summary_counts": {
+    "rnl_candidate_episodes": 885,
+    "sat_candidate_episodes": 802,
+    "desinventar_total_records": 2300,
+    "desinventar_eligible_records": 1014,
+    "desinventar_consolidated_episode_comparisons": 504
+  },
+  "csv_outputs": {
+    "annual_extreme_rainfall_frequency": {
+      "path": "data/processed/national/rainfall/extremes/annual_extreme_rainfall_frequency.csv",
+      "rows": 75,
+      "size_bytes": 7113,
+      "sha256": "d66a4105e1a8e2ca65ac17a58790487461237dcba018f010b250f65e4ab64a90"
+    },
+    "monthly_seasonal_extreme_frequency": {
+      "path": "data/processed/national/rainfall/extremes/monthly_seasonal_extreme_frequency.csv",
+      "rows": 32,
+      "size_bytes": 2758,
+      "sha256": "57a46489fa871a3bc0bd13c5307f081a43b8ace56446a7218cd95719ff31639d"
+    },
+    "district_extreme_rainfall_summary": {
+      "path": "data/processed/national/rainfall/extremes/district_extreme_rainfall_summary.csv",
+      "rows": 50,
+      "size_bytes": 5457,
+      "sha256": "184f87e642d62df2cc104785d09b9a655ab6079df9d414eb4d2044748b86f0cd"
+    },
+    "district_rolling_rainfall_summary": {
+      "path": "data/processed/national/rainfall/extremes/district_rolling_rainfall_summary.csv",
+      "rows": 50,
+      "size_bytes": 5564,
+      "sha256": "03aa0713839d319b140a075004802188d7bd1846d6a26d3efb4b1b145231d9bc"
+    },
+    "candidate_rainfall_episodes": {
+      "path": "data/processed/national/rainfall/extremes/candidate_rainfall_episodes.csv",
+      "rows": 1687,
+      "size_bytes": 158089,
+      "sha256": "610a0a825503b60904eee108c7bee7dccdd25b76ed542e622ac83eab62f61cae"
+    },
+    "desinventar_record_status_summary": {
+      "path": "data/processed/national/rainfall/extremes/desinventar_record_status_summary.csv",
+      "rows": 7,
+      "size_bytes": 373,
+      "sha256": "1d0d116f69f0cc443e8399be8c02adbdc6b3003c288d1242da3e69d86ca912d1"
+    },
+    "desinventar_consolidated_episode_rainfall": {
+      "path": "data/processed/national/rainfall/extremes/desinventar_consolidated_episode_rainfall.csv",
+      "rows": 504,
+      "size_bytes": 72673,
+      "sha256": "72fd1eab6aab9bcc5ff9ab2594dcbf22797243cfe1ff30d0f15cf76824816f09"
+    },
+    "desinventar_vs_background_summary": {
+      "path": "data/processed/national/rainfall/extremes/desinventar_vs_background_summary.csv",
+      "rows": 16,
+      "size_bytes": 1971,
+      "sha256": "bf1b5a992eae67c422b936f6f0865dadcd9b5423f1e4966764b0950fb789ffdf"
+    }
+  },
+  "map_outputs": [
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_freq_ge_25mm_pct_1981_2025.tif",
+      "size_bytes": 7006,
+      "sha256": "25f66918c3c00b1dce8d5bcdd1e5683230156eb9b0afd79ccf77db0f1bb51dbe"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_freq_ge_50mm_pct_1981_2025.tif",
+      "size_bytes": 5332,
+      "sha256": "c46a624f92aa6e03ea27056226be58e534a70b2424b2825809ad981a85a9be7f"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_freq_ge_75mm_pct_1981_2025.tif",
+      "size_bytes": 4009,
+      "sha256": "a3781217b143db4ca6f4bb9f231cfe4e0956669e0c9ca0d0ba4e716fd6425648"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_freq_ge_100mm_pct_1981_2025.tif",
+      "size_bytes": 3064,
+      "sha256": "60792ad8827c30c2042564de19d06fe8fdf9ea20dfdc6930a1d7c0a6bc0aaa2d"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_max_rx3day_mm_1981_2025.tif",
+      "size_bytes": 8815,
+      "sha256": "4bbb32294f47f94ed69e5270840d365f127fb340ea23c3f42b7fbb6ffa88be2e"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_max_rx7day_mm_1981_2025.tif",
+      "size_bytes": 9038,
+      "sha256": "847eb674ac8aa927046f48912586f23a036ebdcfd361da7daf84e987d89b768b"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_max_rx14day_mm_1981_2025.tif",
+      "size_bytes": 9028,
+      "sha256": "d584be7ebf60b4435ea4fc5692545f0c34358cfc6613961ca9f72882a8caecbd"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_max_consecutive_wet_days_1981_2025.tif",
+      "size_bytes": 2560,
+      "sha256": "7b68a5f6f561cfa27924c6521dd47dccfb6c7b3a4d65b5c1ee2df5ba52f463f2"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_max_consecutive_heavy_50mm_days_1981_2025.tif",
+      "size_bytes": 1333,
+      "sha256": "c7877a33f3e098d94f399433388606272a037b3de0914166f76c6335e7b609fa"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/rnl_chd_50mm_episode_count_1981_2025.tif",
+      "size_bytes": 3182,
+      "sha256": "a18281317bcdf90bf48e8979f2c7843dfdbe7ed0679ad4c10b864a100f14f3db"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_freq_ge_25mm_pct_1998_2025.tif",
+      "size_bytes": 6559,
+      "sha256": "ec4e2453c887e0ad9a4129b009b5df16209df5a8ea8ef4f24357bb05d8bf1b30"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_freq_ge_50mm_pct_1998_2025.tif",
+      "size_bytes": 5334,
+      "sha256": "74dfdd7fd6078d0e0af25b3ed619f84fa3c6a3baef9f4e6843fb19cb9bf351c1"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_freq_ge_75mm_pct_1998_2025.tif",
+      "size_bytes": 4180,
+      "sha256": "6a24f4500e6540a7a1e0f6eb0347f505288be30f6da1f637c0c594a2b9c6d8fa"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_freq_ge_100mm_pct_1998_2025.tif",
+      "size_bytes": 3288,
+      "sha256": "67cce162e9e112dd48b1cd43f20f4fdaa5bfb05dbd7164bdcbc89ec2dc2c8929"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_max_rx3day_mm_1998_2025.tif",
+      "size_bytes": 8798,
+      "sha256": "68d3a44ae85b1a0d6419f00efc9699db328b09688aa636a6c97d0938753f3745"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_max_rx7day_mm_1998_2025.tif",
+      "size_bytes": 9054,
+      "sha256": "a5ae0d40fff05d9d629a3bdc8cce8a4051fbf95f78d6320b6a0f571f8a11cb16"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_max_rx14day_mm_1998_2025.tif",
+      "size_bytes": 9010,
+      "sha256": "f7db7ea154964aca4587513e006030cde83979b79f6b5a11438839e40c6730e6"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_max_consecutive_wet_days_1998_2025.tif",
+      "size_bytes": 2530,
+      "sha256": "44ab08b681d0664fd97ce3366be66e4aa8252cd6bffa13c8716db272b6860849"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_max_consecutive_heavy_50mm_days_1998_2025.tif",
+      "size_bytes": 1350,
+      "sha256": "46a0e886cf5afc70d7ab8498a77e49e44f8d738c5422e5053a5ccd8bf796bc02"
+    },
+    {
+      "path": "data/processed/national/rainfall/extremes/maps/sat_chd_50mm_episode_count_1998_2025.tif",
+      "size_bytes": 2984,
+      "sha256": "d23e3ed904663e454a52e5aada64fa74448ae2381d21cc7e8c1cc099202157a6"
+    }
+  ]
+}

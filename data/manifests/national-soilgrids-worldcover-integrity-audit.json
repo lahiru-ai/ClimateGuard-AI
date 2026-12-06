@@ -1,0 +1,733 @@
+{
+  "audit_id": "climateguard-national-soilgrids-worldcover-integrity-audit",
+  "generated_at_utc": "2026-12-05T17:29:17.484312+00:00",
+  "mode": "READ_ONLY",
+  "passed_checks": [
+    "soilgrids_count_match",
+    "soilgrids_all_32_passed",
+    "soilgrids_coverage_reproduced_94_484",
+    "soilgrids_registry_status_consistent",
+    "worldcover_n06e078_size_match",
+    "worldcover_n03e078_part_size_match",
+    "worldcover_not_processed_consistent"
+  ],
+  "failed_checks": [],
+  "unresolved_limitations": [
+    "118 of 150 SoilGrids layers (silt, soc, bdod, phh2o, remaining clay/sand) not yet acquired due to ~2.2 KB/s maps.isric.org WCS throughput.",
+    "3 of 4 WorldCover tiles (N03E078, N06E081, N09E078; 113.8 MB) not yet acquired due to ~6.9 KB/s S3 throughput.",
+    "SoilGrids is a global 250 m ML prediction (not local lab soil surveys) and natively masks ~5.516% of Sri Lanka land (urban/water/rock) as NoData.",
+    "tifffile logs a benign ValueError warning when parsing GDAL_NODATA=65535 (raw uncertainty) or 32767 in int16, though array values and info nodata are preserved accurately."
+  ],
+  "soilgrids_audit": {
+    "layers_checked": 32,
+    "all_passed": true,
+    "adm0_land_pixels": 1075265,
+    "valid_land_pixels_per_layer": 1015955,
+    "reproduced_coverage_pct": 94.484,
+    "layers": [
+      {
+        "coverage": "clay_0-5cm_mean",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 89,
+        "max": 522,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_0-5cm_Q0.05",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 1,
+        "max": 274,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_0-5cm_Q0.5",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 50,
+        "max": 535,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_0-5cm_Q0.95",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 252,
+        "max": 984,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_0-5cm_uncertainty",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": 32767.0,
+        "raw_nodata_tag": 65535.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 9,
+        "max": 143,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_15-30cm_mean",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 143,
+        "max": 557,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_15-30cm_Q0.05",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 1,
+        "max": 276,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_15-30cm_Q0.5",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 58,
+        "max": 581,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_15-30cm_Q0.95",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 304,
+        "max": 982,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_15-30cm_uncertainty",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": 32767.0,
+        "raw_nodata_tag": 65535.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 8,
+        "max": 149,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_30-60cm_Q0.05",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 1,
+        "max": 406,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_30-60cm_Q0.5",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 53,
+        "max": 593,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_30-60cm_Q0.95",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 207,
+        "max": 988,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_30-60cm_uncertainty",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": 32767.0,
+        "raw_nodata_tag": 65535.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 5,
+        "max": 158,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_5-15cm_mean",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 105,
+        "max": 531,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_5-15cm_Q0.05",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 1,
+        "max": 246,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_5-15cm_Q0.5",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 56,
+        "max": 555,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_5-15cm_Q0.95",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 283,
+        "max": 984,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_5-15cm_uncertainty",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": 32767.0,
+        "raw_nodata_tag": 65535.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 9,
+        "max": 159,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_60-100cm_mean",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 143,
+        "max": 582,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_60-100cm_Q0.05",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 1,
+        "max": 482,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_60-100cm_Q0.5",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 47,
+        "max": 617,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_60-100cm_Q0.95",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 239,
+        "max": 986,
+        "csv_match": true
+      },
+      {
+        "coverage": "clay_60-100cm_uncertainty",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": 32767.0,
+        "raw_nodata_tag": 65535.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 4,
+        "max": 176,
+        "csv_match": true
+      },
+      {
+        "coverage": "sand_0-5cm_mean",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 235,
+        "max": 862,
+        "csv_match": true
+      },
+      {
+        "coverage": "sand_0-5cm_Q0.05",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 6,
+        "max": 645,
+        "csv_match": true
+      },
+      {
+        "coverage": "sand_0-5cm_Q0.95",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 498,
+        "max": 939,
+        "csv_match": true
+      },
+      {
+        "coverage": "sand_0-5cm_uncertainty",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": 32767.0,
+        "raw_nodata_tag": 65535.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 3,
+        "max": 44,
+        "csv_match": true
+      },
+      {
+        "coverage": "sand_5-15cm_mean",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 226,
+        "max": 844,
+        "csv_match": true
+      },
+      {
+        "coverage": "sand_5-15cm_Q0.05",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 6,
+        "max": 642,
+        "csv_match": true
+      },
+      {
+        "coverage": "sand_5-15cm_Q0.5",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": -32768.0,
+        "raw_nodata_tag": -32768.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 176,
+        "max": 860,
+        "csv_match": true
+      },
+      {
+        "coverage": "sand_5-15cm_uncertainty",
+        "passed": true,
+        "shape": [
+          1800,
+          1111
+        ],
+        "crs_epsg": 4326,
+        "dtype": "int16",
+        "proc_nodata": 32767.0,
+        "raw_nodata_tag": 65535.0,
+        "outside_all_nodata": true,
+        "inside_matches_raw": true,
+        "valid_land_pixels": 1015955,
+        "coverage_pct": 94.484,
+        "min": 3,
+        "max": 43,
+        "csv_match": true
+      }
+    ]
+  },
+  "worldcover_audit": {
+    "n06e078_local": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+      "size_bytes": 34407738,
+      "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+      "metadata": {
+        "path": "data\\raw\\worldcover_2021\\ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+        "shape": [
+          36000,
+          36000
+        ],
+        "dtype": "uint8",
+        "compression": "ADOBE_DEFLATE",
+        "predictor": null,
+        "is_tiled": true,
+        "tile_shape": [
+          1024,
+          1024
+        ],
+        "crs_epsg": 4326,
+        "crs_citation": "WGS 84",
+        "resolution": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "origin": [
+          78.0,
+          9.0
+        ],
+        "bounds": [
+          78.0,
+          6.0,
+          81.0,
+          9.0
+        ],
+        "nodata": 0.0
+      },
+      "sample_window_codes": [
+        10,
+        30
+      ]
+    },
+    "n03e078_part_local": {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif.part",
+      "size_bytes": 208468,
+      "sha256": "95caf5472b0df9d64f7f9b6967ff13552bcad30e2fd8bf51b1b8fc5d7b68a3b3",
+      "tiff_magic_valid": true
+    },
+    "remote_tiles": {
+      "N03E078": {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif",
+        "http_status": 200,
+        "content_length": 2233905,
+        "accept_ranges": "bytes",
+        "etag": "\"c2f29d0b3dc181ec5b5f261aa5fd61e3\""
+      },
+      "N06E078": {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+        "http_status": 200,
+        "content_length": 34407738,
+        "accept_ranges": "bytes",
+        "etag": "\"c981ca2115670a01ba20d9b958aab1d8-5\""
+      },
+      "N06E081": {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E081_Map.tif",
+        "http_status": 200,
+        "content_length": 19310758,
+        "accept_ranges": "bytes",
+        "etag": "\"14f716c73336fd42e94625119c2483e7-3\""
+      },
+      "N09E078": {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E078_Map.tif",
+        "http_status": 200,
+        "content_length": 92254923,
+        "accept_ranges": "bytes",
+        "etag": "\"1a9e330a65f756fc7336ca86d9a5c923-11\""
+      }
+    },
+    "n03e078_resume_probe": {
+      "offset": 208468,
+      "http_status": 206,
+      "content_range": "bytes 208468-208483/2233905",
+      "bytes_returned": 16,
+      "resumable": true
+    }
+  },
+  "registry_consistency": {
+    "soilgrids_count_match": true,
+    "soilgrids_all_32_passed": true,
+    "soilgrids_coverage_reproduced_94_484": true,
+    "soilgrids_registry_status_consistent": true,
+    "worldcover_n06e078_size_match": true,
+    "worldcover_n03e078_part_size_match": true,
+    "worldcover_not_processed_consistent": true
+  }
+}

@@ -1,0 +1,933 @@
+{
+  "hdx_last_modified": "2026-01-26T15:49:40.474034",
+  "hdx_dataset_date": "[2022-08-16T00:00:00 TO 2025-10-30T23:59:59]",
+  "hdx_caveats": "Numerous administrative level 4 features appear to have feature name discrepancies.  The \"Admin4_EN_SI_Conflicts.xlsx\" table lists the 530 features (from the 14,043 total) that belong to sets with identical English names (admin4Name_en) for which there are multiple Sinhalese name (admin4Name_si) variants.  It is presumed that at least one of the variants is wrong.\n\n65 administrative level 4 features have unknown English names.",
+  "zip_file_count": 7,
+  "xlsx_sheets": {
+    "lka_admin0": {
+      "columns": [
+        "iso2",
+        "iso3",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "version",
+        "area_sqkm",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "center_lat",
+        "center_lon"
+      ],
+      "data_rows": 1
+    },
+    "lka_admin1": {
+      "columns": [
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "area_sqkm",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "center_lat",
+        "center_lon"
+      ],
+      "data_rows": 9
+    },
+    "lka_admin2": {
+      "columns": [
+        "adm2_name",
+        "adm2_name1",
+        "adm2_name2",
+        "adm2_name3",
+        "adm2_pcode",
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "area_sqkm",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "center_lat",
+        "center_lon"
+      ],
+      "data_rows": 25
+    },
+    "lka_admin3": {
+      "columns": [
+        "adm3_name",
+        "adm3_name1",
+        "adm3_name2",
+        "adm3_name3",
+        "adm3_pcode",
+        "adm2_name",
+        "adm2_name1",
+        "adm2_name2",
+        "adm2_name3",
+        "adm2_pcode",
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "area_sqkm",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "center_lat",
+        "center_lon"
+      ],
+      "data_rows": 339
+    },
+    "lka_admin4": {
+      "columns": [
+        "adm4_name",
+        "adm4_name1",
+        "adm4_name2",
+        "adm4_name3",
+        "adm4_pcode",
+        "adm3_name",
+        "adm3_name1",
+        "adm3_name2",
+        "adm3_name3",
+        "adm3_pcode",
+        "adm2_name",
+        "adm2_name1",
+        "adm2_name2",
+        "adm2_name3",
+        "adm2_pcode",
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "area_sqkm",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "adm4_ref",
+        "center_lat",
+        "center_lon"
+      ],
+      "data_rows": 14043
+    },
+    "lka_adminlines": {
+      "columns": [
+        "adm_level",
+        "name",
+        "valid_on",
+        "valid_to",
+        "version",
+        "right_pcod",
+        "left_pcod"
+      ],
+      "data_rows": 13312
+    },
+    "lka_adminpoints": {
+      "columns": [
+        "admin_level",
+        "name",
+        "name1",
+        "name2",
+        "name3",
+        "x_coord",
+        "y_coord",
+        "adm4_name",
+        "adm4_name1",
+        "adm4_name2",
+        "adm4_name3",
+        "adm4_pcode",
+        "adm3_name",
+        "adm3_name1",
+        "adm3_name2",
+        "adm3_name3",
+        "adm3_pcode",
+        "adm2_name",
+        "adm2_name1",
+        "adm2_name2",
+        "adm2_name3",
+        "adm2_pcode",
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3"
+      ],
+      "data_rows": 14417
+    }
+  },
+  "layers_extracted": {
+    "lka_admin0.geojson": {
+      "feature_count": 1,
+      "geometry_types": {
+        "MultiPolygon": 1
+      },
+      "null_geometries": 0,
+      "property_keys": [
+        "iso2",
+        "iso3",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "version",
+        "area_sqkm",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "center_lat",
+        "center_lon"
+      ]
+    },
+    "lka_admin1.geojson": {
+      "feature_count": 9,
+      "geometry_types": {
+        "Polygon": 3,
+        "MultiPolygon": 6
+      },
+      "null_geometries": 0,
+      "property_keys": [
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "area_sqkm",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "center_lat",
+        "center_lon"
+      ]
+    },
+    "lka_admin2.geojson": {
+      "feature_count": 25,
+      "geometry_types": {
+        "Polygon": 16,
+        "MultiPolygon": 9
+      },
+      "null_geometries": 0,
+      "property_keys": [
+        "adm2_name",
+        "adm2_name1",
+        "adm2_name2",
+        "adm2_name3",
+        "adm2_pcode",
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "area_sqkm",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "center_lat",
+        "center_lon"
+      ]
+    },
+    "lka_admin3.geojson": {
+      "feature_count": 339,
+      "geometry_types": {
+        "Polygon": 295,
+        "MultiPolygon": 44
+      },
+      "null_geometries": 0,
+      "property_keys": [
+        "adm3_name",
+        "adm3_name1",
+        "adm3_name2",
+        "adm3_name3",
+        "adm3_pcode",
+        "adm2_name",
+        "adm2_name1",
+        "adm2_name2",
+        "adm2_name3",
+        "adm2_pcode",
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "area_sqkm",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "center_lat",
+        "center_lon"
+      ]
+    },
+    "lka_admin4.geojson": {
+      "feature_count": 14043,
+      "geometry_types": {
+        "Polygon": 13798,
+        "MultiPolygon": 245
+      },
+      "null_geometries": 0,
+      "property_keys": [
+        "adm4_name",
+        "adm4_name1",
+        "adm4_name2",
+        "adm4_name3",
+        "adm4_pcode",
+        "adm3_name",
+        "adm3_name1",
+        "adm3_name2",
+        "adm3_name3",
+        "adm3_pcode",
+        "adm2_name",
+        "adm2_name1",
+        "adm2_name2",
+        "adm2_name3",
+        "adm2_pcode",
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "area_sqkm",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3",
+        "adm4_ref",
+        "center_lat",
+        "center_lon"
+      ]
+    },
+    "lka_adminlines.geojson": {
+      "feature_count": 13312,
+      "geometry_types": {
+        "LineString": 13312
+      },
+      "null_geometries": 0,
+      "property_keys": [
+        "adm_level",
+        "name",
+        "valid_on",
+        "valid_to",
+        "version",
+        "right_pcod",
+        "left_pcod"
+      ]
+    },
+    "lka_adminpoints.geojson": {
+      "feature_count": 14417,
+      "geometry_types": {
+        "Point": 14417
+      },
+      "null_geometries": 0,
+      "property_keys": [
+        "admin_level",
+        "name",
+        "name1",
+        "name2",
+        "name3",
+        "x_coord",
+        "y_coord",
+        "adm4_name",
+        "adm4_name1",
+        "adm4_name2",
+        "adm4_name3",
+        "adm4_pcode",
+        "adm3_name",
+        "adm3_name1",
+        "adm3_name2",
+        "adm3_name3",
+        "adm3_pcode",
+        "adm2_name",
+        "adm2_name1",
+        "adm2_name2",
+        "adm2_name3",
+        "adm2_pcode",
+        "adm1_name",
+        "adm1_name1",
+        "adm1_name2",
+        "adm1_name3",
+        "adm1_pcode",
+        "adm0_name",
+        "adm0_name1",
+        "adm0_name2",
+        "adm0_name3",
+        "adm0_pcode",
+        "valid_on",
+        "valid_to",
+        "version",
+        "lang",
+        "lang1",
+        "lang2",
+        "lang3"
+      ]
+    }
+  },
+  "adm2_ratnapura_kalutara_count": 2,
+  "adm2_aoi_intersecting_districts": [
+    "Colombo",
+    "Gampaha",
+    "Kalutara",
+    "Kandy",
+    "Nuwara Eliya",
+    "Galle",
+    "Hambantota",
+    "Ratnapura",
+    "Kegalle"
+  ],
+  "adm3_kalu_ganga_subset_count": 53,
+  "adm3_ratnapura_kalutara_dsds": [
+    {
+      "district": "Kalutara",
+      "dsd_name": "Agalawatta",
+      "dsd_pcode": "LK1333",
+      "utm44n_area_km2": 92.184,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Bandaragama",
+      "dsd_pcode": "LK1306",
+      "utm44n_area_km2": 57.048,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Beruwala",
+      "dsd_pcode": "LK1324",
+      "utm44n_area_km2": 73.48,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Bulathsinhala",
+      "dsd_pcode": "LK1312",
+      "utm44n_area_km2": 210.908,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Dodangoda",
+      "dsd_pcode": "LK1327",
+      "utm44n_area_km2": 109.793,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Horana",
+      "dsd_pcode": "LK1309",
+      "utm44n_area_km2": 111.301,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Ingiriya",
+      "dsd_pcode": "LK1310",
+      "utm44n_area_km2": 94.64,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Kalutara",
+      "dsd_pcode": "LK1321",
+      "utm44n_area_km2": 75.529,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Madurawala",
+      "dsd_pcode": "LK1315",
+      "utm44n_area_km2": 62.159,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Matugama",
+      "dsd_pcode": "LK1330",
+      "utm44n_area_km2": 138.805,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Millaniya",
+      "dsd_pcode": "LK1318",
+      "utm44n_area_km2": 79.376,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Palindanuwara",
+      "dsd_pcode": "LK1336",
+      "utm44n_area_km2": 283.935,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Panadura",
+      "dsd_pcode": "LK1303",
+      "utm44n_area_km2": 45.379,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Kalutara",
+      "dsd_name": "Walallawita",
+      "dsd_pcode": "LK1339",
+      "utm44n_area_km2": 211.521,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Ayagama",
+      "dsd_pcode": "LK9130",
+      "utm44n_area_km2": 163.249,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Balangoda",
+      "dsd_pcode": "LK9118",
+      "utm44n_area_km2": 183.309,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Eheliyagoda",
+      "dsd_pcode": "LK9103",
+      "utm44n_area_km2": 140.884,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Elapatha",
+      "dsd_pcode": "LK9127",
+      "utm44n_area_km2": 85.549,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Embilipitiya",
+      "dsd_pcode": "LK9148",
+      "utm44n_area_km2": 388.51,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Godakawela",
+      "dsd_pcode": "LK9142",
+      "utm44n_area_km2": 152.005,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Imbulpe",
+      "dsd_pcode": "LK9115",
+      "utm44n_area_km2": 254.812,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Kahawattha",
+      "dsd_pcode": "LK9139",
+      "utm44n_area_km2": 104.172,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Kalawana",
+      "dsd_pcode": "LK9133",
+      "utm44n_area_km2": 382.128,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Kalthota",
+      "dsd_pcode": "LK9154",
+      "utm44n_area_km2": 97.558,
+      "intersects_aoi_bbox": false
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Kiriella",
+      "dsd_pcode": "LK9109",
+      "utm44n_area_km2": 79.375,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Kolonna",
+      "dsd_pcode": "LK9151",
+      "utm44n_area_km2": 177.709,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Kuruvita",
+      "dsd_pcode": "LK9106",
+      "utm44n_area_km2": 170.901,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Nivithigala",
+      "dsd_pcode": "LK9136",
+      "utm44n_area_km2": 153.347,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Opanayake",
+      "dsd_pcode": "LK9121",
+      "utm44n_area_km2": 79.228,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Pelmadulla",
+      "dsd_pcode": "LK9124",
+      "utm44n_area_km2": 146.572,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Ratnapura",
+      "dsd_pcode": "LK9112",
+      "utm44n_area_km2": 327.498,
+      "intersects_aoi_bbox": true
+    },
+    {
+      "district": "Ratnapura",
+      "dsd_name": "Weligepola",
+      "dsd_pcode": "LK9145",
+      "utm44n_area_km2": 197.861,
+      "intersects_aoi_bbox": true
+    }
+  ],
+  "adm4_ratnapura_kalutara_gnd_count": 1337,
+  "desinventar_adm3_crosswalk": {
+    "matched_count": 27,
+    "unmatched_count": 6,
+    "matched": [
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Pelmadulla",
+        "official_adm3": "Pelmadulla",
+        "pcode": "LK9124",
+        "events": 68
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Ratnapura",
+        "official_adm3": "Ratnapura",
+        "pcode": "LK9112",
+        "events": 149
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Kiriella",
+        "official_adm3": "Kiriella",
+        "pcode": "LK9109",
+        "events": 167
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Elapatha",
+        "official_adm3": "Elapatha",
+        "pcode": "LK9127",
+        "events": 107
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Ayagama",
+        "official_adm3": "Ayagama",
+        "pcode": "LK9130",
+        "events": 99
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Kalawana",
+        "official_adm3": "Kalawana",
+        "pcode": "LK9133",
+        "events": 197
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Nivithigala",
+        "official_adm3": "Nivithigala",
+        "pcode": "LK9136",
+        "events": 88
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Kuruvita",
+        "official_adm3": "Kuruvita",
+        "pcode": "LK9106",
+        "events": 74
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Eheliyagoda",
+        "official_adm3": "Eheliyagoda",
+        "pcode": "LK9103",
+        "events": 54
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Kolonna",
+        "official_adm3": "Kolonna",
+        "pcode": "LK9151",
+        "events": 33
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Balangoda",
+        "official_adm3": "Balangoda",
+        "pcode": "LK9118",
+        "events": 204
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Embilipitiya",
+        "official_adm3": "Embilipitiya",
+        "pcode": "LK9148",
+        "events": 42
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Weligepola",
+        "official_adm3": "Weligepola",
+        "pcode": "LK9145",
+        "events": 34
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Godakawela",
+        "official_adm3": "Godakawela",
+        "pcode": "LK9142",
+        "events": 41
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Imbulpe",
+        "official_adm3": "Imbulpe",
+        "pcode": "LK9115",
+        "events": 144
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Panadura",
+        "official_adm3": "Panadura",
+        "pcode": "LK1303",
+        "events": 45
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Beruwala",
+        "official_adm3": "Beruwala",
+        "pcode": "LK1324",
+        "events": 28
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Madurawala",
+        "official_adm3": "Madurawala",
+        "pcode": "LK1315",
+        "events": 31
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Ingiriya",
+        "official_adm3": "Ingiriya",
+        "pcode": "LK1310",
+        "events": 21
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Bulathsinhala",
+        "official_adm3": "Bulathsinhala",
+        "pcode": "LK1312",
+        "events": 106
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Millaniya",
+        "official_adm3": "Millaniya",
+        "pcode": "LK1318",
+        "events": 34
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Agalawatta",
+        "official_adm3": "Agalawatta",
+        "pcode": "LK1333",
+        "events": 38
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Horana",
+        "official_adm3": "Horana",
+        "pcode": "LK1309",
+        "events": 36
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Dodangoda",
+        "official_adm3": "Dodangoda",
+        "pcode": "LK1327",
+        "events": 35
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Palindanuwara",
+        "official_adm3": "Palindanuwara",
+        "pcode": "LK1336",
+        "events": 104
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Bandaragama",
+        "official_adm3": "Bandaragama",
+        "pcode": "LK1306",
+        "events": 40
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Kalutara",
+        "official_adm3": "Kalutara",
+        "pcode": "LK1321",
+        "events": 30
+      }
+    ],
+    "unmatched": [
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Kahawatta",
+        "events": 59
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "Opanayaka",
+        "events": 73
+      },
+      {
+        "district": "Ratnapura",
+        "desinventar_division": "MISSING",
+        "events": 17
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Walallavita",
+        "events": 45
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "Mathugama",
+        "events": 46
+      },
+      {
+        "district": "Kalutara",
+        "desinventar_division": "MISSING",
+        "events": 11
+      }
+    ]
+  },
+  "un_salb_check": {
+    "url": "https://salb.un.org/en/data/lka",
+    "http_status": 200,
+    "direct_bulk_download_links_found": 0,
+    "note": "UN SALB page renders metadata dynamically without static direct shapefile/GeoJSON hrefs in initial HTML; Survey Dept current boundaries verified via HDX COD-AB."
+  }
+}

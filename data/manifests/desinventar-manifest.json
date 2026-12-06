@@ -1,0 +1,259 @@
+{
+  "dataset_id": "desinventar-lka-ratnapura-kalutara",
+  "dataset_title": "DesInventar Sendai Historical Disaster Loss Inventory (Sri Lanka - Ratnapura & Kalutara Districts)",
+  "publisher": "UNDRR / LA RED (sourced from Disaster Management Centre Sri Lanka compilation)",
+  "official_source_url": "https://www.desinventar.net/DesInventar/profiletab.jsp?countrycode=lka&continue=y",
+  "download_urls": [
+    "https://www.desinventar.net/DesInventar/results.jsp",
+    "https://www.desinventar.net/DesInventar/report.jsp",
+    "https://www.desinventar.net/DesInventar/report_excel.jsp"
+  ],
+  "retrieved_at_utc": "2026-11-29T08:14:39.842212+00:00",
+  "version": "DesInventar Sendai Server 10.1 (`countrycode=lka`, 130,134 national DataCards, 1965-2020)",
+  "license": "Open public disaster loss inventory (UNDRR / LA RED DesInventar; Sri Lanka DMC compilation)",
+  "attribution": "Disaster Management Centre (DMC) Sri Lanka / UNDRR DesInventar Sendai (`countrycode=lka`)",
+  "files": [
+    {
+      "path": "data/raw/desinventar/desinventar_ratnapura_flood_1965_2026.xls",
+      "size_bytes": 359424,
+      "sha256": "0e7defc426cffc9d158895f31c3a394013efe0cd14762ccca8e39407ef34dd58",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/raw/desinventar/desinventar_ratnapura_landslide_1965_2026.xls",
+      "size_bytes": 98304,
+      "sha256": "037c6b2ec0ddb0ebc0b4fd8c8601c2783599c53f393051b178046382f1ac1847",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/raw/desinventar/desinventar_ratnapura_heavy_rains_1965_2026.xls",
+      "size_bytes": 134144,
+      "sha256": "c240ed3a9c62434fc44ef8750a14ed86349dbedc81cb7cf4c0dc6e7a1b417f68",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/raw/desinventar/desinventar_ratnapura_urban_flood_1965_2026.xls",
+      "size_bytes": 8192,
+      "sha256": "c35bb493ee4c6a9e178f9b6cdb7b58ad20dca312b351feef1700d4cbc4072022",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/raw/desinventar/desinventar_ratnapura_land_subsidence_1965_2026.xls",
+      "size_bytes": 8192,
+      "sha256": "9ee783b10f2d6a0cced71e1ccf953e27498b367cd7b3c8ff95431033f6fb598c",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/raw/desinventar/desinventar_kalutara_flood_1965_2026.xls",
+      "size_bytes": 210432,
+      "sha256": "3934f54829b53e3901a5f98111ef73757b76b22e1946563e57a9a12951ea3c06",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/raw/desinventar/desinventar_kalutara_landslide_1965_2026.xls",
+      "size_bytes": 31232,
+      "sha256": "c343116b9070981dff1d0e0883f4ca5e2fc4d03cdf557bd84c0b71002e3e7f39",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/raw/desinventar/desinventar_kalutara_heavy_rains_1965_2026.xls",
+      "size_bytes": 7680,
+      "sha256": "2aa0390600aac7674048d4d95988014cfde7fe6f91a3bfd7a972f8eceb44794c",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/raw/desinventar/desinventar_kalutara_urban_flood_1965_2026.xls",
+      "size_bytes": 6656,
+      "sha256": "668fd0429c7fd5636fac73021d4e4a5f385402cd5f7702df6ce521d055a4cf63",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/raw/desinventar/desinventar_kalutara_land_subsidence_1965_2026.xls",
+      "size_bytes": 6144,
+      "sha256": "b1156b29aef3b7a3aa52d8c0b04bb22164494087d594e53e336e89d6d2a56f0b",
+      "format": "XLS (BIFF8)"
+    },
+    {
+      "path": "data/processed/desinventar/desinventar_ratnapura_kalutara_hydro_events.csv",
+      "size_bytes": 440961,
+      "sha256": "871e03db6abc85508c77ee9a3d86123757c960339924c8482f6b646068a7891e",
+      "format": "CSV (UTF-8)"
+    },
+    {
+      "path": "data/processed/desinventar/desinventar_ratnapura_kalutara_hydro_events.json",
+      "size_bytes": 2672700,
+      "sha256": "230b414c3c84ee46910cbb8b47ec95a98fee7d6ed256c5e36f21c5dc7aaad280",
+      "format": "JSON"
+    }
+  ],
+  "crs": "Admin-level (Province -> District -> DSD Division) + optional point WGS84 (`EPSG:4326`) where recorded",
+  "resolution": "Administrative Division (DSD, ADM3 equivalent); event-level DataCards",
+  "spatial_extent": {
+    "districts": [
+      "Ratnapura (lka009001)",
+      "Kalutara (lka001003)"
+    ],
+    "ratnapura_dsds": 17,
+    "kalutara_dsds": 14
+  },
+  "temporal_extent": {
+    "requested": "1965-2026",
+    "observed_valid_min": "1974-10-01",
+    "observed_valid_max": "2019-12-31",
+    "national_mirror_gap": "2021-2026 blocked by HTTP 500 on desinventar.lk:8081"
+  },
+  "variables_or_fields": [
+    "serial",
+    "event",
+    "province_code",
+    "province",
+    "district_code",
+    "district",
+    "division_code",
+    "division",
+    "location",
+    "date_ymd",
+    "raw_date_ymd",
+    "comments",
+    "cause",
+    "cause_description",
+    "source",
+    "magnitude",
+    "glide_number",
+    "other_sectors",
+    "datacard_count",
+    "deaths",
+    "injured",
+    "missing_persons",
+    "houses_destroyed",
+    "houses_damaged",
+    "directly_affected",
+    "indirectly_affected",
+    "relocated",
+    "evacuated",
+    "losses_usd",
+    "losses_local",
+    "duration_days",
+    "latitude",
+    "longitude",
+    "rainfall_mm",
+    "gn_divisions_affected",
+    "families_affected",
+    "coordinate_status",
+    "query_chunk_tag",
+    "clave",
+    "duplicate_review_flag"
+  ],
+  "units": {
+    "rainfall_mm": "mm",
+    "losses_usd": "USD",
+    "losses_local": "LKR",
+    "duration_days": "days"
+  },
+  "nodata_representation": "Empty BIFF8 Excel cells preserved as null/blank in processed outputs; TSV exporter avoided because server coerces NULLs to 0",
+  "record_or_dimension_summary": {
+    "total_records": 2300,
+    "by_district": {
+      "Ratnapura": 1650,
+      "Kalutara": 650
+    },
+    "by_event": {
+      "FLOOD": 1570,
+      "LANDSLIDE": 326,
+      "HEAVY RAINS": 377,
+      "URBAN FLOOD": 16,
+      "LAND SUBSIDENCE": 11
+    }
+  },
+  "missing_value_statistics": {
+    "date_ymd": {
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "explicit_zero_count": 0
+    },
+    "division": {
+      "missing_count": 28,
+      "missing_pct": 1.22,
+      "explicit_zero_count": 0
+    },
+    "location": {
+      "missing_count": 492,
+      "missing_pct": 21.39,
+      "explicit_zero_count": 0
+    },
+    "source": {
+      "missing_count": 38,
+      "missing_pct": 1.65,
+      "explicit_zero_count": 0
+    },
+    "deaths": {
+      "missing_count": 2160,
+      "missing_pct": 93.91,
+      "explicit_zero_count": 0
+    },
+    "houses_destroyed": {
+      "missing_count": 1977,
+      "missing_pct": 85.96,
+      "explicit_zero_count": 0
+    },
+    "houses_damaged": {
+      "missing_count": 1672,
+      "missing_pct": 72.7,
+      "explicit_zero_count": 0
+    },
+    "families_affected": {
+      "missing_count": 444,
+      "missing_pct": 19.3,
+      "explicit_zero_count": 0
+    },
+    "rainfall_mm": {
+      "missing_count": 2299,
+      "missing_pct": 99.96,
+      "explicit_zero_count": 0
+    },
+    "latitude": {
+      "missing_count": 2287,
+      "missing_pct": 99.43,
+      "explicit_zero_count": 0
+    },
+    "longitude": {
+      "missing_count": 2287,
+      "missing_pct": 99.43,
+      "explicit_zero_count": 0
+    }
+  },
+  "validation_results": {
+    "all_chunks_exact_count_match": true,
+    "duplicate_review": {
+      "duplicate_review_groups": 3,
+      "duplicate_review_rows": 6,
+      "duplicate_serials_count": 67,
+      "duplicate_serials_sample": [
+        "FL2010",
+        "FL2008",
+        "FL2005",
+        "FL2003",
+        "FL2009",
+        "FL2006",
+        "FL2001",
+        "FL2007",
+        "FL1999",
+        "FL2004"
+      ]
+    },
+    "national_dmc_host_check": {
+      "national_portal_url": "http://www.desinventar.lk:8081/DesInventar/",
+      "main_status": 200,
+      "results_query_status": 200,
+      "failure_reason": "OK"
+    }
+  },
+  "known_limitations": [
+    "UNDRR `www.desinventar.net` (`lka`) ends at 2020 (`1965-2020`); Sri Lanka national portal `www.desinventar.lk:8081` (`sl`, listing 1974-2026 / 144,175 DataCards) returned HTTP 500 MySQL stale JDBC CommunicationsException on `geoserver.jsp` and `results.jsp`, preventing automated post-2020 download.",
+    "Administrative DSD-level reporting introduces reporting-bias/completeness differences over decades and across DSDs.",
+    "Point coordinates (`latitude`/`longitude`) are overwhelmingly unpopulated or `0/0` in raw exports and cannot serve as exact inundation polygons without DSD/GND joins and field checks.",
+    "Non-zero potential duplicate groups are flagged via `duplicate_review_flag` rather than auto-deleted."
+  ],
+  "acquisition_status": "ACQUIRED_WITH_LIMITATIONS",
+  "scientific_suitability_status": "ACQUIRED_WITH_LIMITATIONS"
+}

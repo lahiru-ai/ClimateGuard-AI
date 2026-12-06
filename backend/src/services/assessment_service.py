@@ -10,16 +10,20 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 import uuid
 
-from backend.config import GEO_DIR, KALU_GANGA_BBOX, REFERENCE_DIR, SYSTEM_DISCLAIMER_NOTICE
+from backend.config import GEO_DIR, KALU_GANGA_BBOX, KEY_MONITORING_STATIONS, REFERENCE_DIR, SYSTEM_DISCLAIMER_NOTICE
 from backend.src.data.data_catalog import global_catalog
 from backend.src.data.historical_baseline import HistoricalBaselinePipeline
 from backend.src.data.open_meteo_collector import COLOMBO_TZ
 from backend.src.features.data_quality import DataQualityValidator
 from backend.src.features.feature_schema import FeatureVector, ProvenanceLabel
+from backend.src.gis.river_watershed_service import RiverWatershedService
+from backend.src.gis.sri_lanka_boundary_validator import SriLankaBoundaryValidator
 from backend.src.gis.study_area_validator import StudyAreaValidator
+from backend.src.gis.terrain_service import TerrainService
 from backend.src.models.flood_risk_engine import FloodRiskEngine
 from backend.src.models.landslide_risk_engine import LandslideContextInputs, LandslideRiskEngine
 from backend.src.models.uncertainty import UncertaintyReporter
+from backend.src.services.weather_service import WeatherService
 from backend.src.api.schemas import (
     AssessmentInputBase,
     CombinedAssessmentRequest,
@@ -31,13 +35,22 @@ from backend.src.api.schemas import (
 class AssessmentService:
     """Service layer orchestrating flood, landslide, and data-availability workflows."""
 
-    def __init__(self):
+    def __init__(
+        self,
+        weather_service: Optional[WeatherService] = None,
+        terrain_service: Optional[TerrainService] = None,
+        river_service: Optional[RiverWatershedService] = None,
+    ):
         self.validator = DataQualityValidator()
         self.flood_engine = FloodRiskEngine(validator=self.validator)
         self.landslide_engine = LandslideRiskEngine(validator=self.validator)
         self.uncertainty_reporter = UncertaintyReporter()
         self.baseline_pipeline = HistoricalBaselinePipeline(validator=self.validator)
         self.study_area_validator = StudyAreaValidator()
+        self.boundary_validator = SriLankaBoundaryValidator()
+        self.weather_service = weather_service or WeatherService(validator=self.validator)
+        self.terrain_service = terrain_service or TerrainService(study_area_validator=self.study_area_validator)
+        self.river_service = river_service or RiverWatershedService(study_area_validator=self.study_area_validator)
 
     def _to_mm(self, val: Optional[float], unit: str, resolution: str = "hourly") -> Optional[float]:
         if val is None:
@@ -46,6 +59,11 @@ class AssessmentService:
 
     def _build_feature_vector(self, req: AssessmentInputBase) -> FeatureVector:
         """Convert validated API input into a causal FeatureVector with normalized units/timestamps."""
+        geo_check = self.boundary_validator.validate(req.latitude, req.longitude)
+        if not geo_check.is_valid:
+            raise ValueError(
+                f"Coordinates ({req.latitude}, {req.longitude}) are outside supported Sri Lanka land territory: {geo_check.reason}"
+            )
         norm_dt = self.validator.parse_and_normalize_timestamp(req.observation_time)
         unit = req.rainfall_unit
 
@@ -95,11 +113,12 @@ class AssessmentService:
         """Execute flood risk assessment and attach structured uncertainty report."""
         fv = self._build_feature_vector(req)
         now_dt = datetime.now(COLOMBO_TZ)
-        # Server enforces is_verified_river_geometry=False (no client override allowed)
+        # Server enforces unverified river geometry and unvalidated hydrology flags (no client override allowed)
         result = self.flood_engine.assess(
             fv,
             district=req.district,
             is_verified_river_geometry=False,
+            is_hydrology_validated=False,
             assessment_time=now_dt,
         )
         uncertainty = self.uncertainty_reporter.build_from_flood_assessment(result)
@@ -119,6 +138,7 @@ class AssessmentService:
             "uncertainty_report": uncertainty.to_dict(),
             "data_provenance": result.data_sources,
             "data_freshness": result.data_freshness,
+            "excluded_unvalidated_indicators": result.excluded_unvalidated_indicators,
             "input_basis_note": self._input_basis_note(req),
             "disclaimer": result.disclaimer,
             "_raw_assessment": result,
@@ -128,7 +148,7 @@ class AssessmentService:
         """Execute landslide risk assessment and attach structured uncertainty report."""
         fv = self._build_feature_vector(req)
         now_dt = datetime.now(COLOMBO_TZ)
-        # Server enforces unverified soil/geology/land-cover flags
+        # Server enforces unverified soil/geology/land-cover and unvalidated hydrology flags
         ctx = LandslideContextInputs(
             soil_moisture_pct=req.soil_moisture_pct,
             is_verified_soil_geology=False,
@@ -138,6 +158,7 @@ class AssessmentService:
             fv,
             context=ctx,
             district=req.district,
+            is_hydrology_validated=False,
             assessment_time=now_dt,
         )
         uncertainty = self.uncertainty_reporter.build_from_landslide_assessment(result)
@@ -158,6 +179,7 @@ class AssessmentService:
             "uncertainty_report": uncertainty.to_dict(),
             "data_provenance": result.data_sources,
             "data_freshness": result.data_freshness,
+            "excluded_unvalidated_indicators": result.excluded_unvalidated_indicators,
             "input_basis_note": self._input_basis_note(req),
             "disclaimer": result.disclaimer,
             "_raw_assessment": result,
@@ -172,6 +194,211 @@ class AssessmentService:
         raw_landslide = landslide_out.pop("_raw_assessment")
         consistency = self.uncertainty_reporter.check_cross_engine_consistency(raw_flood, raw_landslide)
 
+        return {
+            "assessment_id": str(uuid.uuid4()),
+            "assessment_timestamp": datetime.now(COLOMBO_TZ).isoformat(),
+            "flood_assessment": flood_out,
+            "landslide_assessment": landslide_out,
+            "cross_engine_consistency": consistency,
+            "disclaimer": SYSTEM_DISCLAIMER_NOTICE["en"],
+        }
+
+    def _resolve_automatic_features(
+        self,
+        station_id: str,
+        reference_time: Optional[datetime] = None,
+    ):
+        if station_id not in KEY_MONITORING_STATIONS:
+            raise ValueError(f"Unknown station_id '{station_id}'.")
+        station = KEY_MONITORING_STATIONS[station_id]
+        now_dt = (reference_time or datetime.now(COLOMBO_TZ)).astimezone(COLOMBO_TZ)
+        fv, meta = self.weather_service.build_station_features(station_id, reference_time=now_dt)
+        terrain = self.terrain_service.get_station_terrain(station_id)
+        river = self.river_service.get_station_river_context(station_id)
+
+        if fv is None or meta.get("is_synthetic", False):
+            fv = FeatureVector(
+                station_id=station_id,
+                latitude=station.latitude,
+                longitude=station.longitude,
+                observation_time=now_dt.isoformat(),
+                provenance_by_feature={"rainfall_features": ProvenanceLabel.MODEL_ESTIMATED.value},
+            )
+            basis_note = (
+                f"No validated Open-Meteo weather data available for {station.name_en} ({station_id}); "
+                "returning Insufficient Data without fabricating rainfall."
+            )
+        else:
+            basis_note = (
+                f"Automated assessment using validated Open-Meteo NWP model-estimated weather data "
+                f"for {station.name_en} ({station_id}) [freshness: {meta['data_freshness']}]."
+            )
+            if terrain.get("dem_available") and not terrain.get("is_synthetic", False):
+                fv.elevation_m = terrain.get("elevation_m")
+                fv.slope_degrees = terrain.get("slope_degrees")
+                fv.aspect_degrees = terrain.get("aspect_degrees")
+                if terrain.get("hydrologically_conditioned", False):
+                    fv.flow_accumulation_cells = terrain.get("flow_accumulation_cells")
+                    fv.twi = terrain.get("twi")
+                fv.provenance_by_feature["terrain_dem_features"] = ProvenanceLabel.SATELLITE_ESTIMATED.value
+
+        terrain_meta = {
+            "dem_available": bool(terrain.get("dem_available", False)),
+            "dem_source": terrain.get("dem_source"),
+            "resolution": terrain.get("resolution"),
+            "hydrologically_conditioned": bool(terrain.get("hydrologically_conditioned", False)),
+            "hydrology_validated": bool(terrain.get("hydrology_validated", False)),
+            "source_dataset_status": terrain.get("source_dataset_status", "UNAVAILABLE"),
+            "hydrological_derivatives_status": terrain.get("hydrological_derivatives_status", "UNAVAILABLE"),
+            "research_suitability_status": terrain.get("research_suitability_status", "RESEARCH_PROTOTYPE_NOT_VALIDATED"),
+            "terrain_data_quality": terrain.get("terrain_data_quality", "UNAVAILABLE"),
+            "processing_timestamp": terrain.get("processing_timestamp"),
+            "missing_reasons": terrain.get("missing_reasons", []),
+        }
+        river_meta = {
+            "river_network_available": bool(river.get("river_network_available", False)),
+            "verified_river_available": bool(river.get("verified_river_available", False)),
+            "candidate_river_available": bool(river.get("candidate_river_available", False)),
+            "is_verified_river_geometry": bool(river.get("is_verified_river_geometry", False)),
+            "river_data_source": river.get("river_data_source"),
+            "river_provenance": river.get("river_provenance", "unavailable"),
+            "source_resolution": river.get("source_resolution"),
+            "watershed_boundary_verified": bool(river.get("watershed_boundary_verified", False)),
+            "nearest_river_distance_m": river.get("nearest_river_distance_m"),
+            "nearest_river_distance_km": river.get("nearest_river_distance_km"),
+            "nearest_river_id": river.get("nearest_river_id"),
+            "nearest_river_name": river.get("nearest_river_name"),
+            "projected_crs": river.get("projected_crs", "EPSG:32644"),
+            "processing_status": river.get("processing_status", "UNAVAILABLE"),
+        }
+        return station, now_dt, fv, meta, terrain_meta, river_meta, basis_note
+
+    def assess_flood_automatic(
+        self,
+        station_id: str = "KG-RAT",
+        district: Optional[str] = None,
+        reference_time: Optional[datetime] = None,
+    ) -> Dict[str, Any]:
+        """Run flood risk assessment from the latest validated Open-Meteo weather data."""
+        station, now_dt, fv, meta, terrain_meta, river_meta, basis_note = self._resolve_automatic_features(
+            station_id, reference_time=reference_time
+        )
+        result = self.flood_engine.assess(
+            fv,
+            district=district or station.district,
+            is_verified_river_geometry=False,
+            is_hydrology_validated=bool(terrain_meta.get("hydrology_validated", False)),
+            assessment_time=now_dt,
+        )
+        uncertainty = self.uncertainty_reporter.build_from_flood_assessment(result)
+        return {
+            "assessment_id": str(uuid.uuid4()),
+            "assessment_timestamp": now_dt.isoformat(),
+            "station_id": result.station_id,
+            "reference_location": {
+                "station_id": station.id,
+                "name": station.name_en,
+                "district": station.district,
+                "latitude": station.latitude,
+                "longitude": station.longitude,
+                "is_verified_physical_gauge": False,
+            },
+            "risk_category": result.risk_category,
+            "is_official_warning": False,
+            "provisional_composite_index": result.provisional_composite_index,
+            "indicators": result.indicators,
+            "available_features": result.available_features,
+            "missing_features": result.missing_features,
+            "evidence_quality": result.evidence_quality,
+            "evidence_quality_reason": result.evidence_quality_reason,
+            "uncertainty_report": uncertainty.to_dict(),
+            "data_provenance": result.data_sources,
+            "data_source": meta["data_source"],
+            "data_freshness": meta["data_freshness"] if not meta["data_available"] else result.data_freshness,
+            "is_synthetic": bool(meta.get("is_synthetic", False)),
+            "model_calibration_status": "UNVALIDATED_PROVISIONAL_WEIGHTS",
+            "excluded_unvalidated_indicators": result.excluded_unvalidated_indicators,
+            "terrain_metadata": terrain_meta,
+            "river_metadata": river_meta,
+            "input_basis_note": basis_note,
+            "disclaimer": result.disclaimer,
+            "_raw_assessment": result,
+        }
+
+    def assess_landslide_automatic(
+        self,
+        station_id: str = "KG-RAT",
+        district: Optional[str] = None,
+        reference_time: Optional[datetime] = None,
+    ) -> Dict[str, Any]:
+        """Run landslide risk assessment from the latest validated Open-Meteo rainfall and soil moisture."""
+        station, now_dt, fv, meta, terrain_meta, river_meta, basis_note = self._resolve_automatic_features(
+            station_id, reference_time=reference_time
+        )
+        ctx = LandslideContextInputs(
+            soil_moisture_pct=meta.get("soil_moisture_0_to_7cm_pct"),
+            is_verified_soil_geology=False,
+            is_verified_land_cover=False,
+        )
+        result = self.landslide_engine.assess(
+            fv,
+            context=ctx,
+            district=district or station.district,
+            is_hydrology_validated=bool(terrain_meta.get("hydrology_validated", False)),
+            assessment_time=now_dt,
+        )
+        uncertainty = self.uncertainty_reporter.build_from_landslide_assessment(result)
+        return {
+            "assessment_id": str(uuid.uuid4()),
+            "assessment_timestamp": now_dt.isoformat(),
+            "station_id": result.station_id,
+            "reference_location": {
+                "station_id": station.id,
+                "name": station.name_en,
+                "district": station.district,
+                "latitude": station.latitude,
+                "longitude": station.longitude,
+                "is_verified_physical_gauge": False,
+            },
+            "risk_category": result.risk_category,
+            "is_official_warning": False,
+            "provisional_composite_index": result.provisional_composite_index,
+            "nbro_reference_check": result.nbro_reference_check,
+            "indicators": result.indicators,
+            "available_features": result.available_features,
+            "missing_features": result.missing_features,
+            "evidence_quality": result.evidence_quality,
+            "evidence_quality_reason": result.evidence_quality_reason,
+            "uncertainty_report": uncertainty.to_dict(),
+            "data_provenance": result.data_sources,
+            "data_source": meta["data_source"],
+            "data_freshness": meta["data_freshness"] if not meta["data_available"] else result.data_freshness,
+            "is_synthetic": bool(meta.get("is_synthetic", False)),
+            "model_calibration_status": "UNVALIDATED_PROVISIONAL_WEIGHTS",
+            "excluded_unvalidated_indicators": result.excluded_unvalidated_indicators,
+            "terrain_metadata": terrain_meta,
+            "river_metadata": river_meta,
+            "input_basis_note": basis_note,
+            "disclaimer": result.disclaimer,
+            "_raw_assessment": result,
+        }
+
+    def assess_combined_automatic(
+        self,
+        station_id: str = "KG-RAT",
+        district: Optional[str] = None,
+        reference_time: Optional[datetime] = None,
+    ) -> Dict[str, Any]:
+        """Run independent flood and landslide automatic assessments from validated weather data."""
+        flood_out = self.assess_flood_automatic(
+            station_id=station_id, district=district, reference_time=reference_time
+        )
+        landslide_out = self.assess_landslide_automatic(
+            station_id=station_id, district=district, reference_time=reference_time
+        )
+        raw_flood = flood_out.pop("_raw_assessment")
+        raw_landslide = landslide_out.pop("_raw_assessment")
+        consistency = self.uncertainty_reporter.check_cross_engine_consistency(raw_flood, raw_landslide)
         return {
             "assessment_id": str(uuid.uuid4()),
             "assessment_timestamp": datetime.now(COLOMBO_TZ).isoformat(),
@@ -208,14 +435,50 @@ class AssessmentService:
                 "freshness": "static_reference",
             })
 
-        missing_datasets = [
-            {
+        missing_datasets = []
+        terrain_sum = self.terrain_service.get_terrain_summary()
+        if terrain_sum.get("dem_available"):
+            locally_available.append({
+                "name": "Copernicus DEM GLO-30 (Clipped Kalu Ganga AOI)",
+                "path": "data/geo/dem/kalu_ganga_copernicus_glo30_clipped.tif",
+                "data_type": "source_verified_dem_unvalidated_hydrology",
+                "freshness": terrain_sum.get("processing_timestamp", "static"),
+            })
+        else:
+            missing_datasets.append({
                 "name": "Copernicus DEM GLO-30 (N06E079, N06E080)",
                 "status": "MISSING_LOCAL_FILES",
                 "reason": "GeoTIFF tiles not yet downloaded from Copernicus Data Space Ecosystem.",
+            })
+
+        rivers_candidate_path = Path(GEO_DIR) / "rivers" / "kalu_ganga_hydrorivers_candidate.geojson"
+        if rivers_candidate_path.exists():
+            locally_available.append({
+                "name": "HydroSHEDS HydroRIVERS v1.0 (Kalu Ganga Candidate MAIN_RIV=41407423)",
+                "path": "data/geo/rivers/kalu_ganga_hydrorivers_candidate.geojson",
+                "data_type": "hydrosheds_candidate_unverified",
+                "is_verified_river_geometry": False,
+                "freshness": "static_candidate",
+            })
+
+        watershed_candidate_path = Path(GEO_DIR) / "watersheds" / "kalu_ganga_hydrobasins_l08_candidate.geojson"
+        if watershed_candidate_path.exists():
+            locally_available.append({
+                "name": "HydroSHEDS HydroBASINS v1.c Level 08 (Kalu Ganga Candidate MAIN_BAS=4080049010)",
+                "path": "data/geo/watersheds/kalu_ganga_hydrobasins_l08_candidate.geojson",
+                "data_type": "hydrosheds_candidate_unverified",
+                "is_verified_watershed": False,
+                "freshness": "static_candidate",
+            })
+
+        missing_datasets.extend([
+            {
+                "name": "In-Situ Rain & River-Stage Gauge Time-Series (Met Dept / Irrigation Dept)",
+                "status": "MISSING_LOCAL_FILES",
+                "reason": "Only static threshold criteria exist; zero physical sensor time-series are ingested.",
             },
             {
-                "name": "Historical Rainfall Archives (CHIRPS / GPM IMERG / ERA5)",
+                "name": "Historical Rainfall Archives (CHIRPS v3 / GPM IMERG / ERA5)",
                 "status": "MISSING_LOCAL_FILES",
                 "reason": "No local files found in data/historical/.",
             },
@@ -229,7 +492,12 @@ class AssessmentService:
                 "status": "MISSING_LOCAL_FILES",
                 "reason": "Not yet ingested locally.",
             },
-        ]
+            {
+                "name": "Verified Government River Network & Official Watershed Polygons",
+                "status": "MISSING_LOCAL_FILES",
+                "reason": "Only ~500m unverified HydroSHEDS candidates exist locally.",
+            },
+        ])
 
         catalog_sources = [d.to_dict() for d in global_catalog.list_datasets()]
 

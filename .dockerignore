@@ -1,0 +1,56 @@
+# ClimateGuard AI — Docker Build Context Exclusions (Phase 1 Optimization)
+# Excludes non-runtime code, virtual environments, caches, and 1.33 GB of offline/raw research datasets.
+
+# Version control & IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local environments & secrets
+.env
+.env.*
+!.env.example
+.venv/
+.venv-gis/
+env/
+venv/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend & documentation (deployed separately)
+frontend/
+docs/
+README.md
+PROJECT_STATUS.md
+render.yaml
+
+# Non-runtime backend scripts & tests
+backend/scripts/
+backend/tests/
+backend/pytest.ini
+
+# Exclude all data by default, then allowlist only runtime-required files
+data/**
+!data/weather.db
+!data/geo/
+!data/geo/kalu_ganga_basin.geojson
+!data/geo/rivers/
+!data/geo/rivers/kalu_ganga_hydrorivers_candidate.geojson
+!data/geo/watersheds/
+!data/geo/watersheds/kalu_ganga_hydrobasins_l08_candidate.geojson
+!data/geo/dem/
+!data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc
+!data/geo/dem/kalu_ganga_copernicus_glo30_clipped.asc.meta.json
+!data/geo/dem/kalu_ganga_copernicus_glo30_clipped.tif
+!data/geo/dem/kalu_ganga_terrain_summary.json
+!data/reference/
+!data/reference/official_thresholds.json

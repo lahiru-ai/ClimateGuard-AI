@@ -1,0 +1,142 @@
+{
+  "dataset_id": "esa-worldcover-2021-v200-n06e078",
+  "dataset_title": "ESA WorldCover 10m 2021 v200 Land Cover Map (Tile N06E078 & Kalu Ganga AOI)",
+  "publisher": "European Space Agency (ESA) WorldCover Consortium",
+  "official_source_url": "https://esa-worldcover.org/en/data-access",
+  "download_urls": [
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif"
+  ],
+  "retrieved_at_utc": "2026-11-29T08:23:50.768032+00:00",
+  "version": "v200 (2021 epoch, 10 m)",
+  "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+  "attribution": "ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+  "files": [
+    {
+      "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+      "size_bytes": 34407738,
+      "sha256": "a2de57f330a5a2e36014a3d0e86e8538f3b014d6ed8d7070165a2288a8e4b899",
+      "format": "GeoTIFF (COG)"
+    },
+    {
+      "path": "data/processed/worldcover_2021/worldcover_2021_v200_kalu_ganga_aoi_epsg4326.tif",
+      "size_bytes": 1937208,
+      "sha256": "d768c012858b7a761d960b2e4e1416ed807bd9dced4e3c0cd5978dadf0fc1ea9",
+      "format": "GeoTIFF"
+    },
+    {
+      "path": "data/processed/worldcover_2021/worldcover_2021_kalu_ganga_aoi_class_stats.csv",
+      "size_bytes": 377,
+      "sha256": "aeddaacf3c687ef8590a4336cc6a05adbc4561a866bda725002c8f56680a2ebe",
+      "format": "CSV"
+    }
+  ],
+  "crs": "EPSG:4326 (WGS 84 Geographic Grid, 1/12000 deg ~ 10 m)",
+  "resolution": "10 m nominal (0.000083333 deg)",
+  "spatial_extent": {
+    "raw_tile_bounds": [
+      78.0,
+      6.0,
+      81.0,
+      9.0
+    ],
+    "aoi_clip_bounds": [
+      79.9,
+      6.4,
+      80.7,
+      6.95
+    ]
+  },
+  "temporal_extent": {
+    "epoch": "2021-01-01 to 2021-12-31"
+  },
+  "variables_or_fields": [
+    "Map (11 discrete ESA WorldCover land cover codes: 10..100, 0=NoData)"
+  ],
+  "units": {
+    "Map": "categorical UN-LCCS land cover code"
+  },
+  "nodata_representation": "0.0 (uint8)",
+  "record_or_dimension_summary": {
+    "raw_pixels": [
+      36000,
+      36000
+    ],
+    "aoi_pixels": [
+      6600,
+      9600
+    ],
+    "valid_aoi_pixels": 63360000
+  },
+  "missing_value_statistics": {
+    "nodata_pixels_in_aoi": 0,
+    "nodata_pct": 0.0
+  },
+  "validation_results": {
+    "unexpected_class_codes": [],
+    "class_distribution": [
+      {
+        "class_code": 10,
+        "class_name": "Tree cover",
+        "pixel_count": 55015093,
+        "pct_of_valid": 86.829,
+        "approx_area_km2": 4671.269
+      },
+      {
+        "class_code": 80,
+        "class_name": "Permanent water bodies",
+        "pixel_count": 3141593,
+        "pct_of_valid": 4.958,
+        "approx_area_km2": 266.749
+      },
+      {
+        "class_code": 30,
+        "class_name": "Grassland",
+        "pixel_count": 2212649,
+        "pct_of_valid": 3.492,
+        "approx_area_km2": 187.874
+      },
+      {
+        "class_code": 50,
+        "class_name": "Built-up",
+        "pixel_count": 1674025,
+        "pct_of_valid": 2.642,
+        "approx_area_km2": 142.14
+      },
+      {
+        "class_code": 40,
+        "class_name": "Cropland",
+        "pixel_count": 1133819,
+        "pct_of_valid": 1.789,
+        "approx_area_km2": 96.271
+      },
+      {
+        "class_code": 90,
+        "class_name": "Herbaceous wetland",
+        "pixel_count": 80133,
+        "pct_of_valid": 0.126,
+        "approx_area_km2": 6.804
+      },
+      {
+        "class_code": 20,
+        "class_name": "Shrubland",
+        "pixel_count": 65626,
+        "pct_of_valid": 0.104,
+        "approx_area_km2": 5.572
+      },
+      {
+        "class_code": 60,
+        "class_name": "Bare / sparse vegetation",
+        "pixel_count": 37062,
+        "pct_of_valid": 0.058,
+        "approx_area_km2": 3.147
+      }
+    ]
+  },
+  "known_limitations": [
+    "2021 static snapshot: does not capture post-2021 land-use clearing, peri-urban expansion, or plantation replanting.",
+    "Tree cover (code 10) conflates natural wet-zone tropical rainforest (e.g. Sinharaja) with rubber, tea shade trees, and home-garden agroforestry, which differ significantly in root reinforcement and interception capacity.",
+    "Built-up class (code 50) represents 10 m impervious-surface classification rather than cadastral building footprints."
+  ],
+  "acquisition_status": "ACQUIRED_VALIDATED",
+  "scientific_suitability_status": "ACQUIRED_VALIDATED"
+}

@@ -1,0 +1,112 @@
+{
+  "manifest_id": "climateguard-national-rainfall-analysis",
+  "generated_at_utc": "2026-12-06T12:16:48.040515+00:00",
+  "district_assignment_method": "Exact pixel-centre point-in-polygon against lka_admin2.geojson (25 districts, mutually exclusive)",
+  "complete_years_rule": "Full calendar years only (1981-2025 RNL, 1998-2025 SAT); 2026 (Jan-Oct) excluded from full-year summaries",
+  "csv_outputs": {
+    "annual_rainfall_summary": {
+      "path": "data/processed/national/rainfall/analysis/annual_rainfall_summary.csv",
+      "rows": 75,
+      "size_bytes": 6267,
+      "sha256": "47af23c734689afe5fa796208002bd0bd6bc97f58fb34c481b76506f0662e02e"
+    },
+    "monthly_climatology": {
+      "path": "data/processed/national/rainfall/analysis/monthly_climatology.csv",
+      "rows": 24,
+      "size_bytes": 1051,
+      "sha256": "155d2de699a38f75b9d660fcd4cb2f10cc723c37641f1ff3ffa650e849ca449e"
+    },
+    "district_rainfall_summary": {
+      "path": "data/processed/national/rainfall/analysis/district_rainfall_summary.csv",
+      "rows": 50,
+      "size_bytes": 3564,
+      "sha256": "58daac3af944afe2de29a0954973a13dc8d8fcd9c1884fbbd2bcbd0a6aaae22f"
+    },
+    "extreme_rainfall_summary": {
+      "path": "data/processed/national/rainfall/analysis/extreme_rainfall_summary.csv",
+      "rows": 2,
+      "size_bytes": 522,
+      "sha256": "db0100fee4247b0ec3709c6eb82e035a629a10736b2b4a3b860060cd1052a3b1"
+    },
+    "rnl_sat_comparison": {
+      "path": "data/processed/national/rainfall/analysis/rnl_sat_comparison.csv",
+      "rows": 34,
+      "size_bytes": 1975,
+      "sha256": "c2ac29d2bcd4616e9403ec24812e9d52ad311ea88ff5da8bff78c8bdd33a2b7e"
+    }
+  },
+  "map_outputs": [
+    {
+      "path": "data/processed/national/rainfall/analysis/maps/rnl_mean_annual_mm_1981_2025.tif",
+      "size_bytes": 9034,
+      "sha256": "eefd4baa21ceee6d3e485e865faf0f5424022f79a9b39a0394ceb9b2c441a702"
+    },
+    {
+      "path": "data/processed/national/rainfall/analysis/maps/rnl_heavy_rain_freq_50mm_pct_1981_2025.tif",
+      "size_bytes": 5332,
+      "sha256": "c46a624f92aa6e03ea27056226be58e534a70b2424b2825809ad981a85a9be7f"
+    },
+    {
+      "path": "data/processed/national/rainfall/analysis/maps/sat_mean_annual_mm_1998_2025.tif",
+      "size_bytes": 9047,
+      "sha256": "6922c6be87ee9f7240cdedb88c740223dada8882b766d5a3cb76611bbcb2f7d5"
+    },
+    {
+      "path": "data/processed/national/rainfall/analysis/maps/sat_heavy_rain_freq_50mm_pct_1998_2025.tif",
+      "size_bytes": 5334,
+      "sha256": "74dfdd7fd6078d0e0af25b3ed619f84fa3c6a3baef9f4e6843fb19cb9bf351c1"
+    },
+    {
+      "path": "data/processed/national/rainfall/analysis/maps/rnl_minus_sat_mean_bias_mm_day_1998_2026.tif",
+      "size_bytes": 8974,
+      "sha256": "9e4b83f4ef3ee577772b02bec0445c5f09eca65ec57bcf3b1b27808896f078c9"
+    }
+  ],
+  "extreme_summary": {
+    "rnl": {
+      "product": "RNL",
+      "complete_years_range": "1981-2025",
+      "complete_years_count": 45,
+      "mean_annual_mm": 1935.9,
+      "interannual_sd_mm": 262.1,
+      "interannual_cv_pct": 13.54,
+      "wet_day_ge_1mm_pct": 70.61,
+      "moderate_day_ge_10mm_pct": 16.72,
+      "heavy_pixel_ge_50mm_pct": 0.929,
+      "very_heavy_pixel_ge_100mm_pct": 0.0831,
+      "rx1day_national_mean_mm": 97.78,
+      "rx3day_national_mean_mm": 210.338,
+      "rx7day_national_mean_mm": 322.797,
+      "rx14day_national_mean_mm": 492.98,
+      "max_single_pixel_1day_mm": 366.79
+    },
+    "sat": {
+      "product": "SAT",
+      "complete_years_range": "1998-2025",
+      "complete_years_count": 28,
+      "mean_annual_mm": 1993.9,
+      "interannual_sd_mm": 263.07,
+      "interannual_cv_pct": 13.19,
+      "wet_day_ge_1mm_pct": 65.42,
+      "moderate_day_ge_10mm_pct": 17.72,
+      "heavy_pixel_ge_50mm_pct": 1.561,
+      "very_heavy_pixel_ge_100mm_pct": 0.1802,
+      "rx1day_national_mean_mm": 94.986,
+      "rx3day_national_mean_mm": 209.157,
+      "rx7day_national_mean_mm": 347.673,
+      "rx14day_national_mean_mm": 502.135,
+      "max_single_pixel_1day_mm": 398.01
+    }
+  },
+  "overall_comparison": {
+    "scope": "overall_common_period",
+    "period": "1998-01-01..2026-10-31",
+    "days": 10531,
+    "rnl_mean_mm_day": 5.454,
+    "sat_mean_mm_day": 5.454,
+    "mean_bias_rnl_minus_sat_mm": 0.0,
+    "mae_mm": 1.97,
+    "rmse_mm": 3.604,
+    "pearson_r": 0.8927
+  }
+}

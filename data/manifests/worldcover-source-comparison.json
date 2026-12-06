@@ -1,0 +1,94 @@
+{
+  "local_prefix_sha256": {
+    "N03E078_64k": "9f470f23e1dc469476fbb9829d3577c6972c5f24ee007197749aa9996e82da8d",
+    "N06E081_64k": "1efdab63c67426dee789d40868199d0e34b6e3c9bbe3cdd870d22a35d686b020",
+    "N06E078_64k": "44f13e72188b58cebacbf72d62a9c3d740a827bf985930dc90c08c053b0fb154",
+    "N09E078_64k": "6d2fb52e6759d397655f3ef554f3a4817860fe909680ca0dd3be778e254d3f5f"
+  },
+  "planetary_computer": {
+    "stac_status": 200,
+    "items": [
+      {
+        "id": "ESA_WorldCover_10m_2021_v200_N09E081",
+        "href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E081_Map.tif"
+      },
+      {
+        "id": "ESA_WorldCover_10m_2021_v200_N09E078",
+        "href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E078_Map.tif"
+      },
+      {
+        "id": "ESA_WorldCover_10m_2021_v200_N06E081",
+        "href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E081_Map.tif"
+      },
+      {
+        "id": "ESA_WorldCover_10m_2021_v200_N06E078",
+        "href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif"
+      },
+      {
+        "id": "ESA_WorldCover_10m_2021_v200_N03E078",
+        "href": "https://ai4edataeuwest.blob.core.windows.net/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif"
+      }
+    ],
+    "probes": {
+      "ESA_WorldCover_10m_2021_v200_N09E078": {
+        "head_status": 200,
+        "content_length": 92254923,
+        "accept_ranges": "bytes",
+        "range_status": 206,
+        "range_64k_sha256": "6d2fb52e6759d397655f3ef554f3a4817860fe909680ca0dd3be778e254d3f5f",
+        "speed_kbps": 1.4
+      },
+      "ESA_WorldCover_10m_2021_v200_N06E081": {
+        "head_status": 200,
+        "content_length": 19310758,
+        "accept_ranges": "bytes",
+        "range_status": 206,
+        "range_64k_sha256": "1efdab63c67426dee789d40868199d0e34b6e3c9bbe3cdd870d22a35d686b020",
+        "speed_kbps": 3.5
+      },
+      "ESA_WorldCover_10m_2021_v200_N06E078": {
+        "head_status": 200,
+        "content_length": 34407738,
+        "accept_ranges": "bytes",
+        "range_status": 206,
+        "range_64k_sha256": "44f13e72188b58cebacbf72d62a9c3d740a827bf985930dc90c08c053b0fb154",
+        "speed_kbps": 64.4
+      },
+      "ESA_WorldCover_10m_2021_v200_N03E078": {
+        "head_status": 200,
+        "content_length": 2233905,
+        "accept_ranges": "bytes",
+        "range_status": 206,
+        "range_64k_sha256": "9f470f23e1dc469476fbb9829d3577c6972c5f24ee007197749aa9996e82da8d",
+        "speed_kbps": 23.3
+      }
+    }
+  },
+  "zenodo": {
+    "status": 200,
+    "matching_macrotiles": [],
+    "total_files": 18
+  },
+  "terrascope_services": {
+    "url": "https://services.terrascope.be/download/WORLDCOVER/ESA_WORLDCOVER_10M_2021_V200/MAP/ESA_WorldCover_10m_2021_v200_N03E078_Map/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif",
+    "status": 401,
+    "content_length": null,
+    "accept_ranges": null
+  },
+  "esa_worldcover2021": {
+    "url": "https://worldcover2021.esa.int/data/archive/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif",
+    "error": "HTTPSConnectionPool(host='worldcover2021.esa.int', port=443): Max retries exceeded with url: /data/archive/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif (Caused by ConnectTimeoutError(<HTTPSConnection(host='worldcover2021.esa.int', port=443) at 0x1f4a42be990>, 'Connection to worldcover2021.esa.int timed out. (connect timeout=15)'))"
+  },
+  "aws_path_style": {
+    "url": "https://s3.eu-central-1.amazonaws.com/esa-worldcover/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E078_Map.tif",
+    "status": 200,
+    "content_length": "2233905",
+    "accept_ranges": "bytes"
+  },
+  "byte_identity_64k_prefix_verified": {
+    "N03E078": true,
+    "N06E078": true,
+    "N06E081": true,
+    "N09E078": true
+  }
+}

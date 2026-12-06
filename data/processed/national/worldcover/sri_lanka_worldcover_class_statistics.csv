@@ -1,0 +1,10 @@
+class_code,class_name,valid_pixel_count,pct_of_valid_classified,approx_area_km2,nodata_pixel_count_total_grid,nodata_pixel_count_inside_adm0
+10,Tree cover,561485683,72.0294,47581.06,678476907,0
+30,Grassland,91855162,11.7835,7778.422,678476907,0
+40,Cropland,90699218,11.6352,7679.395,678476907,0
+80,Permanent water bodies,17270246,2.2155,1462.073,678476907,0
+50,Built-up,9440946,1.2111,800.285,678476907,0
+60,Bare / sparse vegetation,2966289,0.3805,250.716,678476907,0
+90,Herbaceous wetland,2490738,0.3195,210.545,678476907,0
+95,Mangroves,1669292,0.2141,141.118,678476907,0
+20,Shrubland,1645519,0.2111,138.965,678476907,0

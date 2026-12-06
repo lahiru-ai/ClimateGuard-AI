@@ -1,0 +1,664 @@
+{
+  "dataset_id": "isric-soilgrids-250m-v2-kalu-ganga",
+  "dataset_title": "ISRIC SoilGrids 250m v2.0 Predictive Soil Property Maps & Uncertainty Layers (Kalu Ganga AOI)",
+  "publisher": "ISRIC - World Soil Information",
+  "official_source_url": "https://www.isric.org/explore/soilgrids",
+  "download_urls": [
+    "https://maps.isric.org/mapserv?map=/map/clay.map&SERVICE=WCS&VERSION=1.0.0",
+    "https://maps.isric.org/mapserv?map=/map/sand.map&SERVICE=WCS&VERSION=1.0.0",
+    "https://maps.isric.org/mapserv?map=/map/silt.map&SERVICE=WCS&VERSION=1.0.0",
+    "https://maps.isric.org/mapserv?map=/map/soc.map&SERVICE=WCS&VERSION=1.0.0",
+    "https://maps.isric.org/mapserv?map=/map/bdod.map&SERVICE=WCS&VERSION=1.0.0",
+    "https://maps.isric.org/mapserv?map=/map/phh2o.map&SERVICE=WCS&VERSION=1.0.0"
+  ],
+  "retrieved_at_utc": "2026-11-29T08:41:51.115427+00:00",
+  "version": "SoilGrids v2.0 (latest, 250 m)",
+  "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
+  "attribution": "Poggio, L., de Sousa, L.M., Batjes, N.H., Heuvelink, G.B.M., Kempen, B., Ribeiro, E., Rossiter, D. (2021): SoilGrids 2.0, SOIL 7, 217-240",
+  "files": [
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 89681,
+      "sha256": "10dd820591472153bb0a592cbe5bd2c75f39d127d67c11d3f5946458567fd84c",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 65609,
+      "sha256": "d10031536298acc0631cbe25670de3661d691b585fa8e45a8a6311fdbdc3f7e2",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 85947,
+      "sha256": "9ad4045a9efa21e621d6c46ccd8c2116ae21979bc92871b93977e8819deb367b",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_5-15cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 85890,
+      "sha256": "c035cec45cb03010e74409f11aca847e28afc883a2ee73770bcb5dcd0b829f4b",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 85874,
+      "sha256": "8c5f5ce2b63d1fbc5ced280605b0d468dc0102993226c26ba95377f66b03caac",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 48477,
+      "sha256": "33dbb99d960ee4e9b52602e86b139b86b1f6c4633020d9a54258b59d045e8e0e",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 63636,
+      "sha256": "af4d004ea8cb2b545085a675038ff17e875a355772657ae46e2f9580e7671665",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 80473,
+      "sha256": "f1901d14d74c085ec7ac7166e83ee9bd59a28e6f7d221d229564ae67b02993dd",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 85860,
+      "sha256": "d2ddd387e4caa3710b0a564f0256b953790d04135168e522ca6668f13b3e0d3e",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 62908,
+      "sha256": "90d0c0ad5446c4097ad9a173107904213476c3e4ddb03d1839a83e24471aa261",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 78604,
+      "sha256": "f3dca930df23a4a241da9d85e7dbfbf3c19a225294e13860802393768ada1205",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 47596,
+      "sha256": "3c39fde1f98e85be045bf78b129a1f1fbf1411d1f5b6d435fc992378787f0bb2",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 78432,
+      "sha256": "7a4765d4484595e6f837fb4e575e105c56c72439ed8f8c7ad265a06fe1584e57",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_clay_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 47772,
+      "sha256": "8a00af4cdec74268ef84e4d26d69b5db17f632ec5daba9af7fa5ef3db4736fb3",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_0-5cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 79924,
+      "sha256": "f70138b7ceb4598a8daad32d2e3939246b23f7d2870d0fdf94524b0e1b6877ff",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 66908,
+      "sha256": "323437ba0aadf98d4880885bb1e51b95e47dc5bbe6f2f370ae2e9ccf214f4869",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 87605,
+      "sha256": "a41e430fa13a5ac64f61ea4bb03878a7fc077cf89a33808b3f8834adccb25e30",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_5-15cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 79339,
+      "sha256": "b558c5073ef71f445186762f9da699057d506492c5b90aec82d2984a6c3899d1",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 44724,
+      "sha256": "771182239877c5ba6884f5f0ca20b93e2038c59f18c89d5c4599a1fa3bc36aa8",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 78819,
+      "sha256": "a03c15f274d8c25249b2898170cc7e1cdc18066d7c0d722643cc29cdd6e0e9f6",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 83483,
+      "sha256": "a448772fd3d8062753b784c4538a7cae4607ac734c9c091368fb27b6261dcac3",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 90935,
+      "sha256": "266bc273ae7086e9492719b469cf1bbb7e483f74a8a66193127d482b2ee187a0",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 44409,
+      "sha256": "68a7864555147647f49bf965686c53caa0eccb6f32f2c631b31c01dc8753d324",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_30-60cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 79031,
+      "sha256": "76c8df768a3d08701389183b24d46c72e649284bd837839bf47e3d3b7cf71026",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 82210,
+      "sha256": "151dfd2d59ba4111aa07d987372533c9c0f4dbd29c46a7b8e6314f0f6f648018",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 94062,
+      "sha256": "a629837773970db4d78a48b2112116cdd6c780e285c93bf87cf238e553c25984",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_60-100cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 78903,
+      "sha256": "35a7282f4a53d49c02adad8d87caa707e1f270e27d7a340d331a58f8b402e68a",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 82184,
+      "sha256": "083e7372242daf11bd8e49bb63d6ba97c1601d148064d42623cdb933a2cf0d2b",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_sand_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 61092,
+      "sha256": "6f3361a3a3028ee1c20e36861fbe5a128a48d26bfc3ac4e81cf9c7ebff3e6ba4",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 60980,
+      "sha256": "f311e71780fb1775c1738eef059d5b562f4bb21ab6d5906bab57a06fa4f2f9e5",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 91588,
+      "sha256": "fa1eb09ff2b7c4c013caf2fdaab078365d0ae319a5c4604499ab87c47470dfcf",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 82555,
+      "sha256": "c988f699e84875a35e25a2ee7ff12a997e591ce46a81eb828f0413a006eeb773",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 87990,
+      "sha256": "951393319da31e9d6f4132a4b3ac90ddbd76172b2830d453084bf7a766f97d33",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 91843,
+      "sha256": "ab13bb65093f15a994f390328e66a6cd8df1d9ef73f9a2d2bd859412d4f2912e",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 51199,
+      "sha256": "383cd4b93cbd1f38ee4afef6698fb78ac39b668234f61b1643118248cb0fcdcb",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_15-30cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 82433,
+      "sha256": "5aef261f62e59e6368dc04ca8cae744ae3a7e38e2c511c734709f2230ad9684b",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_15-30cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 92016,
+      "sha256": "904424ded59c913f18f38dcea4e34085bf9dcd5c5ad0fdc806d0c65e2fc61dcd",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 51744,
+      "sha256": "51faa16621dfeeb18a529f0da11b43a793333da9f72a53483047f99341dfc876",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 82372,
+      "sha256": "69150222a88ade22e0c0ada5760ca99f3dcb21b5b2b905a4209255f04efc0dbe",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 87721,
+      "sha256": "76a52541d59da5b5a9ec735bb34a750e5bbbea2630f9ed55a89d5aee2882d91a",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 55409,
+      "sha256": "6fe5e52879e6c784e5a0965dea5ede8c45cce60713669290810f6fddfe25eb17",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 91826,
+      "sha256": "a002ce128e7c9a7c8784af8df1cba55918129102cfab0b7f857dca5bd9e8108f",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 53737,
+      "sha256": "af9da184498c09ab26a95ea2c134eb830d2c7fd74c55213074605e94853130f1",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 82288,
+      "sha256": "6fd0dadfd1d2d04d3abfa57ccbb39eda32ea383a52b1a4e1954afcc0277db948",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 87216,
+      "sha256": "6e94ab51f63dd2857e31c2897a15833b2392671188fba202b7d51ed0644b7403",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 92041,
+      "sha256": "eefdfc5b1a933f31047cb39b124d570d478328dfefbfffaeda5a0b99f69be3ac",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_silt_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 53573,
+      "sha256": "2430edf511ac9adf6369a84b360c3fb02b9eaba235b1f1efcff54de5bcf54352",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 100259,
+      "sha256": "7360569a5bc763ebfb3686788800e2ab34aab426fce04a5ccf1d4c3c53218851",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 78001,
+      "sha256": "a1ed7139f693d1a46af315520261ac42e82d0da347b0cc43211ba8e2314b5646",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 79207,
+      "sha256": "3fc029d09bb1730a850e5e6f23eeefbb141caf3940b2268867c3a32c163bc69a",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 96664,
+      "sha256": "e4df46709083f5b180f5f8cd63e82ba213b0e5b7d998967dbcb861c820e645b4",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 113628,
+      "sha256": "19edecfc2c7792be7c64cc187a1c5ef21e421f9aef78d9e2f6dc3795dd96c958",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 89620,
+      "sha256": "3bb8f926aa6198800c5553597d7511c058bad0751d954f4f964fd43e919695bd",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_15-30cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 113030,
+      "sha256": "9109c12c83d6e44b14d322a26c01ed92637789b4d4b702fd9a9fa998e7e0aeca",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 85548,
+      "sha256": "f8c96f61e3be926c22e7c849daed600612beb4e26c7661343fe574b01de64c74",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 99135,
+      "sha256": "7cb708c924f1c172a331559c325fd314fe8ad1144b750b4df16e8b6e0178d137",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_30-60cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 112496,
+      "sha256": "5cee85a3a0b5b32ebbf2d8f11bfaac7d01efb96390867b49bf20a8587ad6d3a1",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_30-60cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 50915,
+      "sha256": "a38bea6fbf46ebdf94c357929e5394b5766db7217691c740cefb8ee1bf14a4e9",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 104940,
+      "sha256": "ea99439d204251b45d55fcdf0c30dee82a12d82c3c3740e90a12cfb94b848b2f",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 77446,
+      "sha256": "41b721a118c7c3d1c3ed60e2459caf493f3aecf97177a2d25842d4e474255226",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 106311,
+      "sha256": "1fc5d6782fb296c40094fd17efce464c60c89b8a73943018c7c36f69c57b7210",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_soc_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 110601,
+      "sha256": "94f5cdaf704b13f6dc6e0ccdbce2e6d1ae567bdff6bbfd161e2a4fa39f4781ad",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_0-5cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 53368,
+      "sha256": "6803ed2e7b442b5ceb8c2bf7ca372eb8461e955f699b0940af30c0aacfdcab41",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_0-5cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 31652,
+      "sha256": "15170c44014a51cf76c3bdca498b0cfba27311a1f647a9d52832c13f94ef8bc9",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 52998,
+      "sha256": "d894e453bb9be622a0b89b1828c67c00583f9d1442d248ee8cdad59d3224575e",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 47814,
+      "sha256": "4b066c7df1b7f4ad54211e24f5d8be1248a54d106829fc37bf8eeae610145e74",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 57849,
+      "sha256": "2b9d1a5753f849c1640a7811eedf3b9c901bc8314414a1e42db0c06e1da63c7c",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 31746,
+      "sha256": "1a6d61d200882e3a3187b1223fa0036d47798d63209afba690f3bffb3a65dd46",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 52631,
+      "sha256": "532d6eb681d4c3eb1c663c22d624880c492779903db0f1a39ee83f14ce6a36b8",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 52349,
+      "sha256": "2e28559d41767ab37226186a3a431906b4ba87e2f7676aa50e030c1bfed6e25d",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 51555,
+      "sha256": "d696c2b806f4f2ade004b31e215fadf337470e49d3a8451d6d0f176c15d41590",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_15-30cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 31685,
+      "sha256": "b83776f50ca772b8a9afcce5ad9e7705374438529c5085dd5f6728fa14f228f5",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 52144,
+      "sha256": "63be5513ff2c33d35a51eba380011316562a2c7a251eddc1647e97818caaa486",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 53082,
+      "sha256": "960fb47ad429fa7c9fa7d15f14206be0236aa50ff1db0fa5380e79632d91d463",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 55788,
+      "sha256": "f59fa5dc198b9d1b9e8dc0355e8ae81306df5e8baff511b55f0e3e29a495c96f",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 30868,
+      "sha256": "7c7511c160ef8b28ad801345396fd46bb22ba82dca9de85cad3001b0b8b3f1ac",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 54269,
+      "sha256": "326afd123526a9e38f3b1c81496d68bcdfd94fb29b31692811b6b15a62bf148e",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_bdod_60-100cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 55843,
+      "sha256": "9c7e6d0b76dcfd5faf369852864e47839783b9e3f8fd75c5e1d17edf61141db2",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 30639,
+      "sha256": "6481a1d7f3d6b7df45d6139309ab57d94b47d72b63e99551dd449f679c42e38b",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 33488,
+      "sha256": "7606fa52c87f204d2a3393d046e3a3b57847027e9c63a5125cfbb41aafe2d36a",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 34150,
+      "sha256": "dd35e1fa56efbc0351b70521694ebafa6a71730e7d5602687a5beb152a55dae6",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_0-5cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 43995,
+      "sha256": "637f2873ac827e48564b161246a236a4a625750786a0543b5fd57c2dedfa28a4",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 33662,
+      "sha256": "0b3c276c5c28290eac42f5e3fc4e2931c9ef60b3b6d036135442e9eab7b13f2f",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 35624,
+      "sha256": "c9b2d290eb840026dfee5dda786159628f806bbb625ae8ef5f77c8bf98673220",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 42839,
+      "sha256": "e318075fa9a330102be97451621ee6b597e0f7cc1647c6e8eee97093f13fd445",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_5-15cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 23649,
+      "sha256": "5515c212a107eb20e2c2a4821bee8db63a43093abc8743c3a1ce194c371e7d5b",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_15-30cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 35718,
+      "sha256": "e0df91fbfb7171af4d443c9f372aba09fda8f04a6a7edbcf1ed078c7b070c0d6",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_mean_kalu_ganga_aoi.tif",
+      "size_bytes": 31234,
+      "sha256": "339efe372203eba43e2d28de56eede8b7dd245f070a94232281191222a33ad0b",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 36128,
+      "sha256": "5d14b8e3916ec357a739c49ada018d67084e56a01d652b56896d6f98835a86af",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_Q0.95_kalu_ganga_aoi.tif",
+      "size_bytes": 45183,
+      "sha256": "f1ac3e5fd9616a3202cdb1b5201ed507eaf96fca9fb07d76b4f37936b88160a0",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_30-60cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 21930,
+      "sha256": "59feb5c11593d51bbc0fa35276e437ddb8d5c2327ea0a54c0eb9f3f4e2ee8857",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_60-100cm_Q0.5_kalu_ganga_aoi.tif",
+      "size_bytes": 37073,
+      "sha256": "402618e94ec45cc25410ac1d1b5b6a94b1d419d24ebca7a3de711d877d63694e",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_60-100cm_Q0.05_kalu_ganga_aoi.tif",
+      "size_bytes": 35443,
+      "sha256": "e7efe3c6caf2be28e3796f718d6b069c6fbca3c4b5ee658e4721bec5762f2b37",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/raw/soilgrids/soilgrids_phh2o_60-100cm_uncertainty_kalu_ganga_aoi.tif",
+      "size_bytes": 22534,
+      "sha256": "3b793cb56ba38207fc63357eab3bc6613158b9650416d5b71fc9936c9d12e1fe",
+      "format": "GeoTIFF (INT16 WCS Subset)"
+    },
+    {
+      "path": "data/processed/soilgrids/soilgrids_kalu_ganga_aoi_summary.csv",
+      "size_bytes": 9779,
+      "sha256": "64ebe91f99d8103e0b44d4c6135292de81d34d71c5bb9dec55ed58c5e4d815bb",
+      "format": "CSV"
+    },
+    {
+      "path": "data/processed/soilgrids/soilgrids_validation_summary.json",
+      "size_bytes": 48853,
+      "sha256": "4f6825252be7e5aa9ba83b1d8aecd01730ebbc209cb93839c22edc5a4792f6fa",
+      "format": "JSON"
+    }
+  ],
+  "crs": "EPSG:4326 (WGS 84 WCS reprojection from native EPSG:152160 Interrupted Goode Homolosine)",
+  "resolution": "0.00225 deg (~250 m nominal)",
+  "spatial_extent": {
+    "aoi_bounds": [
+      79.9,
+      6.4,
+      80.7,
+      6.95
+    ],
+    "shape": [
+      244,
+      356
+    ]
+  },
+  "temporal_extent": {
+    "epoch": "Static global soil profile compilation (~1950-2016 WoSIS profiles)"
+  },
+  "variables_or_fields": [
+    "clay (g/kg)",
+    "sand (g/kg)",
+    "silt (g/kg)",
+    "soc (dg/kg)",
+    "bdod (cg/cm^3)",
+    "phh2o (pHx10)"
+  ],
+  "units": {
+    "clay": "g/kg",
+    "sand": "g/kg",
+    "silt": "g/kg",
+    "soc": "dg/kg",
+    "bdod": "cg/cm^3",
+    "phh2o": "pHx10"
+  },
+  "nodata_representation": "[-32768.0, 65535.0] (INT16 ocean/urban/non-soil mask)",
+  "record_or_dimension_summary": {
+    "total_layers_acquired": 94,
+    "grid_dimensions": [
+      244,
+      356
+    ]
+  },
+  "missing_value_statistics": {
+    "mean_missing_pct_across_layers": 10.14
+  },
+  "validation_results": {
+    "texture_sum_closure_check_gkg": {
+      "5-15cm_mean": {
+        "valid_pixels": 78057,
+        "sum_gkg_min": 999.0,
+        "sum_gkg_mean": 1000.0,
+        "sum_gkg_max": 1001.0
+      },
+      "30-60cm_mean": {
+        "valid_pixels": 78057,
+        "sum_gkg_min": 999.0,
+        "sum_gkg_mean": 1000.0,
+        "sum_gkg_max": 1001.0
+      }
+    }
+  },
+  "known_limitations": [
+    "MODELLED MACHINE-LEARNING PREDICTIONS (Quantile Random Forest), NOT local Sri Lankan laboratory borehole/profile measurements.",
+    "Every depth retains Q0.05, Q0.95, and `uncertainty` ((Q0.95-Q0.05)/median*10) layers because SoilGrids v2.0 prediction intervals in sparsely sampled tropical wet-zone terrain can be wide.",
+    "Urban areas and permanent water bodies are masked to NoData (~6-8% of coastal-overlapping bbox pixels); never backfill NoData with 0.",
+    "SoilGrids v2.0 predictions map topsoil to 200 cm, NOT deep regolith thickness, saprolite shear strength, or tropical lateritic slope permeability."
+  ],
+  "acquisition_status": "ACQUIRED_VALIDATED",
+  "scientific_suitability_status": "ACQUIRED_WITH_LIMITATIONS"
+}

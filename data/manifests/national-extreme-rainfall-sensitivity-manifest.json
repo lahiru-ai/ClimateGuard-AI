@@ -1,0 +1,73 @@
+{
+  "manifest_id": "climateguard-national-extreme-rainfall-sensitivity-audit",
+  "generated_at_utc": "2026-12-06T15:40:41.092452+00:00",
+  "original_outputs_verified": {
+    "verified_csv_count": 8,
+    "verified_map_count": 20,
+    "original_rnl_episodes": 885,
+    "original_sat_episodes": 802
+  },
+  "sensitivity_grid": {
+    "thresholds_mm": [
+      25.0,
+      50.0,
+      75.0,
+      100.0
+    ],
+    "coverage_pcts": [
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "max_gap_days": [
+      0,
+      1,
+      2
+    ],
+    "combinations_per_product": 48
+  },
+  "bootstrap_config": {
+    "resamples": 1000,
+    "seed": 42,
+    "level": "episode_level"
+  },
+  "csv_outputs": {
+    "episode_threshold_sensitivity": {
+      "path": "data/processed/national/rainfall/extremes/sensitivity/episode_threshold_sensitivity.csv",
+      "rows": 96,
+      "size_bytes": 5025,
+      "sha256": "1dcf9506223308d075823a031088d6b05fd2d37a50ce018a838c94b0903f31b9"
+    },
+    "desinventar_seasonality_and_clustering_audit": {
+      "path": "data/processed/national/rainfall/extremes/sensitivity/desinventar_seasonality_and_clustering_audit.csv",
+      "rows": 2,
+      "size_bytes": 267,
+      "sha256": "cc19668da4455244b3ae1cc8e877a7f5001da95eeb3b3db35c82788f4f7cbd66"
+    },
+    "desinventar_matched_background_audit": {
+      "path": "data/processed/national/rainfall/extremes/sensitivity/desinventar_matched_background_audit.csv",
+      "rows": 16,
+      "size_bytes": 1972,
+      "sha256": "b1634a25cbf9af969f0dea679e2692cb7c7070624ad4479e499c94facf2af206"
+    },
+    "rnl_sat_disagreement_by_period_threshold": {
+      "path": "data/processed/national/rainfall/extremes/sensitivity/rnl_sat_disagreement_by_period_threshold.csv",
+      "rows": 68,
+      "size_bytes": 4394,
+      "sha256": "475ed167d5fe4d665e315779cc4788a2554ae26f90bfc74bf2e09be6f25ec558"
+    },
+    "rnl_sat_disagreement_by_district": {
+      "path": "data/processed/national/rainfall/extremes/sensitivity/rnl_sat_disagreement_by_district.csv",
+      "rows": 25,
+      "size_bytes": 1891,
+      "sha256": "8f593df20efe9e4e395043bb6cc663a80114cdda547f62361431fa80f53ca7ed"
+    },
+    "rnl_sat_rolling_agreement": {
+      "path": "data/processed/national/rainfall/extremes/sensitivity/rnl_sat_rolling_agreement.csv",
+      "rows": 4,
+      "size_bytes": 355,
+      "sha256": "c9e4f77d9e35fa1d8ca45033556cc6ec2ebd7e5d68ab937488781e9176dbaebc"
+    }
+  }
+}

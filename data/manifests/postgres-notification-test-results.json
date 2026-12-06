@@ -1,0 +1,44 @@
+{
+  "manifest_id": "climateguard-postgres-notification-test-results",
+  "generated_at": "2026-12-06T22:40:00+05:30",
+  "readiness_verdicts": {
+    "sqlite_notification_readiness": "PASS",
+    "postgresql_notification_readiness": "BLOCKED"
+  },
+  "environment_blockers": {
+    "postgres_port_5432_reachable": false,
+    "psql_installed": false,
+    "psycopg_installed": false,
+    "database_url_configured": false
+  },
+  "postgresql_implementation": {
+    "repository_class": "PostgresNotificationRepository",
+    "driver": "psycopg 3 (+ optional psycopg_pool.ConnectionPool)",
+    "migration_file": "backend/migrations/001_notifications_postgres.sql",
+    "methods_implemented": [
+      "initialize",
+      "ping",
+      "get_preferences",
+      "upsert_preferences",
+      "create_subscription",
+      "list_subscriptions",
+      "delete_subscription",
+      "get_last_material_hash",
+      "has_idempotency_key",
+      "save_event_and_state",
+      "list_notifications",
+      "get_unread_count",
+      "mark_as_read"
+    ],
+    "fail_closed_no_sqlite_fallback": true,
+    "live_postgres_integration_tests": "NOT_TESTED"
+  },
+  "regression_verification": {
+    "backend_pytest_collected": 217,
+    "backend_pytest_passed": 217,
+    "backend_pytest_failed": 0,
+    "frontend_typecheck": "PASS",
+    "frontend_lint": "PASS",
+    "frontend_build": "PASS"
+  }
+}

@@ -6,6 +6,7 @@
 
 ## Key Features
 
+- **Automated Weather Data Integration**: Periodically collects Open-Meteo NWP forecast/analysis estimates (`precipitation`, `rain`, 4-depth soil moisture, `temperature_2m`) for 9 Kalu Ganga reference locations, persists validated records in SQLite (`WeatherRepository` abstraction), computes causal rolling rainfall accumulations (`1h`, `3h`, `6h`, `24h`, `72h`, `api_7d`), and feeds automatic flood and landslide assessments.
 - **Flood & Landslide Risk Assessment**: Evaluates catchment rainfall, slope steepness, elevation, and soil saturation against official NBRO and Irrigation Department thresholds.
 - **Strict Data Lineage & Provenance**: Enforces a 4-tier data classification (Measured, Remote Estimate, Model Prediction, Official Advisory) with SHA-256 audit hashes to prevent fabricated data.
 - **Trilingual AI Assistant**: Powered by local Ollama (configurable via `OLLAMA_MODEL`, default `qwen3.5:9b`) supporting **Sinhala (සිංහල)**, **Tamil (தமிழ்)**, and **English**.

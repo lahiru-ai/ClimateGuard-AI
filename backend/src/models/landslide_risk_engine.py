@@ -10,7 +10,7 @@ IMPORTANT:
 - Does NOT invent terrain, soil, geological, land-cover, or historical landslide records.
 """
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, field, asdict
 from datetime import datetime
 from enum import Enum
 from typing import Any, Dict, List, Optional, Tuple
@@ -132,6 +132,7 @@ class LandslideRiskAssessment:
     evidence_quality_reason: str
     explanation: str
     limitations: List[str]
+    excluded_unvalidated_indicators: List[str] = field(default_factory=list)
     disclaimer: str = SYSTEM_DISCLAIMER_NOTICE["en"]
 
     def to_dict(self) -> Dict[str, Any]:
@@ -277,6 +278,7 @@ class LandslideRiskEngine:
         self,
         fv: FeatureVector,
         ctx: LandslideContextInputs,
+        is_hydrology_validated: bool = False,
     ) -> IndicatorResult:
         inputs_used: List[str] = []
         missing: List[str] = []
@@ -304,8 +306,12 @@ class LandslideRiskEngine:
             missing.append("soil_moisture_pct")
 
         if fv.twi is not None:
-            inputs_used.append("twi")
-            ratios.append(self._clamp01(fv.twi / 15.0))
+            if is_hydrology_validated:
+                inputs_used.append("twi")
+                ratios.append(self._clamp01(fv.twi / 15.0))
+            else:
+                # Gate unvalidated TWI out of antecedent wetness scoring until independently validated
+                missing.append("twi (excluded: unvalidated hydrology)")
         else:
             missing.append("twi")
 
@@ -319,11 +325,20 @@ class LandslideRiskEngine:
             available=available,
             input_features=inputs_used,
             missing_features=missing,
-            calculation_method="Mean of available normalized 24h/72h/API-7d rainfall, soil moisture, and valid TWI [PROVISIONAL]",
+            calculation_method=(
+                "Mean of available normalized 24h/72h/API-7d rainfall, soil moisture"
+                + (", and validated TWI" if is_hydrology_validated else " [unvalidated TWI excluded]")
+                + " [PROVISIONAL]"
+            ),
             unit="normalized_index_0_to_1",
             data_source=source,
-            limitations="Pore-water pressure build-up in saprolite cannot be directly measured from rainfall proxies alone.",
-            confidence_implication="Reduced confidence when 72h, API-7d, or verified TWI are missing.",
+            limitations=(
+                "Pore-water pressure build-up in saprolite cannot be directly measured from rainfall proxies alone; "
+                "unvalidated DEM-derived TWI is excluded until hydrologically validated."
+                if not is_hydrology_validated
+                else "Pore-water pressure build-up in saprolite cannot be directly measured from rainfall proxies alone."
+            ),
+            confidence_implication="Reduced confidence when 72h, API-7d, or validated hydrological context are missing.",
         )
 
     def _compute_slope_terrain_indicator(self, fv: FeatureVector) -> IndicatorResult:
@@ -541,6 +556,7 @@ class LandslideRiskEngine:
         context: Optional[LandslideContextInputs] = None,
         historical_events: Optional[List[HistoricalEventRecord]] = None,
         district: Optional[str] = None,
+        is_hydrology_validated: bool = False,
         assessment_time: Optional[datetime] = None,
     ) -> LandslideRiskAssessment:
         """Produce a complete, explainable, confidence-aware landslide risk assessment."""
@@ -553,11 +569,17 @@ class LandslideRiskEngine:
 
         nbro_ref = self._evaluate_nbro_reference(fv)
         ind_intensity = self._compute_rainfall_intensity_indicator(fv)
-        ind_antecedent = self._compute_antecedent_wetness_indicator(fv, ctx)
+        ind_antecedent = self._compute_antecedent_wetness_indicator(
+            fv, ctx, is_hydrology_validated=is_hydrology_validated
+        )
         ind_slope = self._compute_slope_terrain_indicator(fv)
         ind_soil = self._compute_soil_geology_indicator(ctx)
         ind_lc = self._compute_land_cover_indicator(ctx)
         ind_hist = self._compute_historical_landslide_indicator(fv, historical_events=historical_events, district=district)
+
+        excluded_unvalidated: List[str] = []
+        if fv.twi is not None and not is_hydrology_validated:
+            excluded_unvalidated.append("twi (unvalidated D8 hydrology)")
 
         indicators_list = [ind_intensity, ind_antecedent, ind_slope, ind_soil, ind_lc, ind_hist]
         weight_map = {
@@ -614,6 +636,10 @@ class LandslideRiskEngine:
         ]
         if not ind_slope.available:
             limitations.append("Slope/terrain indicator unavailable: real Copernicus DEM not provided (reduced-capability mode).")
+        if fv.twi is not None and not is_hydrology_validated:
+            limitations.append(
+                "Unvalidated D8-derived TWI is excluded from landslide wetness scoring until hydrologically validated."
+            )
         if fv.provenance_by_feature.get("rainfall_features") == ProvenanceLabel.SYNTHETIC_TEST_DATA.value:
             limitations.append("Assessment driven by SYNTHETIC_TEST_DATA; for software verification only.")
 
@@ -645,4 +671,5 @@ class LandslideRiskEngine:
             evidence_quality_reason=ev_reason,
             explanation=explanation,
             limitations=limitations,
+            excluded_unvalidated_indicators=excluded_unvalidated,
         )

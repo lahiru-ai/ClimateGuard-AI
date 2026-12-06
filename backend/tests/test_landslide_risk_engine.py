@@ -220,6 +220,30 @@ class TestLandslideRiskEngine(unittest.TestCase):
         r2 = self.engine.assess(fv, assessment_time=self.obs_time).to_dict()
         self.assertEqual(r1, r2)
 
+    def test_unvalidated_twi_is_excluded_by_default(self):
+        """Unvalidated D8-derived TWI must be excluded from wetness scoring unless hydrology is validated."""
+        fv = self._make_fv(
+            elevation_m=118.95,
+            slope_degrees=13.88,
+            aspect_degrees=52.27,
+            twi=8.195,
+            provenance_by_feature={
+                "rainfall_features": ProvenanceLabel.MODEL_ESTIMATED.value,
+                "terrain_dem_features": ProvenanceLabel.SATELLITE_ESTIMATED.value,
+            },
+        )
+        ctx = LandslideContextInputs(soil_moisture_pct=90.0)
+        res_gated = self.engine.assess(fv, context=ctx, assessment_time=self.obs_time)
+        res_validated = self.engine.assess(
+            fv, context=ctx, is_hydrology_validated=True, assessment_time=self.obs_time
+        )
+
+        self.assertNotIn("twi", res_gated.indicators["antecedent_rainfall_wetness"]["input_features"])
+        self.assertIn("twi (excluded: unvalidated hydrology)", res_gated.missing_features)
+        self.assertIn("twi (unvalidated D8 hydrology)", res_gated.excluded_unvalidated_indicators)
+        self.assertNotEqual(res_gated.provisional_composite_index, res_validated.provisional_composite_index)
+        self.assertIn("twi", res_validated.indicators["antecedent_rainfall_wetness"]["input_features"])
+
 
 if __name__ == "__main__":
     unittest.main()

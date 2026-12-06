@@ -10,6 +10,7 @@ execution in pure-NumPy environments.
 """
 
 from dataclasses import dataclass, asdict
+import heapq
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import json
@@ -38,6 +39,7 @@ class RasterMetadata:
     dtype: str = "float32"
     data_source: str = "Unspecified"
     is_synthetic: bool = False
+    is_hydrologically_conditioned: bool = False
 
     @property
     def bounds(self) -> Tuple[float, float, float, float]:
@@ -174,42 +176,72 @@ class SpatialTerrainProcessor:
         return self._load_ascii_grid(path, crs_override=crs_override)
 
     def _load_ascii_grid(self, path: Path, crs_override: Optional[str] = None) -> RasterDataset:
-        """Parse an ESRI ASCII Grid (.asc) and optional .meta.json sidecar."""
-        with open(path, "r", encoding="utf-8") as f:
-            lines = [line.strip() for line in f if line.strip()]
-
-        if len(lines) < 7:
-            raise ValueError(f"Invalid ASCII grid file (too few lines): {path}")
-
+        """Parse an ESRI ASCII Grid (.asc) and optional .meta.json sidecar via streaming NumPy."""
+        header_keys = {
+            "ncols", "nrows", "xllcorner", "yllcorner", "xllcenter", "yllcenter", "cellsize", "nodata_value"
+        }
         header: Dict[str, float] = {}
-        data_start = 0
-        for idx, line in enumerate(lines[:10]):
-            parts = line.split()
-            if len(parts) == 2 and parts[0].lower() in {
-                "ncols", "nrows", "xllcorner", "yllcorner", "xllcenter", "yllcenter", "cellsize", "nodata_value"
-            }:
-                header[parts[0].lower()] = float(parts[1])
-                data_start = idx + 1
-            else:
+        first_data_line: Optional[str] = None
+        header_lines_read = 0
+
+        with open(path, "r", encoding="utf-8") as f:
+            for raw_line in f:
+                line = raw_line.strip()
+                if not line:
+                    continue
+                if header_lines_read < 10:
+                    parts = line.split()
+                    if len(parts) == 2 and parts[0].lower() in header_keys:
+                        header[parts[0].lower()] = float(parts[1])
+                        header_lines_read += 1
+                        continue
+                first_data_line = line
                 break
 
-        ncols = int(header["ncols"])
-        nrows = int(header["nrows"])
-        cellsize = float(header["cellsize"])
-        nodata = float(header.get("nodata_value", -9999.0))
-        xll = float(header.get("xllcorner", header.get("xllcenter", 0.0)))
-        yll = float(header.get("yllcorner", header.get("yllcenter", 0.0)))
-        origin_y = yll + nrows * cellsize
+            has_x = ("xllcorner" in header) or ("xllcenter" in header)
+            has_y = ("yllcorner" in header) or ("yllcenter" in header)
+            if not {"ncols", "nrows", "cellsize"}.issubset(header.keys()) or not (has_x and has_y) or first_data_line is None:
+                raise ValueError(f"Invalid ASCII grid file (missing header or raster data): {path}")
 
-        rows = []
-        for line in lines[data_start:]:
-            rows.append([float(v) for v in line.split()])
+            ncols = int(header["ncols"])
+            nrows = int(header["nrows"])
+            if ncols <= 0 or nrows <= 0:
+                raise ValueError(f"Invalid ASCII grid dimensions: {(nrows, ncols)}")
 
-        arr = np.array(rows, dtype=np.float32)
-        if arr.shape != (nrows, ncols):
-            raise ValueError(f"ASCII grid shape mismatch: expected {(nrows, ncols)}, got {arr.shape}.")
+            cellsize = float(header["cellsize"])
+            nodata = float(header.get("nodata_value", -9999.0))
+            xll = float(header.get("xllcorner", header.get("xllcenter", 0.0)))
+            yll = float(header.get("yllcorner", header.get("yllcenter", 0.0)))
+            origin_y = yll + nrows * cellsize
 
-        arr = np.where(arr == nodata, np.nan, arr)
+            arr = np.empty((nrows, ncols), dtype=np.float32)
+            row_idx = 0
+
+            def _parse_and_store(row_text: str) -> None:
+                nonlocal row_idx
+                if row_idx >= nrows:
+                    raise ValueError(
+                        f"ASCII grid shape mismatch: expected {nrows} rows, got extra row at index {row_idx}."
+                    )
+                row_vals = np.fromstring(row_text, dtype=np.float32, sep=" ")
+                if row_vals.size != ncols:
+                    raise ValueError(
+                        f"ASCII grid row {row_idx} column mismatch: expected {ncols}, got {row_vals.size}."
+                    )
+                arr[row_idx, :] = row_vals
+                row_idx += 1
+
+            _parse_and_store(first_data_line)
+            for raw_line in f:
+                line = raw_line.strip()
+                if not line:
+                    continue
+                _parse_and_store(line)
+
+        if row_idx != nrows:
+            raise ValueError(f"ASCII grid shape mismatch: expected {(nrows, ncols)}, got {(row_idx, ncols)}.")
+
+        arr[arr == np.float32(nodata)] = np.nan
 
         sidecar = path.with_suffix(path.suffix + ".meta.json")
         sidecar_data: Dict[str, Any] = {}
@@ -471,6 +503,9 @@ class SpatialTerrainProcessor:
 
         with np.errstate(invalid="ignore"):
             twi = np.log(specific_contributing_area / tan_beta).astype(np.float32)
+        # Explicitly propagate NaN from either slope or flow accumulation
+        invalid_mask = np.isnan(slope_dataset.data) | np.isnan(flow_accumulation_cells)
+        twi = np.where(invalid_mask, np.nan, twi).astype(np.float32)
 
         meta = RasterMetadata(
             crs=slope_dataset.meta.crs,
@@ -484,5 +519,372 @@ class SpatialTerrainProcessor:
             dtype="float32",
             data_source=f"Derived TWI from {slope_dataset.meta.data_source}",
             is_synthetic=slope_dataset.meta.is_synthetic,
+            is_hydrologically_conditioned=slope_dataset.meta.is_hydrologically_conditioned,
         )
         return RasterDataset(data=twi, meta=meta)
+
+    def extract_value_at_coordinate(
+        self,
+        dataset: RasterDataset,
+        x: float,
+        y: float,
+    ) -> Optional[float]:
+        """
+        Sample a RasterDataset at (x, y) in the raster's CRS.
+        Returns None if (x, y) is outside raster bounds or falls on a NoData (NaN) pixel.
+        Never converts NoData to 0.0.
+        """
+        self.validate_raster_metadata(dataset.meta)
+        if math.isnan(x) or math.isinf(x) or math.isnan(y) or math.isinf(y):
+            raise ValueError("Sample coordinates must be finite numbers.")
+
+        min_x, min_y, max_x, max_y = dataset.meta.bounds
+        if x < min_x or x > max_x or y < min_y or y > max_y:
+            return None
+
+        col = int(math.floor((x - dataset.meta.origin_x) / dataset.meta.cell_size_x))
+        row = int(math.floor((dataset.meta.origin_y - y) / dataset.meta.cell_size_y))
+        col = min(dataset.meta.width - 1, max(0, col))
+        row = min(dataset.meta.height - 1, max(0, row))
+
+        val = float(dataset.data[row, col])
+        return None if math.isnan(val) else val
+
+    def reproject_dataset(self, dataset: RasterDataset, target_crs: str) -> RasterDataset:
+        """
+        Reproject a RasterDataset to target_crs.
+        Uses Rasterio when available; returns a copy if already in target_crs.
+        """
+        self.validate_raster_metadata(dataset.meta)
+        if not target_crs or not target_crs.strip():
+            raise ValueError("target_crs must be a non-empty CRS string.")
+
+        if dataset.meta.crs.strip().upper() == target_crs.strip().upper():
+            return RasterDataset(
+                data=dataset.data.copy(),
+                meta=RasterMetadata(**asdict(dataset.meta)),
+            )
+
+        if not _HAS_RASTERIO:
+            raise RuntimeError(
+                f"Rasterio is required to reproject raster from {dataset.meta.crs} to {target_crs}."
+            )
+
+        from rasterio.transform import from_origin
+        from rasterio.warp import Resampling, calculate_default_transform, reproject
+
+        src_transform = from_origin(
+            dataset.meta.origin_x,
+            dataset.meta.origin_y,
+            dataset.meta.cell_size_x,
+            dataset.meta.cell_size_y,
+        )
+        dst_transform, dst_w, dst_h = calculate_default_transform(
+            dataset.meta.crs,
+            target_crs,
+            dataset.meta.width,
+            dataset.meta.height,
+            *dataset.meta.bounds,
+        )
+        dst_arr = np.full((dst_h, dst_w), np.nan, dtype=np.float32)
+        reproject(
+            source=dataset.data.astype(np.float32),
+            destination=dst_arr,
+            src_transform=src_transform,
+            src_crs=dataset.meta.crs,
+            src_nodata=np.nan,
+            dst_transform=dst_transform,
+            dst_crs=target_crs,
+            dst_nodata=np.nan,
+            resampling=Resampling.bilinear,
+        )
+        new_meta = RasterMetadata(
+            crs=target_crs,
+            width=dst_w,
+            height=dst_h,
+            cell_size_x=abs(float(dst_transform.a)),
+            cell_size_y=abs(float(dst_transform.e)),
+            origin_x=float(dst_transform.c),
+            origin_y=float(dst_transform.f),
+            nodata=dataset.meta.nodata,
+            dtype="float32",
+            data_source=f"{dataset.meta.data_source} [Reprojected to {target_crs}]",
+            is_synthetic=dataset.meta.is_synthetic,
+        )
+        return RasterDataset(data=dst_arr, meta=new_meta)
+
+    def calculate_d8_flow_direction(self, dataset: RasterDataset) -> RasterDataset:
+        """
+        Compute D8 steepest-descent flow direction (ESRI codes: 1,2,4,8,16,32,64,128; 0=sink/flat).
+        NoData pixels remain np.nan and are never treated as zero elevation.
+        """
+        self.validate_raster_metadata(dataset.meta)
+        z = dataset.data.astype(np.float64)
+        rows, cols = z.shape
+        dx_m, dy_m = self._cell_size_meters(dataset.meta)
+        diag_m = math.hypot(dx_m, dy_m)
+
+        # (dr, dc, esri_code, step_distance_m)
+        neighbors = [
+            (0, 1, 1, dx_m),
+            (1, 1, 2, diag_m),
+            (1, 0, 4, dy_m),
+            (1, -1, 8, diag_m),
+            (0, -1, 16, dx_m),
+            (-1, -1, 32, diag_m),
+            (-1, 0, 64, dy_m),
+            (-1, 1, 128, diag_m),
+        ]
+
+        valid_center = ~np.isnan(z)
+        best_drop = np.zeros((rows, cols), dtype=np.float64)
+        best_code = np.zeros((rows, cols), dtype=np.int32)
+
+        for dr, dc, code, dist in neighbors:
+            r_src_start = max(0, -dr)
+            r_src_end = rows - max(0, dr)
+            c_src_start = max(0, -dc)
+            c_src_end = cols - max(0, dc)
+
+            r_nb_start = max(0, dr)
+            r_nb_end = rows - max(0, -dr)
+            c_nb_start = max(0, dc)
+            c_nb_end = cols - max(0, -dc)
+
+            center_slice = z[r_src_start:r_src_end, c_src_start:c_src_end]
+            nb_slice = z[r_nb_start:r_nb_end, c_nb_start:c_nb_end]
+            slope = (center_slice - nb_slice) / dist
+            better = (~np.isnan(center_slice)) & (~np.isnan(nb_slice)) & (slope > best_drop[r_src_start:r_src_end, c_src_start:c_src_end])
+
+            drop_view = best_drop[r_src_start:r_src_end, c_src_start:c_src_end]
+            code_view = best_code[r_src_start:r_src_end, c_src_start:c_src_end]
+            drop_view[better] = slope[better]
+            code_view[better] = code
+
+        fdir = np.where(valid_center, best_code.astype(np.float32), np.nan).astype(np.float32)
+
+        meta = RasterMetadata(
+            crs=dataset.meta.crs,
+            width=dataset.meta.width,
+            height=dataset.meta.height,
+            cell_size_x=dataset.meta.cell_size_x,
+            cell_size_y=dataset.meta.cell_size_y,
+            origin_x=dataset.meta.origin_x,
+            origin_y=dataset.meta.origin_y,
+            nodata=dataset.meta.nodata,
+            dtype="float32",
+            data_source=f"Derived D8 Flow Direction from {dataset.meta.data_source}",
+            is_synthetic=dataset.meta.is_synthetic,
+        )
+        return RasterDataset(data=fdir, meta=meta)
+
+    def condition_dem_priority_flood(
+        self,
+        dataset: RasterDataset,
+        epsilon: float = 1e-5,
+    ) -> RasterDataset:
+        """
+        Hydrologically condition a DEM using Priority-Flood (Barnes, Lehman & Mulla, 2014)
+        with epsilon-gradient flat resolution.
+
+        - Seeds priority queue with all valid boundary cells (raster edges and cells adjacent to NoData).
+        - Fills local depressions and enforces monotonic epsilon gradient (>= epsilon) across flats.
+        - Preserves NoData (np.nan) without treating NoData as 0.0.
+        - Returns a new float64 RasterDataset without mutating the original DEM.
+        """
+        self.validate_raster_metadata(dataset.meta)
+        if epsilon < 0.0 or math.isnan(epsilon) or math.isinf(epsilon):
+            raise ValueError(f"epsilon must be finite and >= 0, got {epsilon}.")
+
+        z = dataset.data.astype(np.float64).copy()
+        rows, cols = z.shape
+        total = rows * cols
+        z_flat = z.ravel()
+        valid = ~np.isnan(z_flat)
+        visited = bytearray(total)
+        heap: List[Tuple[float, int]] = []
+
+        # 8-neighbor offsets
+        offsets = [
+            (-1, -1), (-1, 0), (-1, 1),
+            (0, -1),           (0, 1),
+            (1, -1),  (1, 0),  (1, 1),
+        ]
+
+        # Seed valid edge cells and valid cells adjacent to NoData
+        for r in range(rows):
+            row_off = r * cols
+            for c in range(cols):
+                idx = row_off + c
+                if not valid[idx]:
+                    continue
+                is_edge = (r == 0 or r == rows - 1 or c == 0 or c == cols - 1)
+                if not is_edge:
+                    for dr, dc in offsets:
+                        nb_idx = (r + dr) * cols + (c + dc)
+                        if not valid[nb_idx]:
+                            is_edge = True
+                            break
+                if is_edge:
+                    visited[idx] = 1
+                    heapq.heappush(heap, (float(z_flat[idx]), idx))
+
+        heappop = heapq.heappop
+        heappush = heapq.heappush
+
+        while heap:
+            elev, idx = heappop(heap)
+            r = idx // cols
+            c = idx - r * cols
+            for dr, dc in offsets:
+                nr = r + dr
+                nc = c + dc
+                if 0 <= nr < rows and 0 <= nc < cols:
+                    nb_idx = nr * cols + nc
+                    if not visited[nb_idx] and valid[nb_idx]:
+                        visited[nb_idx] = 1
+                        nb_val = float(z_flat[nb_idx])
+                        min_allowed = elev + epsilon
+                        if nb_val < min_allowed:
+                            z_flat[nb_idx] = min_allowed
+                            heappush(heap, (min_allowed, nb_idx))
+                        else:
+                            heappush(heap, (nb_val, nb_idx))
+
+        meta = RasterMetadata(
+            crs=dataset.meta.crs,
+            width=dataset.meta.width,
+            height=dataset.meta.height,
+            cell_size_x=dataset.meta.cell_size_x,
+            cell_size_y=dataset.meta.cell_size_y,
+            origin_x=dataset.meta.origin_x,
+            origin_y=dataset.meta.origin_y,
+            nodata=dataset.meta.nodata,
+            dtype="float64",
+            data_source=f"{dataset.meta.data_source} [Priority-Flood Conditioned, eps={epsilon}]",
+            is_synthetic=dataset.meta.is_synthetic,
+            is_hydrologically_conditioned=True,
+        )
+        return RasterDataset(data=z_flat.reshape((rows, cols)), meta=meta)
+
+    def calculate_flow_accumulation(self, dataset: RasterDataset) -> RasterDataset:
+        """
+        Compute D8 upslope flow accumulation (contributing cell count >= 1 per valid pixel)
+        using a memory-efficient NumPy topological frontier over flat 1D arrays.
+        """
+        fdir_ds = self.calculate_d8_flow_direction(dataset)
+        fdir_flat = fdir_ds.data.ravel()
+        rows, cols = fdir_ds.data.shape
+        total = rows * cols
+
+        code_to_delta = {
+            1: (0, 1),
+            2: (1, 1),
+            4: (1, 0),
+            8: (1, -1),
+            16: (0, -1),
+            32: (-1, -1),
+            64: (-1, 0),
+            128: (-1, 1),
+        }
+
+        valid = ~np.isnan(fdir_flat)
+        target = np.full(total, -1, dtype=np.int32)
+        indegree = np.zeros(total, dtype=np.int32)
+        fdir_int = np.where(valid, fdir_flat, 0).astype(np.int32)
+        del fdir_ds, fdir_flat
+
+        for code, (dr, dc) in code_to_delta.items():
+            src_pos = np.flatnonzero(valid & (fdir_int == code))
+            if src_pos.size == 0:
+                continue
+            nr = (src_pos // cols) + dr
+            nc = (src_pos % cols) + dc
+            in_b = (nr >= 0) & (nr < rows) & (nc >= 0) & (nc < cols)
+            if not np.any(in_b):
+                continue
+            src_pos = src_pos[in_b]
+            dst_pos = (nr[in_b] * cols + nc[in_b]).astype(np.int32, copy=False)
+            dst_valid = valid[dst_pos]
+            src_pos = src_pos[dst_valid]
+            dst_pos = dst_pos[dst_valid]
+            if src_pos.size > 0:
+                target[src_pos] = dst_pos
+                np.add.at(indegree, dst_pos, 1)
+
+        del fdir_int
+
+        acc = np.where(valid, 1.0, np.nan)
+        frontier = np.flatnonzero(valid & (indegree == 0)).astype(np.int32)
+        del valid
+
+        while frontier.size > 0:
+            dst = target[frontier]
+            has_dst = dst >= 0
+            if not np.any(has_dst):
+                break
+            src_active = frontier[has_dst]
+            dst_active = dst[has_dst]
+            np.add.at(acc, dst_active, acc[src_active])
+            np.add.at(indegree, dst_active, -1)
+            uniq_dst = np.unique(dst_active)
+            frontier = uniq_dst[indegree[uniq_dst] == 0]
+
+        del target, indegree, frontier
+        acc_arr = acc.astype(np.float32).reshape((rows, cols))
+        del acc
+        meta = RasterMetadata(
+            crs=dataset.meta.crs,
+            width=dataset.meta.width,
+            height=dataset.meta.height,
+            cell_size_x=dataset.meta.cell_size_x,
+            cell_size_y=dataset.meta.cell_size_y,
+            origin_x=dataset.meta.origin_x,
+            origin_y=dataset.meta.origin_y,
+            nodata=dataset.meta.nodata,
+            dtype="float32",
+            data_source=f"Derived D8 Flow Accumulation from {dataset.meta.data_source}",
+            is_synthetic=dataset.meta.is_synthetic,
+            is_hydrologically_conditioned=dataset.meta.is_hydrologically_conditioned,
+        )
+        return RasterDataset(data=acc_arr, meta=meta)
+
+    def validate_station_coverage(
+        self,
+        dataset: RasterDataset,
+        stations: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Validate whether reference stations fall within DEM extent and have non-NoData pixels."""
+        self.validate_raster_metadata(dataset.meta)
+        min_x, min_y, max_x, max_y = dataset.meta.bounds
+        results: List[Dict[str, Any]] = []
+        inside_count = 0
+        valid_pixel_count = 0
+
+        for sid, st in stations.items():
+            lon = float(st.longitude)
+            lat = float(st.latitude)
+            in_bounds = (min_x <= lon <= max_x) and (min_y <= lat <= max_y)
+            val = self.extract_value_at_coordinate(dataset, lon, lat) if in_bounds else None
+            has_valid = val is not None
+            if in_bounds:
+                inside_count += 1
+            if has_valid:
+                valid_pixel_count += 1
+            results.append({
+                "station_id": sid,
+                "latitude": lat,
+                "longitude": lon,
+                "is_verified_physical_gauge": False,
+                "inside_raster_bounds": in_bounds,
+                "has_valid_elevation_pixel": has_valid,
+                "elevation_m": round(val, 2) if val is not None else None,
+            })
+
+        return {
+            "total_stations": len(stations),
+            "stations_inside_bounds": inside_count,
+            "stations_with_valid_pixel": valid_pixel_count,
+            "stations_missing_or_nodata": len(stations) - valid_pixel_count,
+            "station_checks": results,
+        }

@@ -1,0 +1,60 @@
+{
+  "expected_hits": 14,
+  "exported_rows": 14,
+  "exact_match": true,
+  "event_counts": {
+    "FLOOD": 10,
+    "LANDSLIDE": 3,
+    "HEAVY RAINS": 1
+  },
+  "division_counts": {
+    "Ratnapura": 10,
+    "Kalutara": 4
+  },
+  "coordinate_status_counts": {
+    "missing": 14
+  },
+  "deaths_missing_count": 13,
+  "deaths_explicit_zero_count": 0,
+  "sample_record": {
+    "serial": "142894",
+    "event": "FLOOD",
+    "province_code": "lka009",
+    "province": "Sabaragamuwa",
+    "district_code": "lka009001",
+    "district": "Ratnapura",
+    "division_code": "lka009001012",
+    "division": "Ratnapura",
+    "location": null,
+    "date_ymd": "2019-08-30",
+    "raw_date_ymd": "2019/8/30",
+    "comments": null,
+    "cause": null,
+    "cause_description": null,
+    "source": "EOC",
+    "magnitude": null,
+    "glide_number": null,
+    "other_sectors": null,
+    "datacard_count": 1,
+    "deaths": null,
+    "injured": null,
+    "missing_persons": null,
+    "houses_destroyed": 1,
+    "houses_damaged": null,
+    "directly_affected": null,
+    "indirectly_affected": 114,
+    "relocated": null,
+    "evacuated": null,
+    "losses_usd": null,
+    "losses_local": null,
+    "duration_days": null,
+    "latitude": null,
+    "longitude": null,
+    "rainfall_mm": null,
+    "gn_divisions_affected": null,
+    "families_affected": 26,
+    "coordinate_status": "missing",
+    "query_chunk_tag": "pilot_ratnapura_kalutara_2016_2020",
+    "clave": "2797466"
+  }
+}

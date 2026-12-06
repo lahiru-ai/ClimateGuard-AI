@@ -2,7 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { climateGuardApi, ApiClientError } from "@/lib/api-client";
-import type { DataAvailabilityResponse } from "@/lib/types";
+import type {
+  DataAvailabilityResponse,
+  RiverNetworkResponse,
+  TerrainSummaryResponse,
+} from "@/lib/types";
 import {
   ApiErrorBanner,
   EmptyStateCard,
@@ -11,15 +15,24 @@ import {
 
 export default function DataSourcesPage() {
   const [data, setData] = useState<DataAvailabilityResponse | null>(null);
+  const [terrain, setTerrain] = useState<TerrainSummaryResponse | null>(null);
+  const [rivers, setRivers] = useState<RiverNetworkResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
-    climateGuardApi
-      .getDataAvailability()
-      .then((res) => {
-        if (active) setData(res);
+    Promise.all([
+      climateGuardApi.getDataAvailability(),
+      climateGuardApi.getTerrainSummary().catch(() => null),
+      climateGuardApi.getRiverNetwork().catch(() => null),
+    ])
+      .then(([res, ter, riv]) => {
+        if (active) {
+          setData(res);
+          setTerrain(ter);
+          setRivers(riv);
+        }
       })
       .catch((err: unknown) => {
         if (active) {
@@ -57,6 +70,144 @@ export default function DataSourcesPage() {
 
       {data && (
         <>
+          {terrain && (
+            <SectionCard
+              title="DEM-Derived Terrain Intelligence Status"
+              subtitle="Copernicus DEM GLO-30 / SRTM terrain derivatives (elevation, slope, aspect, flow accumulation, TWI)"
+              rightSlot={
+                <span className="rounded border border-slate-300 px-2 py-0.5 font-mono text-[10px] text-slate-700 dark:border-slate-700 dark:text-slate-300">
+                  {terrain.terrain_data_quality}
+                </span>
+              }
+            >
+              <div className="space-y-3 text-xs">
+                <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
+                    <span className="block text-[11px] text-slate-500">DEM Source</span>
+                    <span className="font-medium text-slate-800 dark:text-slate-200">
+                      {terrain.dem_source || "Unavailable"}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
+                    <span className="block text-[11px] text-slate-500">Resolution & CRS</span>
+                    <span className="font-mono text-slate-800 dark:text-slate-200">
+                      {terrain.resolution || "Unavailable"}
+                      {terrain.crs ? ` (${terrain.crs})` : ""}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
+                    <span className="block text-[11px] text-slate-500">Flow Acc / TWI</span>
+                    <span className="font-mono text-slate-800 dark:text-slate-200">
+                      {terrain.flow_accumulation_available ? "DEM-derived" : "Unavailable"} /{" "}
+                      {terrain.twi_available ? "DEM-derived" : "Unavailable"}
+                    </span>
+                    <span className="mt-0.5 block break-all font-mono text-[10px] text-slate-500">
+                      {terrain.hydrological_derivatives_status || "UNVALIDATED"}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
+                    <span className="block text-[11px] text-slate-500">Processed At</span>
+                    <span className="break-all font-mono text-slate-800 dark:text-slate-200">
+                      {terrain.processing_timestamp}
+                    </span>
+                  </div>
+                </div>
+
+                {!terrain.dem_available && terrain.missing_reasons.length > 0 && (
+                  <EmptyStateCard
+                    title="DEM-derived terrain features unavailable"
+                    message={terrain.missing_reasons.join(" ")}
+                  />
+                )}
+
+                {terrain.dem_available && (
+                  <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-slate-200 text-[11px] text-slate-500 dark:border-slate-800">
+                          <th className="py-1.5 pr-3 font-medium">Station</th>
+                          <th className="py-1.5 pr-3 font-medium">Elevation (m)</th>
+                          <th className="py-1.5 pr-3 font-medium">Slope (°)</th>
+                          <th className="py-1.5 pr-3 font-medium">Aspect (°)</th>
+                          <th className="py-1.5 pr-3 font-medium">TWI</th>
+                          <th className="py-1.5 font-medium">Quality</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
+                        {terrain.stations.map((st) => (
+                          <tr key={st.station_id}>
+                            <td className="py-1.5 pr-3 font-mono">{st.station_id}</td>
+                            <td className="py-1.5 pr-3 font-mono">
+                              {st.elevation_m !== null ? st.elevation_m : "Unavailable"}
+                            </td>
+                            <td className="py-1.5 pr-3 font-mono">
+                              {st.slope_degrees !== null ? st.slope_degrees : "Unavailable"}
+                            </td>
+                            <td className="py-1.5 pr-3 font-mono">
+                              {st.aspect_degrees !== null ? st.aspect_degrees : "Unavailable"}
+                            </td>
+                            <td className="py-1.5 pr-3 font-mono">
+                              {st.twi !== null ? st.twi : "Unavailable"}
+                            </td>
+                            <td className="py-1.5 font-mono text-[11px]">{st.terrain_data_quality}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </SectionCard>
+          )}
+
+          {rivers && (
+            <SectionCard
+              title="River Network & Watershed Boundary Status"
+              subtitle="Authoritative hydrography & EPSG:32644 proximity status"
+              rightSlot={
+                <span className="rounded border border-slate-300 px-2 py-0.5 font-mono text-[10px] text-slate-700 dark:border-slate-700 dark:text-slate-300">
+                  {rivers.processing_status}
+                </span>
+              }
+            >
+              <div className="space-y-2.5 text-xs">
+                <div className="grid gap-2.5 sm:grid-cols-3">
+                  <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
+                    <span className="block text-[11px] text-slate-500">River Network</span>
+                    <span className="font-mono text-slate-800 dark:text-slate-200">
+                      {rivers.river_network_available ? rivers.river_data_source : "Unavailable"}
+                    </span>
+                    <span className="mt-0.5 block font-mono text-[10px] text-slate-500">
+                      Provenance: {rivers.river_provenance} | Res:{" "}
+                      {rivers.source_resolution || "N/A"} | Verified:{" "}
+                      {rivers.is_verified_river_geometry ? "Yes" : "No"}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
+                    <span className="block text-[11px] text-slate-500">Watershed Boundary</span>
+                    <span className="font-mono text-slate-800 dark:text-slate-200">
+                      {rivers.watershed_boundary_verified
+                        ? "Verified Watershed"
+                        : "Unverified Approximate AOI"}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
+                    <span className="block text-[11px] text-slate-500">Projected CRS</span>
+                    <span className="font-mono text-slate-800 dark:text-slate-200">
+                      {rivers.projected_crs}
+                    </span>
+                  </div>
+                </div>
+                {!rivers.river_network_available && rivers.missing_reasons.length > 0 && (
+                  <EmptyStateCard
+                    title="Authoritative river network unavailable"
+                    message={rivers.missing_reasons.join(" ")}
+                  />
+                )}
+              </div>
+            </SectionCard>
+          )}
+
           <SectionCard
             title="Missing Local Datasets"
             subtitle="Datasets documented in research reports but not yet downloaded locally"

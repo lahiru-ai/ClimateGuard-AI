@@ -1,0 +1,95 @@
+{
+  "manifest_id": "institutional-reference-registry-manifest",
+  "generated_at_utc": "2026-11-29T12:35:00Z",
+  "project": "ClimateGuard AI",
+  "study_area": "Kalu Ganga Basin, Sri Lanka",
+  "entries": [
+    {
+      "id": "irrigation-kalu-ganga-hydrometry",
+      "agency": "Department of Irrigation, Sri Lanka (Hydrology & Disaster Management Division)",
+      "evidence_category": "OBSERVED_GROUND_DATA",
+      "acquisition_status": "INSTITUTIONAL_REQUEST_REQUIRED",
+      "verified_urls": [
+        "https://www.irrigation.gov.lk/web/index.php?option=com_content&view=article&id=27&Itemid=128&lang=en",
+        "https://www.irrigation.gov.lk/web/index.php?option=com_content&view=article&id=55&Itemid=160&lang=en",
+        "https://www.irrigation.gov.lk/web/images/RTI/RTI_01_english.pdf",
+        "https://hmis.gov.lk/"
+      ],
+      "priority_stations": ["Ratnapura", "Ellagawa", "Millakanda", "Putupaula"],
+      "draft_request_file": "docs/research/official-reference-data/irrigation-department-data-request.md"
+    },
+    {
+      "id": "meteo-kalu-ganga-rainfall",
+      "agency": "Department of Meteorology, Sri Lanka",
+      "evidence_category": "OBSERVED_GROUND_DATA",
+      "acquisition_status": "INSTITUTIONAL_REQUEST_REQUIRED",
+      "verified_urls": [
+        "https://www.meteo.gov.lk/",
+        "https://www.meteo.gov.lk/content.json"
+      ],
+      "observation_convention": "24-hour total measured at 08:30 SLST (03:00 UTC) of the following day",
+      "draft_request_file": "docs/research/official-reference-data/meteorology-department-data-request.md"
+    },
+    {
+      "id": "nbro-landslide-inventory-and-zonation",
+      "agency": "National Building Research Organisation (NBRO - LRRMD)",
+      "evidence_category": "OFFICIAL_HISTORICAL_EVENT_RECORD",
+      "acquisition_status": "INSTITUTIONAL_REQUEST_REQUIRED",
+      "verified_urls": [
+        "https://www.nbro.gov.lk/index.php?option=com_content&view=article&id=21&Itemid=175&lang=en",
+        "https://www.nbro.gov.lk/index.php?option=com_content&view=article&id=25&Itemid=179&lang=en",
+        "https://www.nbro.gov.lk/index.php?option=com_content&view=article&id=48&Itemid=264&lang=en",
+        "https://realtimerainfallmap.nbri.lk/"
+      ],
+      "draft_request_file": "docs/research/official-reference-data/nbro-data-request.md"
+    },
+    {
+      "id": "gsmb-geological-maps-100k-50k",
+      "agency": "Geological Survey and Mines Bureau (GSMB), Sri Lanka",
+      "evidence_category": "OFFICIAL_MAP_REFERENCE",
+      "acquisition_status": "INSTITUTIONAL_REQUEST_REQUIRED",
+      "verified_urls": [
+        "https://www.gsmb.gov.lk/index.php?option=com_content&view=article&id=141&lang=en",
+        "https://www.gsmb.gov.lk/index.php?option=com_content&view=article&id=150&Itemid=280&lang=en",
+        "https://www.gsmb.gov.lk/index.php?option=com_contact&view=contact&id=1&Itemid=108&lang=en"
+      ],
+      "target_sheets": ["1:100,000 Provisional Geology Series (21 sheets)", "1:50,000 Quaternary Kalutara Sheet 73 (2012)", "1:250,000 Geology South-West Quadrant (2016)"],
+      "draft_request_file": "docs/research/official-reference-data/gsmb-data-request.md"
+    },
+    {
+      "id": "dmc-post-2019-disaster-records",
+      "agency": "Disaster Management Centre (DMC), Sri Lanka",
+      "evidence_category": "OFFICIAL_HISTORICAL_EVENT_RECORD",
+      "acquisition_status": "INSTITUTIONAL_REQUEST_REQUIRED",
+      "verified_urls": [
+        "https://www.dmc.gov.lk/index.php?option=com_dmcreports&view=reports&Itemid=273&lang=en",
+        "https://www.dmc.gov.lk/index.php?option=com_content&view=article&id=93&Itemid=269&lang=en",
+        "https://www.dmc.gov.lk/index.php?option=com_content&view=article&id=1179&Itemid=282&lang=en",
+        "http://www.desinventar.lk:8081/DesInventar/results.jsp?countrycode=sl"
+      ],
+      "draft_request_file": "docs/research/official-reference-data/dmc-data-request.md"
+    },
+    {
+      "id": "nasa-gpm-imerg-v07-daily-final",
+      "agency": "NASA GES DISC",
+      "evidence_category": "SATELLITE_DERIVED_DATA",
+      "acquisition_status": "ACCESS_REQUIRES_AUTHENTICATION",
+      "verified_urls": [
+        "https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGDF_07/summary",
+        "https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGDF.07/2024/01/3B-DAY.MS.MRG.3IMERG.20240101-S000000-E235959.V07B.nc4.dds"
+      ],
+      "auth_mechanism": "NASA Earthdata Login (_netrc or EARTHDATA_TOKEN) + GES DISC app authorization"
+    },
+    {
+      "id": "copernicus-cems-glofas-historical",
+      "agency": "ECMWF / Copernicus Emergency Management Service (EWDS)",
+      "evidence_category": "MODEL_REANALYSIS_DATA",
+      "acquisition_status": "ACCESS_REQUIRES_AUTHENTICATION",
+      "verified_urls": [
+        "https://ewds.climate.copernicus.eu/datasets/cems-glofas-historical",
+        "https://ewds.climate.copernicus.eu/api/catalogue/v1/collections/cems-glofas-historical"
+      ],
+      "auth_mechanism": "ECMWF/EWDS account + ~/.cdsapirc / CDSAPI_KEY + CEMS-FLOODS licence acceptance"
+    }
+  ]
+}

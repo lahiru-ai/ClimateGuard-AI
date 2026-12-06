@@ -1,0 +1,131 @@
+{
+  "registry_id": "climateguard-national-dataset-acquisition-registry",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-12-06T11:45:14.794405+00:00",
+  "datasets": [
+    {
+      "dataset_id": "lka-adm-boundaries-national",
+      "dataset_name": "Sri Lanka Administrative Boundaries (ADM0-ADM4)",
+      "source_provider": "Survey Department of Sri Lanka via OCHA HDX COD-AB",
+      "licence": "CC BY-IGO",
+      "crs": "EPSG:4326",
+      "acquisition_status": "VALIDATED_SPATIAL_COVERAGE",
+      "downloaded": true,
+      "integrity_validated": true,
+      "spatially_validated": true,
+      "processed": true,
+      "scientifically_validated": true
+    },
+    {
+      "dataset_id": "hydrosheds-national-sri-lanka-candidate",
+      "dataset_name": "HydroSHEDS HydroRIVERS v1.0 & HydroBASINS v1.c L08 (Sri Lanka Candidate)",
+      "source_provider": "WWF / HydroSHEDS",
+      "licence": "CC BY 4.0",
+      "crs": "EPSG:4326",
+      "acquisition_status": "PROCESSED_RESEARCH_DATASET",
+      "downloaded": true,
+      "integrity_validated": true,
+      "spatially_validated": true,
+      "processed": true,
+      "scientifically_validated": false,
+      "known_limitations": "Candidate hydrological model (~500 m SRTM); not an official Survey/Irrigation Dept boundary."
+    },
+    {
+      "dataset_id": "isric-soilgrids-v2-national-sri-lanka",
+      "dataset_name": "ISRIC SoilGrids 250m v2.0 National Sri Lanka",
+      "source_provider": "ISRIC - World Soil Information (WCS)",
+      "licence": "CC BY 4.0",
+      "crs": "EPSG:4326",
+      "acquisition_status": "PARTIALLY_AVAILABLE",
+      "downloaded": "PARTIAL (32/150 layers)",
+      "integrity_validated": true,
+      "spatially_validated": true,
+      "processed": "PARTIAL (32/150 layers clipped to ADM0, 94.484% land coverage)",
+      "scientifically_validated": false,
+      "known_limitations": "118 layers deferred due to ~2.2 KB/s WCS throughput on maps.isric.org; global ML prediction, not lab soil samples."
+    },
+    {
+      "dataset_id": "esa-worldcover-2021-v200-national-sri-lanka",
+      "dataset_name": "ESA WorldCover 10m 2021 v200 National Sri Lanka",
+      "source_provider": "ESA WorldCover Consortium",
+      "licence": "CC BY 4.0",
+      "crs": "EPSG:4326",
+      "acquisition_status": "PROCESSED_RESEARCH_DATASET",
+      "downloaded": true,
+      "integrity_validated": true,
+      "spatially_validated": true,
+      "processed": true,
+      "scientifically_validated": false,
+      "known_limitations": "Processed national tiled DEFLATE GeoTIFF (not COG). Conflates natural forest with tea/rubber agroforestry; 2021 epoch; not yet integrated into flood/landslide risk models.",
+      "status_breakdown": {
+        "source_acquired": true,
+        "source_integrity_validated": true,
+        "spatial_coverage_validated": true,
+        "national_mosaic_processed": true,
+        "scientific_suitability_assessed": "Assessed with caveats (2021 satellite product; conflates natural forest with tea/rubber agroforestry)"
+      },
+      "processed_files": [
+        "data/processed/national/worldcover/sri_lanka_worldcover_2021_v200.tif",
+        "data/processed/national/worldcover/sri_lanka_worldcover_class_statistics.csv",
+        "data/manifests/national-worldcover-processing-manifest.json"
+      ]
+    },
+    {
+      "dataset_id": "copernicus-dem-glo30-national-sri-lanka",
+      "dataset_name": "Copernicus DEM GLO-30 National Sri Lanka",
+      "source_provider": "ESA / Airbus",
+      "licence": "Copernicus DEM Free and Open License",
+      "crs": "EPSG:4326 / EGM2008",
+      "acquisition_status": "PROCESSED_RESEARCH_DATASET",
+      "downloaded": true,
+      "integrity_validated": true,
+      "spatially_validated": true,
+      "processed": true,
+      "scientifically_validated": false,
+      "known_limitations": "Copernicus GLO-30 is a Digital Surface Model (DSM) including vegetation canopy and buildings, NOT a bare-earth DTM. Flow accumulation, drainage, and TWI are not generated. Not yet integrated into risk models.",
+      "status_breakdown": {
+        "source_acquired": true,
+        "source_integrity_validated": true,
+        "spatial_coverage_validated": true,
+        "national_dem_processed": true,
+        "scientific_suitability_assessed": "Assessed with caveats (DSM including canopy/buildings, EGM2008 meters; not bare-earth DTM; flow accumulation/TWI not generated)"
+      },
+      "processed_files": [
+        "data/processed/national/dem/sri_lanka_copernicus_glo30_dsm.tif",
+        "data/processed/national/dem/sri_lanka_slope_degrees.tif",
+        "data/processed/national/dem/sri_lanka_aspect_degrees.tif",
+        "data/manifests/national-dem-processing-manifest.json"
+      ]
+    },
+    {
+      "dataset_id": "chirps-v3-0-national-sri-lanka",
+      "dataset_name": "CHIRPS v3.0 National Sri Lanka",
+      "source_provider": "UCSB Climate Hazards Center",
+      "licence": "Public domain / CC0-equivalent",
+      "crs": "EPSG:4326",
+      "acquisition_status": "PROCESSED_RESEARCH_DATASET",
+      "downloaded": true,
+      "integrity_validated": true,
+      "spatially_validated": true,
+      "processed": true,
+      "scientifically_validated": false,
+      "status_breakdown": {
+        "source_acquired": true,
+        "source_integrity_validated": true,
+        "spatial_coverage_validated": true,
+        "national_chirps_processed": true,
+        "scientific_suitability_assessed": "Assessed with caveats (satellite/reanalysis estimate, pentadal disaggregation, NOT physical rain-gauge observations)"
+      },
+      "processed_files": [
+        "data/processed/national/rainfall/chirps_v3_rnl_daily/chirps_v3_rnl_daily_lka_adm0.npz",
+        "data/processed/national/rainfall/chirps_v3_rnl_daily/chirps_v3_rnl_daily_lka.csv",
+        "data/processed/national/rainfall/chirps_v3_rnl_daily/chirps_v3_rnl_mean_daily_lka.tif",
+        "data/processed/national/rainfall/chirps_v3_sat_daily/chirps_v3_sat_daily_lka_adm0.npz",
+        "data/processed/national/rainfall/chirps_v3_sat_daily/chirps_v3_sat_daily_lka.csv",
+        "data/processed/national/rainfall/chirps_v3_sat_daily/chirps_v3_sat_mean_daily_lka.tif",
+        "data/manifests/national-chirps-acquisition-manifest.json"
+      ],
+      "known_limitations": "RNL (1981-01-01..2026-10-31) and SAT (1998-01-01..2026-10-31) are kept strictly separate. Satellite/reanalysis estimates (~5.5 km), not physical rain-gauge station observations; not yet calibrated or integrated into risk models."
+    }
+  ]
+}

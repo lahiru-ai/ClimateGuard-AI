@@ -1,0 +1,64 @@
+{
+  "dataset_id": "hydrosheds-national-sri-lanka-candidate",
+  "dataset_title": "HydroSHEDS HydroRIVERS v1.0 & HydroBASINS v1.c L08 (Sri Lanka Candidate)",
+  "publisher": "WWF / HydroSHEDS (Lehner & Grill, 2013)",
+  "official_source_url": "https://www.hydrosheds.org/",
+  "retrieved_at_utc": "2026-12-05T14:55:30.249216+00:00",
+  "license": "CC-BY 4.0 / HydroSHEDS Open License",
+  "crs": "EPSG:4326",
+  "raw_sources_reused": [
+    {
+      "path": "data/geo/rivers/raw/hydrorivers_v10_as/HydroRIVERS_v10_as_shp/HydroRIVERS_v10_as.shp",
+      "sha256": "827e03a8e419b9578d5f246bcce1c93de1a0bd561a9f572fe84606c5d36d31fa"
+    },
+    {
+      "path": "data/geo/watersheds/raw/hybas_as_lev08_v1c/hybas_as_lev08_v1c.shp",
+      "sha256": "eb54a8060e7220f3f54d2143a1f59d349d17f7bafc28f2d95bea94421e3acd16"
+    }
+  ],
+  "processed_products": [
+    {
+      "path": "data/processed/national/hydrology/sri_lanka_rivers.geojson",
+      "size_bytes": 4199534,
+      "sha256": "c92346aad02484af6ecd0f4f227eb67937e76784418bf7b3c1ea54fd7c499b27",
+      "metadata": {
+        "data_provenance": "hydrosheds_candidate",
+        "source": "HydroSHEDS HydroRIVERS v1.0 (WWF / Lehner & Grill, 2013)",
+        "license": "CC-BY 4.0 / HydroSHEDS Open License",
+        "is_official_government_data": false,
+        "is_verified_river_geometry": false,
+        "crs": "EPSG:4326",
+        "source_resolution": "15 arc-seconds (~500 m)",
+        "feature_count": 5693,
+        "unique_main_riv_basins": 181,
+        "outlet_segments_count": 180,
+        "unconnected_segments_count": 3,
+        "total_length_km": 18841.91,
+        "generated_at_utc": "2026-12-05T14:55:21.641095+00:00"
+      }
+    },
+    {
+      "path": "data/processed/national/hydrology/sri_lanka_watersheds.geojson",
+      "size_bytes": 643478,
+      "sha256": "cb0d0cb3a23828172a6d5056105b5e2b019552e79b523772b03c7e559c823f2f",
+      "metadata": {
+        "data_provenance": "hydrosheds_candidate",
+        "source": "HydroSHEDS HydroBASINS v1.c Level 08 (WWF / Lehner & Grill, 2013)",
+        "license": "CC-BY 4.0 / HydroSHEDS Open License",
+        "is_official_government_data": false,
+        "is_verified_boundary": false,
+        "crs": "EPSG:4326",
+        "source_resolution": "15 arc-seconds (~500 m), Level 08",
+        "feature_count": 80,
+        "unique_main_basins": 50,
+        "total_sub_area_km2": 66904.3,
+        "unclosed_rings": 0,
+        "generated_at_utc": "2026-12-05T14:55:30.231050+00:00"
+      }
+    }
+  ],
+  "scientific_caveats": [
+    "Candidate hydrological model derived from SRTM 15s (~500 m), NOT official Survey/Irrigation Dept boundaries.",
+    "Kalu Ganga candidate GeoJSONs remain preserved unchanged."
+  ]
+}

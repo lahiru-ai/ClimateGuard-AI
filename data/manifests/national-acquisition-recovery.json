@@ -1,0 +1,324 @@
+{
+  "manifest_id": "climateguard-national-acquisition-recovery",
+  "generated_at_utc": "2026-12-05T16:49:40.347691+00:00",
+  "audit_purpose": "Post-interruption recovery audit of national Sri Lanka geospatial dataset expansion",
+  "environment": {
+    "default_python": {
+      "executable": "C:\\Python314\\python.exe",
+      "version": "3.14.7",
+      "packages": {
+        "numpy": true,
+        "tifffile": true,
+        "shapefile": true,
+        "requests": true,
+        "openpyxl": true,
+        "xlrd": true,
+        "PIL": true,
+        "rasterio": false,
+        "shapely": false,
+        "pyproj": false,
+        "osgeo": false,
+        "geopandas": false
+      }
+    },
+    "venv_python": {
+      "executable": "D:\\ClimateGuard AI\\.venv\\Scripts\\python.exe",
+      "version": "3.14.7",
+      "packages": {
+        "numpy": false,
+        "tifffile": false,
+        "rasterio": false
+      }
+    },
+    "venv_gis_python": {
+      "executable": "D:\\ClimateGuard AI\\.venv-gis\\Scripts\\python.exe",
+      "status": "BLOCKED_BY_APP_CONTROL_POLICY"
+    },
+    "disk_d_used_gb": 62.87,
+    "disk_d_free_gb": 137.13,
+    "total_ram_gb": 11.73,
+    "free_ram_gb": 1.94
+  },
+  "running_processes": {
+    "active_acquisition_scripts": 0,
+    "active_curl_processes": 0,
+    "other_python_processes": [
+      {
+        "pid": 10812,
+        "name": "python.exe",
+        "mem_mb": 27.5,
+        "note": "Pre-existing multiprocessing-fork worker (started 7:33:02 PM), not an active acquisition script"
+      }
+    ]
+  },
+  "scripts_inspected": [
+    {
+      "path": "backend/scripts/inventory_existing_data.py",
+      "status": "COMPLETE",
+      "output": "data/manifests/phase1-existing-data-inventory.json"
+    },
+    {
+      "path": "backend/scripts/prepare_national_hydrology.py",
+      "status": "COMPLETE",
+      "output": "data/processed/national/hydrology/ & data/manifests/national-hydrology-manifest.json"
+    },
+    {
+      "path": "backend/scripts/acquire_national_dem.py",
+      "status": "INTERRUPTED",
+      "expected_output": "data/processed/national/dem/sri_lanka_dem.tif, sri_lanka_slope.tif, sri_lanka_aspect.tif",
+      "known_failure": "copernicus-dem-30m.s3.amazonaws.com stalled/reset on large tiles (IPv6 NAT64 / ConnectionResetError 10054)"
+    },
+    {
+      "path": "backend/scripts/acquire_national_soilgrids.py",
+      "status": "INTERRUPTED",
+      "expected_output": "150 layers in data/raw/soilgrids_national/ & data/processed/national/soil/",
+      "known_failure": "Stopped at 26/150 layers on server restart"
+    },
+    {
+      "path": "backend/scripts/acquire_national_chirps.py",
+      "status": "NOT_COMPLETED",
+      "expected_output": "data/raw/chirps/ & data/processed/national/chirps/",
+      "known_failure": "Timed out at 300s / stopped on server restart before writing files"
+    },
+    {
+      "path": "backend/scripts/acquire_national_worldcover.py",
+      "status": "NOT_RUN",
+      "expected_output": "data/processed/national/landcover/sri_lanka_worldcover_2021.tif",
+      "known_failure": "Uses 145 MB band memmap to fit 1.94 GB free RAM; not yet executed"
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "lka-adm-boundaries-national",
+      "name": "Sri Lanka Administrative Boundaries (ADM0-ADM4)",
+      "status": "VALIDATED_SPATIAL_COVERAGE",
+      "notes": "Existing complete dataset preserved (1 ADM0, 9 ADM1, 25 ADM2, 339 ADM3, 14,043 ADM4)."
+    },
+    {
+      "dataset_id": "hydrosheds-national-sri-lanka-candidate",
+      "name": "HydroSHEDS HydroRIVERS v1.0 & HydroBASINS v1.c L08 (Sri Lanka Candidate)",
+      "status": "VALIDATED_SPATIAL_COVERAGE",
+      "files": [
+        {
+          "path": "data/processed/national/hydrology/sri_lanka_rivers.geojson",
+          "size_bytes": 4199534,
+          "sha256": "c92346aad02484af6ecd0f4f227eb67937e76784418bf7b3c1ea54fd7c499b27",
+          "valid": true,
+          "features": 5693
+        },
+        {
+          "path": "data/processed/national/hydrology/sri_lanka_watersheds.geojson",
+          "size_bytes": 643478,
+          "sha256": "cb0d0cb3a23828172a6d5056105b5e2b019552e79b523772b03c7e559c823f2f",
+          "valid": true,
+          "features": 80
+        }
+      ],
+      "notes": "Candidate hydrological model extracted from existing Asia shapefiles; Kalu Ganga candidate files preserved."
+    },
+    {
+      "dataset_id": "copernicus-dem-glo30-national-sri-lanka",
+      "name": "Copernicus DEM GLO-30 National Sri Lanka",
+      "status": "PARTIALLY_DOWNLOADED",
+      "valid_tiles_count": 3,
+      "total_tiles_required": 12,
+      "files": [
+        {
+          "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+          "size_bytes": 2995555,
+          "valid": true,
+          "note": "Pre-existing Kalu Ganga tile"
+        },
+        {
+          "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+          "size_bytes": 47653237,
+          "valid": true,
+          "note": "Pre-existing Kalu Ganga tile"
+        },
+        {
+          "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N05_00_E080_00_DEM.tif",
+          "size_bytes": 1213814,
+          "sha256": "4f8276c4efe55a684b298e4892704d3a0a05d10035fc57851752aed7e660dbbb",
+          "valid": true,
+          "shape": [
+            3600,
+            3600
+          ]
+        },
+        {
+          "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N06_00_E081_00_DEM.tif",
+          "size_bytes": 1269760,
+          "sha256": "a298cf2b9126e90caa12b5c470c075faa49c87fbaa44db02699eae9de2a35761",
+          "valid": false,
+          "error": "Truncated stream (expected 27,972,443 bytes)"
+        },
+        {
+          "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N06_00_E081_00_DEM.tif.part",
+          "size_bytes": 1310720,
+          "sha256": "7386bc79e856f2029b24ad33332b38b1c479069fe4548fd1296bc21232b1d11b",
+          "valid": false,
+          "note": "Partial download preserved"
+        }
+      ],
+      "failed_endpoints": [
+        "https://copernicus-dem-30m.s3.amazonaws.com/ (ConnectionResetError 10054 / stalled large transfers)",
+        "https://opentopography.s3.sdsc.edu/raster/COP30/ (ReadTimeoutError 15s)",
+        "https://portal.opentopography.org/API/globaldem (HTTP 401 requires API key)"
+      ]
+    },
+    {
+      "dataset_id": "isric-soilgrids-v2-national-sri-lanka",
+      "name": "ISRIC SoilGrids 250m v2.0 National Sri Lanka",
+      "status": "PARTIALLY_DOWNLOADED",
+      "valid_layers_count": 26,
+      "total_layers_attempted": 150,
+      "total_bytes": 22879503,
+      "raw_files": {
+        "soilgrids_clay_0-5cm_mean_lka_raw.tif": {
+          "size": 1023542,
+          "sha256": "31dceb8eafbe99377288dac507d47f271b3323a71d7599c08a4ef74e27030b35"
+        },
+        "soilgrids_clay_0-5cm_Q0.05_lka_raw.tif": {
+          "size": 699486,
+          "sha256": "fba872de9efe0f0296c6510c63af3276061e1405f7e043abc198c287a1861522"
+        },
+        "soilgrids_clay_0-5cm_Q0.5_lka_raw.tif": {
+          "size": 1107525,
+          "sha256": "af2ed3718d581b5ea42cc14a685a171485619151664523f2dd90a059dd50aa2c"
+        },
+        "soilgrids_clay_0-5cm_Q0.95_lka_raw.tif": {
+          "size": 1049748,
+          "sha256": "8c49bbe72a3489022a4a7006eeefa59dc441e9469f472dbeca1e63807609a8e6"
+        },
+        "soilgrids_clay_0-5cm_uncertainty_lka_raw.tif": {
+          "size": 703399,
+          "sha256": "f55a09eb6ac708a91cc05c0b9740c8739b8e3399b5367f674b4baf441a0ce0de"
+        },
+        "soilgrids_clay_15-30cm_Q0.05_lka_raw.tif": {
+          "size": 705912,
+          "sha256": "6fb9f313a6a495d3e07f23508b55b7ca1a12f0ced9c83529660dd0d2bdf43280"
+        },
+        "soilgrids_clay_15-30cm_Q0.5_lka_raw.tif": {
+          "size": 1131592,
+          "sha256": "21246974403c97e1c6965e7a86e974ef9e045a6eac9b496e7a66dbfbdee7a5a3"
+        },
+        "soilgrids_clay_15-30cm_Q0.95_lka_raw.tif": {
+          "size": 1034305,
+          "sha256": "aedf5e35d9b0699cfeb9b19bc752bfb0cae46c3f1fe9ab60dc59d0d97c5a4065"
+        },
+        "soilgrids_clay_15-30cm_uncertainty_lka_raw.tif": {
+          "size": 655646,
+          "sha256": "01b9bd3fbf8194361e37be0a9c334856b594d5d859b62b6660860ca6c43c4416"
+        },
+        "soilgrids_clay_30-60cm_Q0.05_lka_raw.tif": {
+          "size": 723353,
+          "sha256": "19348ba6f9c31e9b722ac4b66f1028fe20200842d8d723927d5d34df05fba89f"
+        },
+        "soilgrids_clay_30-60cm_Q0.5_lka_raw.tif": {
+          "size": 1143615,
+          "sha256": "59e2cc78bdfa54db0bb133b9059ebf936e46b189c597aadf671ee5153b5316b7"
+        },
+        "soilgrids_clay_30-60cm_Q0.95_lka_raw.tif": {
+          "size": 980167,
+          "sha256": "832c42322cde51c485ac9a1e9acd845af5e8ed713c4c4e1936e9499ba05bc142"
+        },
+        "soilgrids_clay_30-60cm_uncertainty_lka_raw.tif": {
+          "size": 622639,
+          "sha256": "ff32af202150ff52fa59bf25fe50a61645fc1e20795dfc0c2344067129495b06"
+        },
+        "soilgrids_clay_5-15cm_mean_lka_raw.tif": {
+          "size": 1024406,
+          "sha256": "12dd169fb87867bd2190048a4e89dcc0999aa2fc84e38e1baf736a7065aa5d35"
+        },
+        "soilgrids_clay_5-15cm_Q0.05_lka_raw.tif": {
+          "size": 703001,
+          "sha256": "eb3b62e9dbaf9668e766f20932acce60ea20032b18e69cd783f4196ea2d48c74"
+        },
+        "soilgrids_clay_5-15cm_Q0.95_lka_raw.tif": {
+          "size": 1041268,
+          "sha256": "40596d54034a6f2ea353d7bc6b620077cfc6318963e01acaca2195d62d04a56d"
+        },
+        "soilgrids_clay_5-15cm_uncertainty_lka_raw.tif": {
+          "size": 692786,
+          "sha256": "da843db624abb72259115eb1f3583a3247131e67a68a7580c6d99d318960fb94"
+        },
+        "soilgrids_clay_60-100cm_mean_lka_raw.tif": {
+          "size": 1045097,
+          "sha256": "431f21392f2f821906631bf0b8768c54f393f8ab435609096575c943f8550569"
+        },
+        "soilgrids_clay_60-100cm_Q0.05_lka_raw.tif": {
+          "size": 726338,
+          "sha256": "c8a4bd7d38b1a5a63d0fb45bb0a106e49aff1b625deb324f5a68ca0350699efd"
+        },
+        "soilgrids_clay_60-100cm_Q0.5_lka_raw.tif": {
+          "size": 1138234,
+          "sha256": "a437197957f76842ec02e91ba2ea2a163539b9a451f7e5eb00baf9b502b850f7"
+        },
+        "soilgrids_clay_60-100cm_Q0.95_lka_raw.tif": {
+          "size": 997225,
+          "sha256": "66d8d4f2ba854a87ce86555939e3f8a9e9586f98e5ef8b962ffb057db633e23a"
+        },
+        "soilgrids_clay_60-100cm_uncertainty_lka_raw.tif": {
+          "size": 620069,
+          "sha256": "3424cdd5cddb5af1a60d94648851f7be58abfb5012f9c14dca3e74394d00a177"
+        },
+        "soilgrids_sand_0-5cm_mean_lka_raw.tif": {
+          "size": 1000582,
+          "sha256": "8a60f65fe70c4b219429ea08ec8f015fe652a26b0b7a42e7b6f9c4ab76bbb6d5"
+        },
+        "soilgrids_sand_0-5cm_Q0.05_lka_raw.tif": {
+          "size": 754611,
+          "sha256": "e5b04ccf996b72fae618ba0f39d652212b58acbaaf9dfb985b4bb1affa26fe18"
+        },
+        "soilgrids_sand_0-5cm_Q0.95_lka_raw.tif": {
+          "size": 1047993,
+          "sha256": "bcf3875860c1eb23c527adfe4fa63a19157e6e77677f58151dad02fe055242cf"
+        },
+        "soilgrids_sand_0-5cm_uncertainty_lka_raw.tif": {
+          "size": 506964,
+          "sha256": "705336d6babbbeee7dfee8502ed1422477e504b1695d212ecd6b2ae818936b23"
+        }
+      },
+      "processed_files_count": 0,
+      "notes": "All 26 acquired GeoTIFFs passed read_geotiff_info_and_array validation; 124 layers remaining."
+    },
+    {
+      "dataset_id": "esa-worldcover-2021-v200-national-sri-lanka",
+      "name": "ESA WorldCover 2021 v200 National Sri Lanka",
+      "status": "PARTIALLY_DOWNLOADED",
+      "valid_tiles_count": 1,
+      "total_tiles_required": 4,
+      "files": [
+        {
+          "path": "data/raw/worldcover_2021/ESA_WorldCover_10m_2021_v200_N06E078_Map.tif",
+          "size_bytes": 34407738,
+          "valid": true,
+          "note": "Pre-existing Kalu Ganga tile"
+        }
+      ],
+      "missing_tiles": [
+        "N03E078",
+        "N06E081",
+        "N09E078"
+      ]
+    },
+    {
+      "dataset_id": "chirps-v3-0-national-sri-lanka",
+      "name": "CHIRPS v3.0 National Sri Lanka (Monthly, Daily RNL, Daily SAT)",
+      "status": "NOT_ACQUIRED",
+      "notes": "0 national files written; Kalu Ganga AOI CHIRPS datasets in data/raw/chirps_v3/ & data/processed/chirps_v3/ preserved intact."
+    },
+    {
+      "dataset_id": "desinventar-national-sri-lanka",
+      "name": "DesInventar National Sri Lanka (25 Districts)",
+      "status": "PARTIALLY_DOWNLOADED",
+      "notes": "Only Ratnapura & Kalutara (2/25 districts) acquired prior to national expansion."
+    },
+    {
+      "dataset_id": "open-meteo-national-weather-cache",
+      "name": "National Open-Meteo Weather Cache",
+      "status": "NOT_ACQUIRED",
+      "notes": "Existing data/weather.db covers 4 Kalu Ganga stations only (stale at 2026-11-26)."
+    }
+  ]
+}

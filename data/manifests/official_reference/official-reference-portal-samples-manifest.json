@@ -1,0 +1,40 @@
+{
+  "manifest_id": "official-reference-portal-samples-manifest",
+  "generated_at_utc": "2026-11-29T12:35:00Z",
+  "project": "ClimateGuard AI",
+  "study_area": "Kalu Ganga Basin, Sri Lanka (AOI: 79.90..80.70 E, 6.40..6.95 N)",
+  "acquisition_status": "ACQUIRED_VALIDATED_SAMPLES",
+  "notes": [
+    "These files are small, openly published official Sri Lankan government reference/bulletin samples acquired strictly for portal schema verification and reconciliation methodology design.",
+    "They do NOT constitute bulk historical time-series data and are NEVER auto-appended into DesInventar, CHIRPS, or weather.db."
+  ],
+  "files": [
+    {
+      "path": "data/raw/official_reference/meteo_content.json",
+      "source_agency": "Department of Meteorology, Sri Lanka",
+      "source_url": "https://www.meteo.gov.lk/content.json",
+      "evidence_category": "OFFICIAL_MAP_REFERENCE",
+      "size_bytes": 22705,
+      "sha256": "6defa83de3b4833ba0ea8ae5ce0a2caacccd6a9a330cb32f6fa5501d56e64939",
+      "description": "Official Department of Meteorology portal JSON index documenting public PDF report routes and WFP PRISM link (https://prism.lka.wfp.org/), confirming absence of open bulk historical CSV/API station data."
+    },
+    {
+      "path": "data/raw/official_reference/dmc_water_level_2026_sample.pdf",
+      "source_agency": "Disaster Management Centre (DMC), Sri Lanka",
+      "source_url": "https://www.dmc.gov.lk/images/dmcreports/Water_level_&_Rainfall_2026__1795938243.pdf",
+      "evidence_category": "OFFICIAL_HISTORICAL_EVENT_RECORD",
+      "size_bytes": 200206,
+      "sha256": "943d4f436eae6361d5b525e1138a0cb399a2605355cf4fdc9321b5d461626526",
+      "description": "Sample official DMC Water Level & Rainfall PDF bulletin from com_dmcreports archive demonstrating basin/station reporting format."
+    },
+    {
+      "path": "data/raw/official_reference/dmc_situation_report_2026_sample.pdf",
+      "source_agency": "Disaster Management Centre (DMC), Sri Lanka",
+      "source_url": "https://www.dmc.gov.lk/images/dmcreports/Situation_Report_on_2026__1795932262.pdf",
+      "evidence_category": "OFFICIAL_HISTORICAL_EVENT_RECORD",
+      "size_bytes": 462240,
+      "sha256": "d3bf855931c3dc67dd67a544ad0d0f447d0626beb1107d1dac03c6209345a0c6",
+      "description": "Sample official DMC Situation Report PDF from com_dmcreports archive demonstrating district/DSD impact reporting schema for 2020-2026 DesInventar reconciliation."
+    }
+  ]
+}

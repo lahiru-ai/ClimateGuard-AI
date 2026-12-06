@@ -1,0 +1,87 @@
+{
+  "raw_tile_shape": [
+    36000,
+    36000
+  ],
+  "raw_tile_bounds": [
+    78.0,
+    6.0,
+    81.0,
+    9.0
+  ],
+  "raw_crs_epsg": 4326,
+  "raw_compression": "ADOBE_DEFLATE",
+  "raw_nodata": 0.0,
+  "aoi_clip_shape": [
+    6600,
+    9600
+  ],
+  "aoi_clip_bounds": [
+    79.9,
+    6.4,
+    80.7,
+    6.95
+  ],
+  "total_aoi_pixels": 63360000,
+  "nodata_pixels_in_aoi": 0,
+  "unexpected_class_codes": [],
+  "approx_aoi_cell_area_m2": 84.91,
+  "class_distribution": [
+    {
+      "class_code": 10,
+      "class_name": "Tree cover",
+      "pixel_count": 55015093,
+      "pct_of_valid": 86.829,
+      "approx_area_km2": 4671.269
+    },
+    {
+      "class_code": 80,
+      "class_name": "Permanent water bodies",
+      "pixel_count": 3141593,
+      "pct_of_valid": 4.958,
+      "approx_area_km2": 266.749
+    },
+    {
+      "class_code": 30,
+      "class_name": "Grassland",
+      "pixel_count": 2212649,
+      "pct_of_valid": 3.492,
+      "approx_area_km2": 187.874
+    },
+    {
+      "class_code": 50,
+      "class_name": "Built-up",
+      "pixel_count": 1674025,
+      "pct_of_valid": 2.642,
+      "approx_area_km2": 142.14
+    },
+    {
+      "class_code": 40,
+      "class_name": "Cropland",
+      "pixel_count": 1133819,
+      "pct_of_valid": 1.789,
+      "approx_area_km2": 96.271
+    },
+    {
+      "class_code": 90,
+      "class_name": "Herbaceous wetland",
+      "pixel_count": 80133,
+      "pct_of_valid": 0.126,
+      "approx_area_km2": 6.804
+    },
+    {
+      "class_code": 20,
+      "class_name": "Shrubland",
+      "pixel_count": 65626,
+      "pct_of_valid": 0.104,
+      "approx_area_km2": 5.572
+    },
+    {
+      "class_code": 60,
+      "class_name": "Bare / sparse vegetation",
+      "pixel_count": 37062,
+      "pct_of_valid": 0.058,
+      "approx_area_km2": 3.147
+    }
+  ]
+}

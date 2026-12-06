@@ -1,0 +1,360 @@
+{
+  "dataset_id": "hdx-cod-ab-lka-admin-boundaries",
+  "dataset_title": "Sri Lanka Subnational Administrative Boundaries (ADM0-ADM4) - Survey Department via HDX COD-AB",
+  "publisher": "OCHA Field Information Services Section (originating from Survey Department of Sri Lanka)",
+  "official_source_url": "https://data.humdata.org/dataset/cod-ab-lka",
+  "download_urls": [
+    "https://data.humdata.org/dataset/0bedcaf3-88cd-4591-b9d5-5d3220e26abf/resource/ac173fa4-dd42-4be4-aaed-a2e445525865/download/lka_admin_boundaries.geojson.zip",
+    "https://data.humdata.org/dataset/0bedcaf3-88cd-4591-b9d5-5d3220e26abf/resource/89f5e8ba-4385-48ad-a328-2006ab717ab3/download/lka_admin_boundaries.xlsx"
+  ],
+  "retrieved_at_utc": "2026-11-29T08:31:24.051926+00:00",
+  "version": "HDX COD-AB LKA (modified 2026-01-26T15:49:40.474034, source window [2022-08-16T00:00:00 TO 2025-10-30T23:59:59])",
+  "license": "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)",
+  "attribution": "Survey Department of Sri Lanka / OCHA FISS (HDX `cod-ab-lka`)",
+  "files": [
+    {
+      "path": "data/raw/administrative_boundaries/lka_admin_boundaries.geojson.zip",
+      "size_bytes": 133318694,
+      "sha256": "ae6af39f1d440d3b775f0936ff97e5b61c12b99264cc84721cf64e1070a703c7",
+      "format": "ZIP (GeoJSON collection)"
+    },
+    {
+      "path": "data/raw/administrative_boundaries/lka_admin_boundaries.xlsx",
+      "size_bytes": 3530929,
+      "sha256": "b47d718c6d6e8d67b93a9769a2dc9f0bd73afcfa250c379110aacc3e4b52c95f",
+      "format": "XLSX"
+    },
+    {
+      "path": "data/processed/administrative_boundaries/lka_adm2_ratnapura_kalutara_epsg4326.geojson",
+      "size_bytes": 1212666,
+      "sha256": "4d086802272659bf0c2800e23954ba45a23ee92ea1c2c06b30fd81016ad96ff7",
+      "format": "GeoJSON"
+    },
+    {
+      "path": "data/processed/administrative_boundaries/lka_adm2_ratnapura_kalutara_epsg32644.geojson",
+      "size_bytes": 794595,
+      "sha256": "ace6e2993ed79d50bad39c8c9fd4819ab25d8c6402f8c9e129b4999984b62706",
+      "format": "GeoJSON"
+    },
+    {
+      "path": "data/processed/administrative_boundaries/lka_adm3_kalu_ganga_dsds_epsg4326.geojson",
+      "size_bytes": 7708351,
+      "sha256": "15081311d160ac11fea406546464ba41cd4d708632cced28abbc5da7803cd9e5",
+      "format": "GeoJSON"
+    },
+    {
+      "path": "data/processed/administrative_boundaries/lka_adm3_kalu_ganga_dsds_epsg32644.geojson",
+      "size_bytes": 5069727,
+      "sha256": "e5ef5e2fbeed097de77cd44bff270faf9a967ad9840fd6889c4fa46eb1261a65",
+      "format": "GeoJSON"
+    },
+    {
+      "path": "data/processed/administrative_boundaries/lka_adm4_ratnapura_kalutara_gnds_epsg4326.geojson",
+      "size_bytes": 34962612,
+      "sha256": "26fb3110632e8059679f33ee020cab1abc75ae6d44a6dbfbaaf1ec19259f1d29",
+      "format": "GeoJSON"
+    },
+    {
+      "path": "data/processed/administrative_boundaries/admin_boundaries_validation_summary.json",
+      "size_bytes": 22553,
+      "sha256": "29286987c299577e7a078d2af6714641fbb0b50ec9908fadb85596cb1a6548a5",
+      "format": "JSON"
+    }
+  ],
+  "crs": "EPSG:4326 (raw GeoJSONs); EPSG:32644 WGS 84 / UTM Zone 44N (processed Kalu Ganga working copies)",
+  "resolution": "Survey Department cadastral/administrative polygons (ADM0 National, ADM1 Province, ADM2 District, ADM3 DSD, ADM4 Grama Niladhari Division)",
+  "spatial_extent": {
+    "national_lka": "All 9 Provinces, 25 Districts, 331+ DSDs, 14,000+ GNDs",
+    "processed_subset": "Ratnapura, Kalutara & AOI-intersecting DSDs/GNDs"
+  },
+  "temporal_extent": {
+    "source_validity": "[2022-08-16T00:00:00 TO 2025-10-30T23:59:59]",
+    "historical_boundary_note": "Current boundary snapshot; pre-2010 DesInventar DSD splits require historical boundary crosswalk audit"
+  },
+  "variables_or_fields": [
+    "iso2",
+    "iso3",
+    "adm0_name",
+    "adm0_name1",
+    "adm0_name2",
+    "adm0_name3",
+    "adm0_pcode",
+    "valid_on",
+    "valid_to",
+    "version",
+    "area_sqkm",
+    "lang",
+    "lang1",
+    "lang2",
+    "lang3",
+    "center_lat",
+    "center_lon"
+  ],
+  "units": {
+    "computed_utm44n_area_km2": "km^2"
+  },
+  "nodata_representation": "Standard GeoJSON null absence for optional localized script names",
+  "record_or_dimension_summary": {
+    "layers": {
+      "lka_admin0.geojson": 1,
+      "lka_admin1.geojson": 9,
+      "lka_admin2.geojson": 25,
+      "lka_admin3.geojson": 339,
+      "lka_admin4.geojson": 14043,
+      "lka_adminlines.geojson": 13312,
+      "lka_adminpoints.geojson": 14417
+    },
+    "adm3_ratnapura_kalutara_count": 32,
+    "adm4_ratnapura_kalutara_count": 1337
+  },
+  "missing_value_statistics": {
+    "null_geometries": 0
+  },
+  "validation_results": {
+    "desinventar_adm3_crosswalk": {
+      "matched_count": 27,
+      "unmatched_count": 6,
+      "matched": [
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Pelmadulla",
+          "official_adm3": "Pelmadulla",
+          "pcode": "LK9124",
+          "events": 68
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Ratnapura",
+          "official_adm3": "Ratnapura",
+          "pcode": "LK9112",
+          "events": 149
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Kiriella",
+          "official_adm3": "Kiriella",
+          "pcode": "LK9109",
+          "events": 167
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Elapatha",
+          "official_adm3": "Elapatha",
+          "pcode": "LK9127",
+          "events": 107
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Ayagama",
+          "official_adm3": "Ayagama",
+          "pcode": "LK9130",
+          "events": 99
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Kalawana",
+          "official_adm3": "Kalawana",
+          "pcode": "LK9133",
+          "events": 197
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Nivithigala",
+          "official_adm3": "Nivithigala",
+          "pcode": "LK9136",
+          "events": 88
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Kuruvita",
+          "official_adm3": "Kuruvita",
+          "pcode": "LK9106",
+          "events": 74
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Eheliyagoda",
+          "official_adm3": "Eheliyagoda",
+          "pcode": "LK9103",
+          "events": 54
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Kolonna",
+          "official_adm3": "Kolonna",
+          "pcode": "LK9151",
+          "events": 33
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Balangoda",
+          "official_adm3": "Balangoda",
+          "pcode": "LK9118",
+          "events": 204
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Embilipitiya",
+          "official_adm3": "Embilipitiya",
+          "pcode": "LK9148",
+          "events": 42
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Weligepola",
+          "official_adm3": "Weligepola",
+          "pcode": "LK9145",
+          "events": 34
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Godakawela",
+          "official_adm3": "Godakawela",
+          "pcode": "LK9142",
+          "events": 41
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Imbulpe",
+          "official_adm3": "Imbulpe",
+          "pcode": "LK9115",
+          "events": 144
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Panadura",
+          "official_adm3": "Panadura",
+          "pcode": "LK1303",
+          "events": 45
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Beruwala",
+          "official_adm3": "Beruwala",
+          "pcode": "LK1324",
+          "events": 28
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Madurawala",
+          "official_adm3": "Madurawala",
+          "pcode": "LK1315",
+          "events": 31
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Ingiriya",
+          "official_adm3": "Ingiriya",
+          "pcode": "LK1310",
+          "events": 21
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Bulathsinhala",
+          "official_adm3": "Bulathsinhala",
+          "pcode": "LK1312",
+          "events": 106
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Millaniya",
+          "official_adm3": "Millaniya",
+          "pcode": "LK1318",
+          "events": 34
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Agalawatta",
+          "official_adm3": "Agalawatta",
+          "pcode": "LK1333",
+          "events": 38
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Horana",
+          "official_adm3": "Horana",
+          "pcode": "LK1309",
+          "events": 36
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Dodangoda",
+          "official_adm3": "Dodangoda",
+          "pcode": "LK1327",
+          "events": 35
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Palindanuwara",
+          "official_adm3": "Palindanuwara",
+          "pcode": "LK1336",
+          "events": 104
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Bandaragama",
+          "official_adm3": "Bandaragama",
+          "pcode": "LK1306",
+          "events": 40
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Kalutara",
+          "official_adm3": "Kalutara",
+          "pcode": "LK1321",
+          "events": 30
+        }
+      ],
+      "unmatched": [
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Kahawatta",
+          "events": 59
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "Opanayaka",
+          "events": 73
+        },
+        {
+          "district": "Ratnapura",
+          "desinventar_division": "MISSING",
+          "events": 17
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Walallavita",
+          "events": 45
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "Mathugama",
+          "events": 46
+        },
+        {
+          "district": "Kalutara",
+          "desinventar_division": "MISSING",
+          "events": 11
+        }
+      ]
+    },
+    "adm2_aoi_intersecting": [
+      "Colombo",
+      "Gampaha",
+      "Kalutara",
+      "Kandy",
+      "Nuwara Eliya",
+      "Galle",
+      "Hambantota",
+      "Ratnapura",
+      "Kegalle"
+    ]
+  },
+  "known_limitations": [
+    "HDX COD-AB caveats note 530 ADM4 (GND) features with English/Sinhala spelling discrepancies (`Admin4_EN_SI_Conflicts.xlsx` inside workbook) and 65 ADM4 boundary/coding notes.",
+    "Boundary snapshot reflects 2022-2025 Survey Department delineation; historical 1974-2020 DesInventar DSD records must account for earlier DSD subdivisions.",
+    "Administrative district/DSD boundaries do NOT coincide with hydrological watershed divides (e.g., Ratnapura District contains southern Walawe drainage DSDs like Kolonna/Embilipitiya outside Kalu Ganga basin, while parts of Kegalle/Colombo/Galle graze or share divide boundaries)."
+  ],
+  "acquisition_status": "ACQUIRED_VALIDATED",
+  "scientific_suitability_status": "ACQUIRED_VALIDATED"
+}

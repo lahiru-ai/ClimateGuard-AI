@@ -34,6 +34,9 @@ class APISettings:
     environment: str
     cors_allowed_origins: List[str]
     api_prefix: str = "/api/v1"
+    weather_auto_collect_enabled: bool = False
+    weather_collection_interval_minutes: int = 60
+    admin_api_key_configured: bool = False
 
 
 def load_api_settings() -> APISettings:
@@ -49,9 +52,20 @@ def load_api_settings() -> APISettings:
     else:
         origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
+    auto_collect = os.getenv("CG_WEATHER_AUTO_COLLECT_ENABLED", "false").strip().lower() in (
+        "1", "true", "yes"
+    )
+    try:
+        interval_min = max(5, int(os.getenv("CG_WEATHER_COLLECTION_INTERVAL_MINUTES", "60").strip()))
+    except ValueError:
+        interval_min = 60
+
     return APISettings(
         app_name=os.getenv("CG_APP_NAME", "ClimateGuard AI Research API"),
         app_version="0.7.0-prototype",
         environment=env,
         cors_allowed_origins=origins,
+        weather_auto_collect_enabled=auto_collect,
+        weather_collection_interval_minutes=interval_min,
+        admin_api_key_configured=bool(os.getenv("CG_ADMIN_API_KEY", "").strip()),
     )

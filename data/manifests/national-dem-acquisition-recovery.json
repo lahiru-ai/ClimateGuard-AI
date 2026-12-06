@@ -1,0 +1,197 @@
+{
+  "manifest_id": "climateguard-national-dem-acquisition-recovery",
+  "generated_at_utc": "2026-12-06T04:48:59.840188+00:00",
+  "product": "Copernicus DEM GLO-30 (1 arc-second ~30.8 m, EPSG:4326, EGM2008 meters)",
+  "status_summary": {
+    "source_integrity": "PARTIAL (3/12 valid tiles; 1 truncated N06E081 preserved separately; 8 missing)",
+    "geographic_coverage": "PARTIAL (3/12 tiles = Southern & Kalu Ganga region only)",
+    "scientific_validation": "NOT_VALIDATED (national mosaic not yet generated; DSM not bare-earth DTM)"
+  },
+  "byte_totals": {
+    "valid_on_disk_bytes": 51862606,
+    "total_12_tiles_expected_aws_bytes": 270291739,
+    "remaining_download_bytes": 218429133
+  },
+  "source_comparison": {
+    "aws_s3": {
+      "head_status": 200,
+      "content_length": 27972443,
+      "accept_ranges": "bytes",
+      "range_status": 206,
+      "kbps": 83.1,
+      "sha256_64k": "0b1b2e0e471630291b3a44e38a8a157787e1e4a9898d022669f299fbe3c682a7"
+    },
+    "planetary_computer": {
+      "stac_ms": 1316.2,
+      "sas_expiry": "2026-12-06T05:03:39Z",
+      "items_found": [
+        "Copernicus_DSM_COG_10_N05_00_E080_00_DEM",
+        "Copernicus_DSM_COG_10_N06_00_E079_00_DEM",
+        "Copernicus_DSM_COG_10_N06_00_E080_00_DEM",
+        "Copernicus_DSM_COG_10_N06_00_E081_00_DEM",
+        "Copernicus_DSM_COG_10_N07_00_E079_00_DEM",
+        "Copernicus_DSM_COG_10_N07_00_E080_00_DEM",
+        "Copernicus_DSM_COG_10_N07_00_E081_00_DEM",
+        "Copernicus_DSM_COG_10_N08_00_E079_00_DEM",
+        "Copernicus_DSM_COG_10_N08_00_E080_00_DEM",
+        "Copernicus_DSM_COG_10_N08_00_E081_00_DEM",
+        "Copernicus_DSM_COG_10_N09_00_E079_00_DEM",
+        "Copernicus_DSM_COG_10_N09_00_E080_00_DEM"
+      ],
+      "n0681_probe": {
+        "id": "Copernicus_DSM_COG_10_N06_00_E081_00_DEM",
+        "head_status": 200,
+        "content_length": 27972083,
+        "accept_ranges": "bytes",
+        "range_status": 206,
+        "kbps": 86.64,
+        "sha256_64k": "bd60ad40625f49fc980c36c4b73e60169c25d457894368230de5fde3c5e963ab"
+      }
+    },
+    "local_n0681_64k_sha256": "0b1b2e0e471630291b3a44e38a8a157787e1e4a9898d022669f299fbe3c682a7",
+    "byte_identity_note": "AWS S3 N06E081 (27,972,443 B) matches local truncated prefix SHA-256 (0b1b2e0e...). Planetary Computer N06E081 (27,972,083 B) differs by 360 B in COG header (bd60ad40...) \u2014 never mix PC bytes with AWS .part files."
+  },
+  "resource_estimates": {
+    "raw_tiles_total_mb": 257.77,
+    "uncompressed_national_grid_14580x9000_float32_mb": 500.56,
+    "estimated_output_mosaic_mb": "120-180",
+    "estimated_output_slope_mb": "140-200",
+    "estimated_output_aspect_mb": "140-200",
+    "windowed_band_processing_peak_ram_mb": "< 150",
+    "temp_uncompressed_rasters_needed": 0
+  },
+  "recommended_acquisition_plan": {
+    "primary_source": "Microsoft Planetary Computer cop-dem-glo-30 (86.64 KB/s, all 12 items, 15-min SAS TTL) into *.pc.tif.part / *.pc.tif, OR AWS S3 (83.1 KB/s) with 128 KB Range chunks",
+    "chunk_kb": 128,
+    "max_workers": 2,
+    "low_throughput_guard_kbps": 3.0,
+    "estimated_download_time_at_80kbps_minutes": 44.4
+  },
+  "tiles": [
+    {
+      "tile": "Copernicus_DSM_COG_10_N05_00_E080_00_DEM",
+      "status": "VALID_COMPLETE",
+      "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N05_00_E080_00_DEM.tif",
+      "size_bytes": 1213814,
+      "expected_bytes_aws": 1213814,
+      "sha256": "4f8276c4efe55a684b298e4892704d3a0a05d10035fc57851752aed7e660dbbb",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs_epsg": 4326,
+      "min_m": -2.708,
+      "max_m": 154.115,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N05_00_E080_00_DEM/Copernicus_DSM_COG_10_N05_00_E080_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N05_00_E080_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N06_00_E079_00_DEM",
+      "status": "VALID_COMPLETE",
+      "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+      "size_bytes": 2995555,
+      "expected_bytes_aws": 2995555,
+      "sha256": "74c8e6a977714030250e9ad9fcd6e0945494a421fb60ebb34e59b37f7aa3de8b",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs_epsg": 4326,
+      "min_m": -9.875,
+      "max_m": 92.404,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E079_00_DEM/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N06_00_E079_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N06_00_E080_00_DEM",
+      "status": "VALID_COMPLETE",
+      "path": "data/geo/dem/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+      "size_bytes": 47653237,
+      "expected_bytes_aws": 47653237,
+      "sha256": "bfa222f4daa21161409146061c752439eefdb3c6b16264799a25dae9f8f8655f",
+      "shape": [
+        3600,
+        3600
+      ],
+      "crs_epsg": 4326,
+      "min_m": -21.441,
+      "max_m": 2510.3,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E080_00_DEM/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N06_00_E080_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N06_00_E081_00_DEM",
+      "status": "TRUNCATED_INVALID",
+      "expected_bytes_aws": 27972443,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E081_00_DEM/Copernicus_DSM_COG_10_N06_00_E081_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N06_00_E081_00_DEM.tif",
+      "truncated_file": {
+        "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N06_00_E081_00_DEM.tif",
+        "size_bytes": 1269760,
+        "sha256": "a298cf2b9126e90caa12b5c470c075faa49c87fbaa44db02699eae9de2a35761",
+        "error": "Error -5 while decompressing data: incomplete or truncated stream"
+      },
+      "partial_file": {
+        "path": "data/raw/dem/copernicus_glo30/Copernicus_DSM_COG_10_N06_00_E081_00_DEM.tif.part",
+        "size_bytes": 1310720,
+        "sha256": "7386bc79e856f2029b24ad33332b38b1c479069fe4548fd1296bc21232b1d11b"
+      }
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N07_00_E079_00_DEM",
+      "status": "MISSING",
+      "expected_bytes_aws": 10303928,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_E079_00_DEM/Copernicus_DSM_COG_10_N07_00_E079_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N07_00_E079_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N07_00_E080_00_DEM",
+      "status": "MISSING",
+      "expected_bytes_aws": 48214379,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_E080_00_DEM/Copernicus_DSM_COG_10_N07_00_E080_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N07_00_E080_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N07_00_E081_00_DEM",
+      "status": "MISSING",
+      "expected_bytes_aws": 36719490,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N07_00_E081_00_DEM/Copernicus_DSM_COG_10_N07_00_E081_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N07_00_E081_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N08_00_E079_00_DEM",
+      "status": "MISSING",
+      "expected_bytes_aws": 7163593,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_E079_00_DEM/Copernicus_DSM_COG_10_N08_00_E079_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N08_00_E079_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N08_00_E080_00_DEM",
+      "status": "MISSING",
+      "expected_bytes_aws": 47178963,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_E080_00_DEM/Copernicus_DSM_COG_10_N08_00_E080_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N08_00_E080_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N08_00_E081_00_DEM",
+      "status": "MISSING",
+      "expected_bytes_aws": 13938291,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_E081_00_DEM/Copernicus_DSM_COG_10_N08_00_E081_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N08_00_E081_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N09_00_E079_00_DEM",
+      "status": "MISSING",
+      "expected_bytes_aws": 4583187,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_E079_00_DEM/Copernicus_DSM_COG_10_N09_00_E079_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N09_00_E079_00_DEM.tif"
+    },
+    {
+      "tile": "Copernicus_DSM_COG_10_N09_00_E080_00_DEM",
+      "status": "MISSING",
+      "expected_bytes_aws": 22354859,
+      "aws_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_E080_00_DEM/Copernicus_DSM_COG_10_N09_00_E080_00_DEM.tif",
+      "pc_href": "https://elevationeuwest.blob.core.windows.net/copernicus-dem/COP30_hh/Copernicus_DSM_COG_10_N09_00_E080_00_DEM.tif"
+    }
+  ]
+}
