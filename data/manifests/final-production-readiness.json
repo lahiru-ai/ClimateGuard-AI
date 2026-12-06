@@ -1,0 +1,60 @@
+{
+  "manifest_id": "climateguard-final-production-readiness",
+  "audit_date": "2026-12-06T23:23:00+05:30",
+  "readiness_verdicts": {
+    "local_development": "PASS",
+    "local_research_operation": "PASS",
+    "hosted_backend": "READY_WITH_PREREQUISITES",
+    "hosted_database": "READY_WITH_PREREQUISITES",
+    "authentication": "READY_WITH_PREREQUISITES",
+    "notifications": "READY_WITH_PREREQUISITES",
+    "external_integrations": "READY_WITH_PREREQUISITES",
+    "scientific_validity": "NOT_TESTED",
+    "overall_production_readiness": "READY_WITH_PREREQUISITES"
+  },
+  "verification_metrics": {
+    "backend_pytest_offline": {
+      "collected": 230,
+      "passed": 222,
+      "failed": 0,
+      "skipped": 8,
+      "duration_seconds": 115.23
+    },
+    "postgres_16_isolated_live": {
+      "passed": 8,
+      "failed": 0,
+      "duration_seconds": 13.95
+    },
+    "jwks_and_hs256_auth_suite": {
+      "passed": 13,
+      "failed": 0,
+      "duration_seconds": 4.75
+    },
+    "openapi_endpoint_checks": {
+      "paths": 43,
+      "operations": 44,
+      "checks_passed": 56,
+      "checks_total": 56
+    },
+    "frontend": {
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "build_routes": 15,
+      "npm_audit_omit_dev_vulns": {"moderate": 1, "high": 1, "total": 2},
+      "live_browser_routes_audited": 8,
+      "live_browser_console_errors": 0
+    }
+  },
+  "external_integrations_classification": {
+    "open_meteo": "LIVE_VERIFIED",
+    "openrouteservice": "LIVE_VERIFIED",
+    "ollama_qwen3_5_9b": "LIVE_VERIFIED",
+    "chirps_v3_0": "OFFLINE_ARCHIVE_VERIFIED",
+    "postgresql_16_isolated": "PASS",
+    "meteo_was_api": "BLOCKED",
+    "email_smtp": "MOCKED",
+    "web_push_vapid": "MOCKED",
+    "whatsapp_business": "MOCKED",
+    "supabase_hosted": "NOT_TESTED"
+  }
+}

@@ -17,7 +17,7 @@
     "failed": 0,
     "skipped": 8,
     "skipped_reason": "test_postgres_live_integration.py requires CG_TEST_POSTGRES_URL (passed 8/8 separately against PostgreSQL 16.16 in 10.90s)",
-    "duration_seconds": 202.67,
+    "duration_seconds": 115.23,
     "status": "PASS"
   },
   "frontend_checks": {

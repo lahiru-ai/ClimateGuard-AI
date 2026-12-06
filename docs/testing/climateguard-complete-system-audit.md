@@ -11,7 +11,7 @@
 | Audit Dimension | Metric / Scope | Verified Result | Overall Status |
 |---|---|---|---|
 | **API Endpoint Inventory & Matrix** | `44` FastAPI operations (`43` paths, `6` routers) | `70 / 70` automated checks passed (`0` failures after fix) | **PASS** |
-| **Backend Automated Test Suite** | `pytest backend/tests` (`33` test modules) | **`222 passed, 8 skipped`** in `202.67s` (offline; `8/8` live PostgreSQL tests passed separately in `10.90s`; `13/13` JWKS/HS256 auth tests passed) | **PASS** |
+| **Backend Automated Test Suite** | `pytest backend/tests` (`33` test modules) | **`222 passed, 8 skipped`** in `115.23s` (offline; `8/8` live PostgreSQL tests passed separately in `13.95s`; `13/13` JWKS/HS256 auth tests passed) | **PASS** |
 | **Frontend Build, Types & Lint** | `tsc --noEmit`, `next lint`, `next build` | All exited `0` (`15/15` static routes) | **PASS** |
 | **Live Browser E2E (`1280×800` & `375×812`)** | All `12` frontend routes on `http://localhost:3000` | `0` console errors, `0` failed page loads; Leaflet stacking & sticky sidebar fixed and re-verified | **PASS** |
 | **Live External APIs** | Open-Meteo Forecast & Geocoding, OpenRouteService | All `3` verified live (`200 OK`) | **PASS** |
