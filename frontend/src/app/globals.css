@@ -3,10 +3,178 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    color-scheme: dark light;
+  :root {
+    color-scheme: light dark;
   }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
   body {
-    @apply bg-slate-50 text-slate-900 antialiased dark:bg-navy-950 dark:text-slate-100;
+    background-color: #F5F9F7;
+    color: #0f241f;
+    @apply antialiased;
+  }
+
+  .dark body {
+    background-color: #101D25;
+    color: #e6f1ee;
+  }
+
+  :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #2E9D70;
+    outline-offset: 2px;
+  }
+
+  .dark :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: #55B9E8;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background-color: #123C32;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Lightweight GPU-composited animations, strictly opt-in for reduced motion */
+@keyframes cg-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cg-sun-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cg-cloud-drift {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes cg-rain-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes cg-snow-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px) translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px) translateX(2px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(5px) translateX(-1px);
+  }
+}
+
+@keyframes cg-lightning-pulse {
+  0%,
+  75%,
+  100% {
+    opacity: 0.35;
+  }
+  82%,
+  90% {
+    opacity: 1;
+  }
+}
+
+@keyframes cg-float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.cg-animate-enter {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cg-animate-enter {
+    animation: cg-fade-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .cg-sun-spin {
+    transform-origin: center;
+    animation: cg-sun-spin 18s linear infinite;
+  }
+  .cg-cloud-drift {
+    animation: cg-cloud-drift 4.5s ease-in-out infinite;
+  }
+  .cg-rain-drop-1 {
+    animation: cg-rain-fall 1.2s linear infinite;
+  }
+  .cg-rain-drop-2 {
+    animation: cg-rain-fall 1.2s linear 0.4s infinite;
+  }
+  .cg-rain-drop-3 {
+    animation: cg-rain-fall 1.2s linear 0.8s infinite;
+  }
+  .cg-snow-flake {
+    animation: cg-snow-fall 2.4s ease-in-out infinite;
+  }
+  .cg-lightning {
+    animation: cg-lightning-pulse 3.2s ease-in-out infinite;
+  }
+  .cg-float-slow {
+    animation: cg-float-slow 5s ease-in-out infinite;
   }
 }

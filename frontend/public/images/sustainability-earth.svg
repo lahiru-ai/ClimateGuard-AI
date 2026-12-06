@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ecoBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#123C32" />
+      <stop offset="65%" stop-color="#1d5f4e" />
+      <stop offset="100%" stop-color="#2E9D70" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="360" fill="url(#ecoBg)" />
+  <circle cx="660" cy="80" r="90" fill="#55B9E8" fill-opacity="0.22" />
+  <g stroke="#ffffff" stroke-opacity="0.16" fill="none" stroke-width="1.5">
+    <circle cx="660" cy="80" r="130" stroke-dasharray="6 6" />
+    <circle cx="660" cy="80" r="185" stroke-dasharray="4 8" />
+  </g>
+  <path d="M0 285 Q 190 230, 410 275 T 800 245 L 800 360 L 0 360 Z" fill="#0f332a" fill-opacity="0.85" />
+  <path d="M0 320 Q 280 280, 560 315 T 800 295 L 800 360 L 0 360 Z" fill="#0b2620" fill-opacity="0.95" />
+</svg>

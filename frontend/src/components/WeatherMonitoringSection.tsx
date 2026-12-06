@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { CloudRain, Droplets, Sprout, Thermometer } from "lucide-react";
 import { climateGuardApi, ApiClientError } from "@/lib/api-client";
 import type {
   AutomaticFloodAssessmentResponse,
@@ -15,6 +16,7 @@ import {
   RiskBadge,
   SectionCard,
 } from "@/components/StatusPrimitives";
+import { AnimatedWeatherIcon, InfoTooltip } from "@/components/WeatherAnimations";
 
 function fmtVal(val: number | null | undefined, unit: string, digits = 1): string {
   if (val === null || val === undefined || Number.isNaN(val)) {
@@ -240,27 +242,37 @@ export function WeatherMonitoringSection() {
 
           {/* Station Selector & Selected Station Metrics */}
           {selectedStation && (
-            <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-navy-950/40">
+            <div className="space-y-4 rounded-2xl border border-slate-200/90 bg-softbg/70 p-4 dark:border-slate-800 dark:bg-navy-950/50">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <label
-                    htmlFor="weather-station-select"
-                    className="block text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400"
-                  >
-                    Selected Reference Location
-                  </label>
-                  <select
-                    id="weather-station-select"
-                    value={selectedStationId}
-                    onChange={(e) => setSelectedStationId(e.target.value)}
-                    className="mt-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 dark:border-slate-700 dark:bg-navy-900 dark:text-slate-100"
-                  >
-                    {summary.stations.map((st) => (
-                      <option key={st.station_id} value={st.station_id}>
-                        {st.station_id} — {st.station_name} ({st.district})
-                      </option>
-                    ))}
-                  </select>
+                <div className="flex items-center gap-3">
+                  <AnimatedWeatherIcon
+                    condition={
+                      (selectedStation.rain_1h_mm ?? 0) > 0.2
+                        ? "rain"
+                        : "clear"
+                    }
+                    className="h-10 w-10 shrink-0"
+                  />
+                  <div>
+                    <label
+                      htmlFor="weather-station-select"
+                      className="block text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                    >
+                      Selected Reference Location
+                    </label>
+                    <select
+                      id="weather-station-select"
+                      value={selectedStationId}
+                      onChange={(e) => setSelectedStationId(e.target.value)}
+                      className="mt-1 min-h-[38px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-900 dark:border-slate-700 dark:bg-navy-900 dark:text-slate-100"
+                    >
+                      {summary.stations.map((st) => (
+                        <option key={st.station_id} value={st.station_id}>
+                          {st.station_id} — {st.station_name} ({st.district})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -277,33 +289,51 @@ export function WeatherMonitoringSection() {
                 </div>
               </div>
 
-              <div className="grid gap-2.5 text-xs sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-navy-900">
-                  <span className="text-[11px] text-slate-500">Est. Temperature (2m)</span>
-                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <div className="grid gap-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rounded-xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      Est. Temperature (2m)
+                    </span>
+                    <Thermometer className="h-4 w-4 text-warn" aria-hidden="true" />
+                  </div>
+                  <p className="mt-1 font-mono text-base font-bold text-slate-900 dark:text-slate-100">
                     {fmtVal(selectedStation.temperature_2m_c, "°C")}
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-navy-900">
-                  <span className="text-[11px] text-slate-500">1h / 3h / 6h Rainfall</span>
-                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <div className="rounded-xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      1h / 3h / 6h Rainfall
+                    </span>
+                    <CloudRain className="h-4 w-4 text-skytech-500" aria-hidden="true" />
+                  </div>
+                  <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-slate-100">
                     {fmtVal(selectedStation.rain_1h_mm, "mm")} /{" "}
                     {fmtVal(selectedStation.rain_3h_mm, "mm")} /{" "}
                     {fmtVal(selectedStation.rain_6h_mm, "mm")}
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-navy-900">
-                  <span className="text-[11px] text-slate-500">24h / 72h Rainfall</span>
-                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <div className="rounded-xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      24h / 72h Rainfall
+                    </span>
+                    <Droplets className="h-4 w-4 text-skytech-500" aria-hidden="true" />
+                  </div>
+                  <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-slate-100">
                     {fmtVal(selectedStation.rain_24h_mm, "mm")} /{" "}
                     {fmtVal(selectedStation.rain_72h_mm, "mm")}
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-navy-900">
-                  <span className="text-[11px] text-slate-500">
-                    Soil Moisture (0–7cm / 7–28cm)
-                  </span>
-                  <p className="mt-0.5 font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">
+                <div className="rounded-xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-navy-900">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      Soil Moisture (0–7 / 7–28cm)
+                    </span>
+                    <Sprout className="h-4 w-4 text-climate-500" aria-hidden="true" />
+                  </div>
+                  <p className="mt-1 font-mono text-sm font-bold text-slate-900 dark:text-slate-100">
                     {fmtVal(selectedStation.soil_moisture_0_to_7cm_pct, "%")} /{" "}
                     {fmtVal(selectedStation.soil_moisture_7_to_28cm_pct, "%")}
                   </p>
@@ -318,11 +348,15 @@ export function WeatherMonitoringSection() {
               </div>
 
               {/* API 7d & Missingness Strip */}
-              <div className="grid gap-2.5 text-xs sm:grid-cols-2">
-                <div className="rounded-lg border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-navy-900">
+              <div className="grid gap-3 text-xs sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-200/80 bg-white p-3 dark:border-slate-800 dark:bg-navy-900">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-slate-500">
-                      7-Day Antecedent Precipitation Index (API 7d)
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      <span>7-Day Antecedent Precipitation Index (API 7d)</span>
+                      <InfoTooltip
+                        label="API 7d"
+                        description="Decaying weighted sum of rainfall over the past 7 days, indicating antecedent soil saturation before new rain arrives."
+                      />
                     </span>
                     <DataLabelPill
                       label={
@@ -379,7 +413,7 @@ export function WeatherMonitoringSection() {
                   type="button"
                   onClick={handleAutomaticFlood}
                   disabled={assessingFlood}
-                  className="rounded-lg bg-sky-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-sky-700 disabled:opacity-50"
+                  className="inline-flex min-h-[40px] items-center rounded-xl bg-forest-900 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-forest-800 disabled:opacity-50 dark:bg-skytech-600 dark:hover:bg-skytech-500"
                 >
                   {assessingFlood
                     ? "Running Automatic Flood Assessment..."
@@ -389,7 +423,7 @@ export function WeatherMonitoringSection() {
                   type="button"
                   onClick={handleAutomaticLandslide}
                   disabled={assessingLandslide}
-                  className="rounded-lg bg-amber-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-amber-700 disabled:opacity-50"
+                  className="inline-flex min-h-[40px] items-center rounded-xl bg-climate-500 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-climate-600 disabled:opacity-50"
                 >
                   {assessingLandslide
                     ? "Running Automatic Landslide Assessment..."
