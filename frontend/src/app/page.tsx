@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -29,15 +30,25 @@ import {
   RiskBadge,
   SectionCard,
 } from "@/components/StatusPrimitives";
+import { useExperience } from "@/components/ExperienceContext";
 import { WeatherMonitoringSection } from "@/components/WeatherMonitoringSection";
 import {
   AnimatedNumber,
-  AnimatedWeatherIcon,
   InfoTooltip,
   SafeEnvironmentalImage,
 } from "@/components/WeatherAnimations";
 
+const Weather3DScene = dynamic(() => import("@/components/Weather3DScene"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[150px] w-[240px] items-center justify-center rounded-2xl border border-white/15 bg-navy-900/70 text-[11px] text-ink-secondary">
+      Loading 3D preview...
+    </div>
+  ),
+});
+
 export default function OverviewPage() {
+  const { viewMode, setViewMode } = useExperience();
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [info, setInfo] = useState<ProjectInfoResponse | null>(null);
   const [availability, setAvailability] =
@@ -99,25 +110,25 @@ export default function OverviewPage() {
       {error && <ApiErrorBanner message={error} />}
 
       {/* Hero Welcome Banner */}
-      <section className="cg-animate-enter relative overflow-hidden rounded-2xl border border-forest-800/30 bg-forest-900 text-white shadow-card">
+      <section className="cg-animate-enter relative overflow-hidden rounded-3xl border border-ocean-200/70 bg-gradient-to-br from-[#071421] via-[#0B2239] to-[#10283D] text-white shadow-card dark:border-borderblue">
         <SafeEnvironmentalImage
           src="/images/hero-basin.svg"
           alt="Kalu Ganga river basin and forested highlands"
           decorative
-          className="absolute inset-0 h-full w-full object-cover opacity-85"
+          className="absolute inset-0 h-full w-full object-cover opacity-35 mix-blend-luminosity"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-900/75 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#071421]/95 via-[#0B1B2A]/80 to-transparent" />
 
         <div className="relative z-10 flex flex-col justify-between gap-6 p-6 sm:p-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-skytech-400 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-skytech-400/25 bg-skytech-500/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-skytech-300 backdrop-blur-sm">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               <span>SRI LANKA • KALU GANGA CLIMATE INTELLIGENCE</span>
             </div>
             <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Explainable Flood, Landslide &amp; Weather Intelligence
             </h2>
-            <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <p className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
               Monitor live Open-Meteo numerical weather estimates across Sri Lanka,
               inspect terrain-aware hazard indicators, and plan weather-safe routes
               with transparent uncertainty reporting.
@@ -125,43 +136,48 @@ export default function OverviewPage() {
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <Link
                 href="/weather-explorer"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-climate-500 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-climate-400"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-ocean-500 px-4 py-2 text-xs font-semibold text-white shadow-glow-blue transition-all hover:bg-skytech-500"
               >
                 <Compass className="h-4 w-4" aria-hidden="true" />
                 <span>Explore Live Weather</span>
               </Link>
               <Link
                 href="/risk-map"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
               >
                 <Map className="h-4 w-4" aria-hidden="true" />
                 <span>Interactive Risk Map</span>
               </Link>
               <Link
                 href="/journey-weather"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/20 bg-forest-950/50 px-3.5 py-2 text-xs font-medium text-slate-100 backdrop-blur-sm transition-all hover:bg-forest-950/80"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/15 bg-navy-900/70 px-3.5 py-2 text-xs font-medium text-ink-primary backdrop-blur-sm transition-all hover:bg-navy-800"
               >
                 <Route className="h-4 w-4 text-skytech-400" aria-hidden="true" />
                 <span>Journey Weather</span>
               </Link>
               <Link
                 href="/assistant"
-                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/20 bg-forest-950/50 px-3.5 py-2 text-xs font-medium text-slate-100 backdrop-blur-sm transition-all hover:bg-forest-950/80"
+                className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/15 bg-navy-900/70 px-3.5 py-2 text-xs font-medium text-ink-primary backdrop-blur-sm transition-all hover:bg-navy-800"
               >
-                <Bot className="h-4 w-4 text-climate-400" aria-hidden="true" />
+                <Bot className="h-4 w-4 text-skytech-400" aria-hidden="true" />
                 <span>AI Assistant</span>
               </Link>
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-4 rounded-2xl border border-white/15 bg-forest-950/60 p-4 backdrop-blur-md">
-            <AnimatedWeatherIcon condition="rain" className="h-12 w-12" />
-            <div className="text-xs">
-              <p className="font-semibold text-white">Kalu Ganga Basin</p>
-              <p className="text-slate-300">9 Reference Locations</p>
-              <p className="mt-1 font-mono text-[11px] text-skytech-400">
+          <div className="w-full shrink-0 space-y-2 lg:w-[270px]">
+            <Weather3DScene
+              condition="partly cloudy"
+              height={148}
+              interactive
+              animated
+              className="shadow-glow-blue"
+            />
+            <div className="flex items-center justify-between px-1 text-[11px] text-ink-secondary">
+              <span>Kalu Ganga Basin · 9 Stations</span>
+              <span className="font-mono font-semibold text-skytech-400">
                 {health?.operational ? "Telemetry Active" : "Backend Offline"}
-              </p>
+              </span>
             </div>
           </div>
         </div>
@@ -224,7 +240,24 @@ export default function OverviewPage() {
         </SectionCard>
       </div>
 
-      {/* Metadata & Evidence Row */}
+      {viewMode === "simple" && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ocean-200/80 bg-ocean-50/70 px-4 py-3 text-xs text-slate-700 dark:border-borderblue dark:bg-navy-800/80 dark:text-ink-secondary">
+          <p>
+            You are viewing <strong>Simple View</strong> for everyday weather and risk highlights. Switch to <strong>Detailed</strong> or <strong>Advanced</strong> in the top bar for basin stations, dataset inventories, and technical metadata.
+          </p>
+          <button
+            type="button"
+            onClick={() => setViewMode("detailed")}
+            className="min-h-[32px] shrink-0 rounded-xl bg-ocean-500 px-3 py-1 text-xs font-semibold text-white hover:bg-skytech-500"
+          >
+            Show Detailed Monitoring
+          </button>
+        </div>
+      )}
+
+      {/* Metadata & Evidence Row (Detailed & Advanced Views) */}
+      {viewMode !== "simple" && (
+        <>
       <div className="grid gap-4 md:grid-cols-3">
         <SectionCard
           title="Latest Assessment Timestamp"
@@ -272,9 +305,12 @@ export default function OverviewPage() {
 
       {/* Automated Open-Meteo Weather Monitoring */}
       <WeatherMonitoringSection />
+        </>
+      )}
 
       {/* Data Availability & Official Warning Separation */}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className={viewMode === "simple" ? "grid gap-4" : "grid gap-4 lg:grid-cols-2"}>
+        {viewMode !== "simple" && (
         <SectionCard
           title="Data Availability Summary"
           subtitle="Honest local inventory from GET /api/v1/data/availability"
@@ -329,6 +365,7 @@ export default function OverviewPage() {
             />
           )}
         </SectionCard>
+        )}
 
         <SectionCard
           title="Official Warning Information"

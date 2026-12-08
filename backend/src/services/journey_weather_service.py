@@ -244,6 +244,7 @@ class JourneyWeatherService:
             },
             "route_information": {
                 "route_geometry": route_data["route_geometry"],
+                "route_segments": route_data.get("route_segments", []),
                 "total_distance_km": route_data["total_distance_km"],
                 "estimated_duration_minutes": route_data["estimated_duration_minutes"],
                 "checkpoint_count": route_data["checkpoint_count"],

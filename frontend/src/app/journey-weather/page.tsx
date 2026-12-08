@@ -1,34 +1,37 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowLeftRight,
-  CalendarClock,
-  ExternalLink,
-  Info,
-  Loader2,
-  Navigation,
-  Plus,
-} from "lucide-react";
+import { AlertTriangle, ExternalLink, Info } from "lucide-react";
 import { ApiClientError, climateGuardApi } from "@/lib/api-client";
 import type {
+  JourneyRouteResponse,
   JourneyWaypointInput,
   JourneyWeatherReportResponse,
+  OfficialWarningRecord,
 } from "@/lib/types";
-import { formatColomboDateTime, formatMetric } from "@/lib/weather-explorer-utils";
-import { LocationSearchInput } from "@/components/LocationSearchInput";
+import type { SavedJourneyPlan } from "@/lib/journey-weather-utils";
+import {
+  formatColomboDateTime,
+  formatMetric,
+} from "@/lib/weather-explorer-utils";
+import type { MapClickMode } from "@/components/JourneyWeatherMap";
+import {
+  JourneyDetailsPanel,
+  type PanelTab,
+} from "@/components/JourneyDetailsPanel";
 import { JourneyTimelineAndCards } from "@/components/JourneyTimelineAndCards";
 import { SectionCard } from "@/components/StatusPrimitives";
+import { AiExplainButton } from "@/components/AiExplainButton";
+import { useExperience } from "@/components/ExperienceContext";
 
 const JourneyWeatherMap = dynamic(
   () => import("@/components/JourneyWeatherMap"),
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[460px] items-center justify-center rounded-xl border border-slate-800 bg-navy-950 text-xs text-slate-400">
+      <div className="flex h-[460px] items-center justify-center rounded-xl border border-slate-800 bg-navy-950 text-xs text-slate-400 lg:h-[640px]">
         Loading interactive journey map...
       </div>
     ),
@@ -53,6 +56,7 @@ function currentColomboDateAndTime(): { date: string; time: string } {
 }
 
 export default function JourneyWeatherPage() {
+  const { viewMode, setActivePageContext } = useExperience();
   const initDt = currentColomboDateAndTime();
   const [origin, setOrigin] = useState<JourneyWaypointInput | null>({
     latitude: 6.93548,
@@ -67,44 +71,276 @@ export default function JourneyWeatherPage() {
   const [stops, setStops] = useState<(JourneyWaypointInput | null)[]>([]);
   const [departureDate, setDepartureDate] = useState(initDt.date);
   const [departureTime, setDepartureTime] = useState(initDt.time);
+  const [clickMode, setClickMode] = useState<MapClickMode>("auto");
+  const [activeTab, setActiveTab] = useState<PanelTab>("planner");
 
-  const [loading, setLoading] = useState(false);
+  const [routePreview, setRoutePreview] = useState<JourneyRouteResponse | null>(
+    null
+  );
+  const [routeLoading, setRouteLoading] = useState(false);
+  const [weatherLoading, setWeatherLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<JourneyWeatherReportResponse | null>(
     null
   );
+  const [reportStale, setReportStale] = useState(false);
   const [selectedCheckpointIdx, setSelectedCheckpointIdx] = useState<
     number | null
   >(0);
+  const [activeWarnings, setActiveWarnings] = useState<OfficialWarningRecord[]>([]);
+
+  const routeAbortRef = useRef<AbortController | null>(null);
+
+  // Load active Sri Lankan official warnings (non-blocking)
+  useEffect(() => {
+    climateGuardApi
+      .listWarnings({ status: "active" })
+      .then((res) => setActiveWarnings(res.warnings || []))
+      .catch(() => {
+        // Official warnings are supplemental; never block journey planning
+      });
+  }, []);
+
+  useEffect(() => {
+    if (!report) return;
+    const o = report.journey_overview;
+    const s = report.journey_summary;
+    setActivePageContext({
+      route: "/journey-weather",
+      title: "Journey Weather",
+      summary: `${o.origin.name || "Origin"} to ${o.destination.name || "Destination"} (${o.total_distance_km.toFixed(1)} km): Temp ${s.min_temperature_c ?? "N/A"}–${s.max_temperature_c ?? "N/A"}°C, max rain ${s.max_rain_mm ?? "N/A"} mm, rainy checkpoints ${s.rain_checkpoint_count}/${s.checkpoints_total}`,
+    });
+  }, [report, setActivePageContext]);
+
+  // Mark existing weather report stale when waypoints change
+  const markWaypointsChanged = useCallback(() => {
+    setError(null);
+    setReportStale((prev) => (report !== null ? true : prev));
+  }, [report]);
+
+  // Automatic debounced driving route preview whenever waypoints are valid
+  useEffect(() => {
+    if (!origin || !destination || stops.some((s) => s === null)) {
+      setRoutePreview(null);
+      return;
+    }
+
+    const timer = setTimeout(async () => {
+      routeAbortRef.current?.abort();
+      const controller = new AbortController();
+      routeAbortRef.current = controller;
+
+      setRouteLoading(true);
+      setError(null);
+      const depIso =
+        departureDate && departureTime
+          ? `${departureDate}T${departureTime}:00+05:30`
+          : undefined;
+
+      try {
+        const res = await climateGuardApi.calculateJourneyRoute(
+          {
+            origin,
+            destination,
+            stops: stops.filter((s): s is JourneyWaypointInput => s !== null),
+            departure_time: depIso,
+            travel_mode: "driving",
+          },
+          controller.signal
+        );
+        if (!controller.signal.aborted) {
+          setRoutePreview(res);
+        }
+      } catch (err: unknown) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setRoutePreview(null);
+        setError(
+          err instanceof ApiClientError
+            ? err.message
+            : "Unable to calculate driving route for the selected points."
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setRouteLoading(false);
+        }
+      }
+    }, 350);
+
+    return () => {
+      clearTimeout(timer);
+      routeAbortRef.current?.abort();
+    };
+  }, [origin, destination, stops, departureDate, departureTime]);
+
+  const handleMapClick = useCallback(
+    (lat: number, lon: number) => {
+      const pinLabel = `Pin (${lat.toFixed(3)}, ${lon.toFixed(3)})`;
+      const wp: JourneyWaypointInput = {
+        latitude: lat,
+        longitude: lon,
+        name: pinLabel,
+      };
+      markWaypointsChanged();
+
+      if (clickMode === "origin" || (clickMode === "auto" && !origin)) {
+        setOrigin({ ...wp, name: `Start (${lat.toFixed(3)}, ${lon.toFixed(3)})` });
+        return;
+      }
+      if (
+        clickMode === "destination" ||
+        (clickMode === "auto" && !destination)
+      ) {
+        setDestination({
+          ...wp,
+          name: `Dest (${lat.toFixed(3)}, ${lon.toFixed(3)})`,
+        });
+        return;
+      }
+
+      // Add intermediate stop (if there is an empty slot, fill it first)
+      setStops((prev) => {
+        const emptyIdx = prev.findIndex((s) => s === null);
+        if (emptyIdx !== -1) {
+          const next = [...prev];
+          next[emptyIdx] = {
+            ...wp,
+            name: `Stop ${emptyIdx + 1} (${lat.toFixed(3)}, ${lon.toFixed(3)})`,
+          };
+          return next;
+        }
+        if (prev.length >= 20) return prev;
+        return [
+          ...prev,
+          {
+            ...wp,
+            name: `Stop ${prev.length + 1} (${lat.toFixed(3)}, ${lon.toFixed(3)})`,
+          },
+        ];
+      });
+    },
+    [clickMode, origin, destination, markWaypointsChanged]
+  );
+
+  const handleOriginChange = (loc: JourneyWaypointInput | null) => {
+    setOrigin(loc);
+    markWaypointsChanged();
+  };
+
+  const handleDestinationChange = (loc: JourneyWaypointInput | null) => {
+    setDestination(loc);
+    markWaypointsChanged();
+  };
+
+  const handleStopChange = (idx: number, loc: JourneyWaypointInput | null) => {
+    setStops((prev) => prev.map((item, i) => (i === idx ? loc : item)));
+    markWaypointsChanged();
+  };
+
+  const handleAddStop = () => {
+    if (stops.length < 20) {
+      setStops((prev) => [...prev, null]);
+    }
+  };
+
+  const handleRemoveStop = (idx: number) => {
+    setStops((prev) => prev.filter((_, i) => i !== idx));
+    markWaypointsChanged();
+  };
+
+  const handleReorderStop = (fromIdx: number, toIdx: number) => {
+    setStops((prev) => {
+      if (
+        fromIdx < 0 ||
+        toIdx < 0 ||
+        fromIdx >= prev.length ||
+        toIdx >= prev.length
+      ) {
+        return prev;
+      }
+      const next = [...prev];
+      const [moved] = next.splice(fromIdx, 1);
+      next.splice(toIdx, 0, moved);
+      return next;
+    });
+    markWaypointsChanged();
+  };
+
+  const handleMoveOrigin = (lat: number, lon: number) => {
+    setOrigin((prev) => ({
+      latitude: lat,
+      longitude: lon,
+      name: prev?.name?.startsWith("Start (")
+        ? `Start (${lat.toFixed(3)}, ${lon.toFixed(3)})`
+        : prev?.name || `Start (${lat.toFixed(3)}, ${lon.toFixed(3)})`,
+    }));
+    markWaypointsChanged();
+  };
+
+  const handleMoveDestination = (lat: number, lon: number) => {
+    setDestination((prev) => ({
+      latitude: lat,
+      longitude: lon,
+      name: prev?.name?.startsWith("Dest (")
+        ? `Dest (${lat.toFixed(3)}, ${lon.toFixed(3)})`
+        : prev?.name || `Dest (${lat.toFixed(3)}, ${lon.toFixed(3)})`,
+    }));
+    markWaypointsChanged();
+  };
+
+  const handleMoveStop = (idx: number, lat: number, lon: number) => {
+    setStops((prev) =>
+      prev.map((item, i) =>
+        i === idx
+          ? {
+              latitude: lat,
+              longitude: lon,
+              name: item?.name?.startsWith("Stop ")
+                ? `Stop ${idx + 1} (${lat.toFixed(3)}, ${lon.toFixed(3)})`
+                : item?.name || `Stop ${idx + 1}`,
+            }
+          : item
+      )
+    );
+    markWaypointsChanged();
+  };
 
   const handleSwap = () => {
     const prevOrigin = origin;
     setOrigin(destination);
     setDestination(prevOrigin);
+    markWaypointsChanged();
   };
 
-  const handleAddStop = () => {
-    if (stops.length < 5) {
-      setStops((prev) => [...prev, null]);
-    }
-  };
-
-  const canSubmit =
-    origin !== null &&
-    destination !== null &&
-    stops.every((s) => s !== null) &&
-    Boolean(departureDate) &&
-    Boolean(departureTime) &&
-    !loading;
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!origin || !destination) return;
-
-    setLoading(true);
+  const handleClearRoute = () => {
+    setOrigin(null);
+    setDestination(null);
+    setStops([]);
+    setRoutePreview(null);
+    setReport(null);
+    setReportStale(false);
     setError(null);
+    setClickMode("auto");
+    setActiveTab("planner");
+  };
 
+  const handleLoadSavedPlan = (plan: SavedJourneyPlan) => {
+    setOrigin(plan.origin);
+    setDestination(plan.destination);
+    setStops(plan.stops);
+    setDepartureDate(plan.departureDate);
+    setDepartureTime(plan.departureTime);
+    setReport(null);
+    setReportStale(false);
+    setError(null);
+  };
+
+  const handleAnalyzeJourney = async () => {
+    if (!origin || !destination || stops.some((s) => s === null)) return;
+
+    setWeatherLoading(true);
+    setError(null);
     const depIso = `${departureDate}T${departureTime}:00+05:30`;
+
     try {
       const res = await climateGuardApi.generateJourneyReport({
         origin,
@@ -114,7 +350,9 @@ export default function JourneyWeatherPage() {
         travel_mode: "driving",
       });
       setReport(res);
+      setReportStale(false);
       setSelectedCheckpointIdx(0);
+      setActiveTab("weather");
     } catch (err: unknown) {
       setError(
         err instanceof ApiClientError
@@ -122,171 +360,112 @@ export default function JourneyWeatherPage() {
           : "Failed to generate journey weather report."
       );
     } finally {
-      setLoading(false);
+      setWeatherLoading(false);
     }
   };
 
+  const activeGeometry =
+    !reportStale && report
+      ? report.route_information.route_geometry
+      : routePreview?.route_geometry ?? null;
+
+  const activeCheckpoints = !reportStale && report ? report.checkpoints : [];
   const ov = report?.journey_overview;
   const sum = report?.journey_summary;
-  const routeInfo = report?.route_information;
 
   return (
-    <div className="space-y-6">
-      {/* Header & Journey Input Panel */}
-      <div className="rounded-xl border border-slate-800 bg-gradient-to-br from-navy-900 via-navy-900 to-slate-900/90 p-5 shadow-sm">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="space-y-5">
+      {/* Compact Header */}
+      <div className="rounded-2xl border border-slate-200/90 bg-gradient-to-br from-forest-900 via-forest-900 to-navy-900 p-4 text-white shadow-card dark:border-slate-800 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg font-semibold tracking-tight text-white">
+              <h2 className="text-lg font-bold tracking-tight text-white">
                 Journey Weather Intelligence
-              </h1>
-              <span className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-300">
-                Sri Lanka Driving Route Forecasts
+              </h2>
+              <span className="rounded-full border border-skytech-400/30 bg-skytech-500/15 px-2.5 py-0.5 text-[11px] font-medium text-skytech-400">
+                Interactive Route &amp; Weather Planner
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-400">
-              Select an origin, destination, optional stops, and departure time
-              (Asia/Colombo) to inspect model-estimated weather along your road
-              route.
+            <p className="mt-1 text-xs text-slate-300">
+              Click anywhere on the map or search Sri Lankan locations to set
+              your start, intermediate stops, and destination. Drag markers to
+              refine your route, then analyze weather along every segment.
             </p>
           </div>
         </div>
+      </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-11 lg:items-end">
-            <div className="lg:col-span-5">
-              <LocationSearchInput
-                id="journey-origin"
-                label="Origin"
-                placeholder="Search starting city or town..."
-                value={origin}
-                onChange={setOrigin}
-              />
-            </div>
-
-            <div className="flex justify-center lg:col-span-1 lg:pb-1">
-              <button
-                type="button"
-                onClick={handleSwap}
-                title="Swap Origin and Destination"
-                aria-label="Swap origin and destination"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-navy-950 text-slate-300 hover:bg-slate-800 hover:text-white"
-              >
-                <ArrowLeftRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-
-            <div className="lg:col-span-5">
-              <LocationSearchInput
-                id="journey-destination"
-                label="Destination"
-                placeholder="Search destination city or town..."
-                value={destination}
-                onChange={setDestination}
-              />
-            </div>
+      {/* Error State */}
+      {error && (
+        <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-950/35 px-4 py-3 text-xs text-rose-200">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <div>
+            <p className="font-semibold text-rose-100">
+              Route or weather lookup issue
+            </p>
+            <p className="mt-0.5">{error}</p>
           </div>
+        </div>
+      )}
 
-          {/* Optional Intermediate Stops */}
-          {stops.length > 0 && (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-              {stops.map((st, idx) => (
-                <LocationSearchInput
-                  key={`stop-${idx}`}
-                  id={`journey-stop-${idx}`}
-                  label={`Intermediate Stop ${idx + 1}`}
-                  value={st}
-                  onChange={(loc) =>
-                    setStops((prev) =>
-                      prev.map((item, i) => (i === idx ? loc : item))
-                    )
-                  }
-                  onRemove={() =>
-                    setStops((prev) => prev.filter((_, i) => i !== idx))
-                  }
-                />
-              ))}
-            </div>
-          )}
+      {/* Interactive Map + Side Details Panel */}
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <div className="xl:col-span-7">
+          <JourneyWeatherMap
+            origin={origin}
+            destination={destination}
+            stops={stops}
+            clickMode={clickMode}
+            onClickModeChange={setClickMode}
+            onMapClick={handleMapClick}
+            onMoveOrigin={handleMoveOrigin}
+            onMoveDestination={handleMoveDestination}
+            onMoveStop={handleMoveStop}
+            onRemoveOrigin={() => handleOriginChange(null)}
+            onRemoveDestination={() => handleDestinationChange(null)}
+            onRemoveStop={handleRemoveStop}
+            routeGeometry={activeGeometry}
+            checkpoints={activeCheckpoints}
+            selectedCheckpointIndex={selectedCheckpointIdx}
+            onSelectCheckpoint={(idx) => {
+              setSelectedCheckpointIdx(idx);
+            }}
+            routeLoading={routeLoading}
+            weatherLoading={weatherLoading}
+          />
+        </div>
 
-          {/* Departure Date/Time & Actions */}
-          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-slate-800/80 pt-4">
-            <div className="flex flex-wrap items-end gap-3">
-              <div>
-                <label
-                  htmlFor="dep-date"
-                  className="mb-1 block text-xs font-medium text-slate-300"
-                >
-                  Departure Date (IST)
-                </label>
-                <input
-                  id="dep-date"
-                  type="date"
-                  value={departureDate}
-                  onChange={(e) => setDepartureDate(e.target.value)}
-                  className="rounded-lg border border-slate-700 bg-navy-950 px-3 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="dep-time"
-                  className="mb-1 block text-xs font-medium text-slate-300"
-                >
-                  Departure Time (IST)
-                </label>
-                <input
-                  id="dep-time"
-                  type="time"
-                  value={departureTime}
-                  onChange={(e) => setDepartureTime(e.target.value)}
-                  className="rounded-lg border border-slate-700 bg-navy-950 px-3 py-1.5 text-xs text-slate-100 focus:border-sky-500 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <span className="mb-1 block text-xs font-medium text-slate-300">
-                  Travel Mode
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-navy-950 px-3 py-1.5 text-xs text-slate-200">
-                  <Navigation className="h-3.5 w-3.5 text-sky-400" />
-                  Driving
-                </span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              {stops.length < 5 && (
-                <button
-                  type="button"
-                  onClick={handleAddStop}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-navy-950 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  Add Stop ({stops.length}/5)
-                </button>
-              )}
-
-              <button
-                type="submit"
-                disabled={!canSubmit}
-                className="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    Generating Report...
-                  </>
-                ) : (
-                  <>
-                    <CalendarClock className="h-3.5 w-3.5" />
-                    Generate Journey Weather
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        </form>
+        <div className="xl:col-span-5">
+          <JourneyDetailsPanel
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            origin={origin}
+            destination={destination}
+            stops={stops}
+            departureDate={departureDate}
+            departureTime={departureTime}
+            onOriginChange={handleOriginChange}
+            onDestinationChange={handleDestinationChange}
+            onStopChange={handleStopChange}
+            onAddStop={handleAddStop}
+            onRemoveStop={handleRemoveStop}
+            onReorderStop={handleReorderStop}
+            onSwapOriginDest={handleSwap}
+            onClearRoute={handleClearRoute}
+            onDepartureDateChange={setDepartureDate}
+            onDepartureTimeChange={setDepartureTime}
+            onAnalyzeJourney={handleAnalyzeJourney}
+            onLoadSavedPlan={handleLoadSavedPlan}
+            routePreview={routePreview}
+            report={report}
+            reportStale={reportStale}
+            routeLoading={routeLoading}
+            weatherLoading={weatherLoading}
+            activeWarnings={activeWarnings}
+            onSelectCheckpoint={setSelectedCheckpointIdx}
+          />
+        </div>
       </div>
 
       {/* Scientific Caveat Banner */}
@@ -303,87 +482,25 @@ export default function JourneyWeatherPage() {
         </p>
       </div>
 
-      {/* Error State */}
-      {error && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-950/35 px-4 py-3 text-xs text-rose-200">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-          <div>
-            <p className="font-semibold text-rose-100">
-              Unable to generate journey weather report
-            </p>
-            <p className="mt-0.5">{error}</p>
-          </div>
-        </div>
-      )}
-
-      {/* Results View */}
-      {report && ov && sum && routeInfo ? (
+      {/* Full Summary & Checkpoint Timeline when Report is Loaded */}
+      {report && ov && sum && (
         <>
-          {/* Journey Overview */}
-          <SectionCard
-            title="Journey Overview (Estimated Route & Timing)"
-            subtitle={`${ov.origin.name || "Origin"} → ${
-              ov.destination.name || "Destination"
-            }`}
-          >
-            <div className="grid grid-cols-2 gap-3 text-xs md:grid-cols-4">
-              <OverviewCell
-                label="Total Route Distance"
-                value={`${ov.total_distance_km.toFixed(1)} km`}
-              />
-              <OverviewCell
-                label="Est. Driving Duration"
-                value={`${Math.round(ov.estimated_duration_minutes)} min (static est.)`}
-              />
-              <OverviewCell
-                label="Departure (IST)"
-                value={formatColomboDateTime(ov.departure_timestamp)}
-              />
-              <OverviewCell
-                label="Est. Arrival (IST)"
-                value={formatColomboDateTime(ov.estimated_arrival_timestamp)}
-              />
-              <OverviewCell
-                label="Routing Provider"
-                value={ov.routing_provider}
-              />
-              <OverviewCell
-                label="Weather Provider"
-                value={ov.weather_provider}
-              />
-              <OverviewCell
-                label="Route Retrieved"
-                value={formatColomboDateTime(ov.route_retrieval_timestamp)}
-              />
-              <OverviewCell
-                label="Forecast Retrieved"
-                value={formatColomboDateTime(ov.forecast_retrieval_timestamp)}
-              />
-            </div>
-          </SectionCard>
-
-          {/* Route Map + Summary Split */}
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-            <div className="xl:col-span-7">
-              <SectionCard
-                title="Road Route & Weather Checkpoints"
-                subtitle={`${routeInfo.checkpoint_count} checkpoints along OpenRouteService driving geometry`}
-              >
-                <JourneyWeatherMap
-                  routeGeometry={routeInfo.route_geometry}
-                  checkpoints={report.checkpoints}
-                  selectedCheckpointIndex={selectedCheckpointIdx}
-                  onSelectCheckpoint={setSelectedCheckpointIdx}
-                />
-              </SectionCard>
-            </div>
-
-            <div className="space-y-4 xl:col-span-5">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <div className="lg:col-span-7">
               <SectionCard
                 title="Journey Weather Summary"
-                subtitle="Descriptive summary of returned checkpoint model forecasts"
+                subtitle={`${ov.origin.name || "Origin"} → ${
+                  ov.destination.name || "Destination"
+                } · ${ov.total_distance_km.toFixed(1)} km`}
+                rightSlot={
+                  <AiExplainButton
+                    label="What should I know before travelling?"
+                    questionPrompt="Summarize what a traveller should know before departing on this route based on the forecasted weather along the checkpoints. Clearly note that these are model forecasts and static route ETAs."
+                    contextSummary={`Route: ${ov.origin.name || "Origin"} to ${ov.destination.name || "Destination"} (${ov.total_distance_km.toFixed(1)} km, ~${Math.round(ov.estimated_duration_minutes)} min). Temp range: ${sum.min_temperature_c ?? "N/A"}–${sum.max_temperature_c ?? "N/A"}°C. Max hourly rain: ${sum.max_rain_mm ?? "N/A"} mm. Rainy checkpoints: ${sum.rain_checkpoint_count}/${sum.checkpoints_total}. Max wind: ${sum.max_wind_speed_kmh ?? "N/A"} km/h. Active official warnings count: ${activeWarnings.length}.`}
+                  />
+                }
               >
-                <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
                   <OverviewCell
                     label="Temp Range"
                     value={
@@ -409,38 +526,63 @@ export default function JourneyWeatherPage() {
                   />
                 </div>
 
-                <ul className="mt-4 space-y-2 text-xs text-slate-300">
+                <ul className="mt-4 space-y-2 text-xs text-slate-700 dark:text-ink-primary">
                   {sum.highlights.map((h, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-2 rounded-lg border border-slate-800 bg-navy-950/60 px-3 py-2"
+                      className="flex items-start gap-2 rounded-xl border border-slate-200/80 bg-softbg/70 px-3 py-2 dark:border-borderblue dark:bg-navy-900/70"
                     >
-                      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400" />
+                      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ocean-500 dark:text-skytech-400" aria-hidden="true" />
                       <span>{h}</span>
                     </li>
                   ))}
                 </ul>
               </SectionCard>
+            </div>
 
+            <div className="lg:col-span-5">
               <SectionCard
-                title="Official Sri Lankan Weather Advisories"
-                subtitle="Kept strictly separate from Open-Meteo model forecasts"
+                title="Official Travel Advisories"
+                subtitle="Model forecasts vs. Sri Lanka Department of Meteorology"
               >
-                <div className="flex items-start justify-between gap-3 rounded-lg border border-slate-800 bg-navy-950/60 p-3 text-xs text-slate-300">
-                  <p>{report.official_advisories_separation_note}</p>
-                  <Link
-                    href="/warning-centre"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-700 bg-navy-900 px-2.5 py-1.5 text-[11px] font-medium text-sky-300 hover:bg-slate-800"
-                  >
-                    Warning Centre
-                    <ExternalLink className="h-3 w-3" />
-                  </Link>
+                <div className="space-y-3 text-xs text-slate-600 dark:text-ink-secondary">
+                  {viewMode !== "simple" && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <OverviewCell
+                      label="Routing Provider"
+                      value={ov.routing_provider}
+                    />
+                    <OverviewCell
+                      label="Weather Provider"
+                      value={ov.weather_provider}
+                    />
+                    <OverviewCell
+                      label="Route Retrieved"
+                      value={formatColomboDateTime(ov.route_retrieval_timestamp)}
+                    />
+                    <OverviewCell
+                      label="Forecast Retrieved"
+                      value={formatColomboDateTime(
+                        ov.forecast_retrieval_timestamp
+                      )}
+                    />
+                  </div>
+                  )}
+                  <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200/80 bg-softbg/70 p-3 dark:border-borderblue dark:bg-navy-900/70">
+                    <p>{report.official_advisories_separation_note}</p>
+                    <Link
+                      href="/warning-centre"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-ocean-700 hover:bg-slate-50 dark:border-borderblue dark:bg-navy-800 dark:text-skytech-300 dark:hover:bg-navy-700"
+                    >
+                      Warning Centre
+                      <ExternalLink className="h-3 w-3" />
+                    </Link>
+                  </div>
                 </div>
               </SectionCard>
             </div>
           </div>
 
-          {/* Chronological Timeline & Checkpoint Detail */}
           <SectionCard
             title="Checkpoint Weather Timeline & Details"
             subtitle="Click any checkpoint card or map marker to inspect all forecast variables"
@@ -452,12 +594,6 @@ export default function JourneyWeatherPage() {
             />
           </SectionCard>
         </>
-      ) : (
-        <div className="rounded-xl border border-dashed border-slate-800 bg-navy-950/50 p-10 text-center text-xs text-slate-400">
-          Configure your Sri Lankan origin, destination, and departure time
-          above, then click <strong>Generate Journey Weather</strong> to view
-          the route map, checkpoint timeline, and weather report.
-        </div>
       )}
     </div>
   );
@@ -465,7 +601,7 @@ export default function JourneyWeatherPage() {
 
 function OverviewCell({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-slate-800 bg-navy-950/60 p-3">
+    <div className="rounded-lg border border-slate-800 bg-navy-950/60 p-2.5">
       <p className="text-[11px] text-slate-400">{label}</p>
       <p className="mt-0.5 font-medium text-slate-100">{value}</p>
     </div>

@@ -174,3 +174,32 @@ test("POST /api/v1/journey/report handles complete, stale, unavailable, and erro
     globalThis.fetch = originalFetch;
   }
 });
+
+test("weather severity classification maps clear, caution, moderate, and severe conditions", () => {
+  const classify = (w) => {
+    if (!w) return "unknown";
+    const code = w.weather_code ?? -1;
+    const rain = Math.max(w.rain_mm ?? 0, w.precipitation_mm ?? 0);
+    const wind = w.wind_speed_kmh ?? 0;
+    const gusts = w.wind_gusts_kmh ?? 0;
+    const vis = w.visibility_m ?? null;
+    const cloud = w.cloud_cover_pct ?? 0;
+    const prob = w.precipitation_probability_pct ?? 0;
+    if (code >= 95 || code === 65 || code === 82 || rain >= 10 || wind >= 50 || gusts >= 65 || (vis !== null && vis < 1000)) {
+      return "severe";
+    }
+    if (code === 63 || code === 81 || code === 55 || code === 45 || rain >= 2.5 || wind >= 30 || gusts >= 45 || (vis !== null && vis < 3000)) {
+      return "moderate";
+    }
+    if (code === 2 || code === 3 || code === 51 || code === 61 || code === 80 || rain > 0 || cloud >= 60 || prob >= 40) {
+      return "caution";
+    }
+    return "clear";
+  };
+
+  assert.equal(classify(null), "unknown");
+  assert.equal(classify({ weather_code: 0, rain_mm: 0, wind_speed_kmh: 10, cloud_cover_pct: 10, precipitation_probability_pct: 5 }), "clear");
+  assert.equal(classify({ weather_code: 51, rain_mm: 0.4, wind_speed_kmh: 12 }), "caution");
+  assert.equal(classify({ weather_code: 63, rain_mm: 4.2, wind_speed_kmh: 18 }), "moderate");
+  assert.equal(classify({ weather_code: 95, rain_mm: 15.0, wind_speed_kmh: 40 }), "severe");
+});

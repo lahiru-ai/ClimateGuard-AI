@@ -10,13 +10,16 @@ import type {
 import {
   ApiErrorBanner,
   EmptyStateCard,
+  PageIntroBanner,
   SectionCard,
 } from "@/components/StatusPrimitives";
+import { useExperience } from "@/components/ExperienceContext";
 
 const DEV_USER_ID = "dev-researcher-1";
 const SESSION_TOKEN_KEY = "cg_notification_bearer_token";
 
 export default function NotificationsPage() {
+  const { viewMode } = useExperience();
   const [notifications, setNotifications] = useState<NotificationEventItem[]>([]);
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [prefs, setPrefs] = useState<UserNotificationPreferences | null>(null);
@@ -149,6 +152,12 @@ export default function NotificationsPage() {
 
   return (
     <div className="space-y-5">
+      <PageIntroBanner
+        icon={<Bell className="h-3.5 w-3.5" aria-hidden="true" />}
+        eyebrow="ALERT SUBSCRIPTIONS & LOG"
+        title="Notifications & Warning Preferences"
+        description="Manage your district and hazard alert subscriptions. Notifications are triggered strictly by verified official Sri Lankan authority bulletins."
+      />
       {error && <ApiErrorBanner title="Notification API Error" message={error} />}
 
       {/* Summary & Emergency Hotline */}
@@ -180,11 +189,12 @@ export default function NotificationsPage() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        {/* Session Bearer Token Control (for Production JWT Auth when configured) */}
+        {/* Session Bearer Token Control (Advanced View only for Production JWT Auth) */}
+        {viewMode === "advanced" && (
         <div className="lg:col-span-3">
           <form
             onSubmit={handleApplyToken}
-            className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-xs dark:border-slate-800 dark:bg-navy-900"
+            className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-xs dark:border-borderblue dark:bg-navy-800"
           >
             <KeyRound className="h-4 w-4 shrink-0 text-slate-500" />
             <input
@@ -219,6 +229,7 @@ export default function NotificationsPage() {
             )}
           </form>
         </div>
+        )}
 
         {/* Left 2 Cols: Notification Inbox & History */}
         <div className="lg:col-span-2">

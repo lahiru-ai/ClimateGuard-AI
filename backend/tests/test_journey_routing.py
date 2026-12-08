@@ -320,6 +320,45 @@ class TestJourneyRouteAPIEndpoint:
         assert data["checkpoint_count"] <= 15
         assert data["checkpoints"][0]["label"] == "Colombo"
         assert data["checkpoints"][-1]["label"] == "Kandy"
+        assert isinstance(data["route_segments"], list)
+        assert len(data["route_segments"]) == 2
+        assert data["route_segments"][0]["from_label"] == "Colombo"
+        assert data["route_segments"][0]["to_label"] == "Kegalle"
+        assert data["route_segments"][1]["from_label"] == "Kegalle"
+        assert data["route_segments"][1]["to_label"] == "Kandy"
+
+        # 1b. More than 5 intermediate stops (7 stops) is supported
+        many_stops = [
+            {"latitude": 6.95 + i * 0.04, "longitude": 79.9 + i * 0.08, "name": f"Stop {i + 1}"}
+            for i in range(7)
+        ]
+        resp_many = client.post(
+            "/api/v1/journey/route",
+            json={
+                "origin": {"latitude": 6.9271, "longitude": 79.8612, "name": "Colombo"},
+                "destination": {"latitude": 7.2906, "longitude": 80.6337, "name": "Kandy"},
+                "stops": many_stops,
+                "departure_time": "2026-12-05T10:00:00+05:30",
+                "travel_mode": "driving",
+            },
+        )
+        assert resp_many.status_code == 200
+        assert len(resp_many.json()["stops"]) == 7
+
+        # 1c. Exceeding 20 intermediate stops is rejected (422)
+        too_many_stops = [
+            {"latitude": 7.0, "longitude": 80.0, "name": f"S{i}"}
+            for i in range(21)
+        ]
+        resp_too_many = client.post(
+            "/api/v1/journey/route",
+            json={
+                "origin": {"latitude": 6.9271, "longitude": 79.8612},
+                "destination": {"latitude": 7.2906, "longitude": 80.6337},
+                "stops": too_many_stops,
+            },
+        )
+        assert resp_too_many.status_code == 422
 
         # 2. Out-of-Sri-Lanka / ocean waypoint rejected (400)
         resp_ocean = client.post(

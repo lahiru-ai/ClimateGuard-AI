@@ -260,8 +260,8 @@ class OpenRouteServiceClient(RoutingProvider):
             raise ValueError(f"Unsupported travel_mode '{travel_mode}'; only 'driving' is supported.")
         if len(waypoints) < 2:
             raise ValueError("At least 2 waypoints (origin and destination) are required.")
-        if len(waypoints) > 7:
-            raise ValueError("Maximum 7 waypoints (origin + 5 stops + destination) supported.")
+        if len(waypoints) > 22:
+            raise ValueError("Maximum 22 waypoints (origin + 20 stops + destination) supported.")
 
         for lat, lon in waypoints:
             self._validate_wgs84_pair(lat, lon)

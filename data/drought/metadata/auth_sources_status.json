@@ -1,0 +1,61 @@
+{
+  "checked_at_utc": "2026-12-08T04:00:32.645627+00:00",
+  "credentials": {
+    "cds_configured": false,
+    "cds_credential_file": null,
+    "earthdata_configured": false,
+    "earthdata_credential_file": "None"
+  },
+  "datasets": {
+    "cds_era5_gridded": {
+      "status": "ACCESS_REQUIRES_AUTHENTICATION",
+      "provider": "Copernicus Climate Data Store (CDS)",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-monthly-means",
+      "required_credentials": "~/.cdsapirc"
+    },
+    "cds_seasonal_forecasts": {
+      "status": "ACCESS_REQUIRES_AUTHENTICATION",
+      "provider": "Copernicus Climate Data Store (CDS)",
+      "url": "https://cds.climate.copernicus.eu/datasets/seasonal-monthly-single-levels",
+      "required_credentials": "~/.cdsapirc"
+    },
+    "nasa_smap_soil_moisture": {
+      "status": "ACCESS_REQUIRES_AUTHENTICATION",
+      "required": "NASA Earthdata Login (~/.netrc or EARTHDATA_TOKEN env var)",
+      "signup_url": "https://urs.earthdata.nasa.gov/",
+      "provider": "NASA NSIDC DAAC",
+      "url": "https://smap.jpl.nasa.gov/",
+      "short_names": [
+        "SPL3SMP_E",
+        "SPL4SMGP"
+      ]
+    },
+    "modis_mod13q1_ndvi_evi": {
+      "status": "ACCESS_REQUIRES_AUTHENTICATION",
+      "required": "NASA Earthdata Login (~/.netrc or EARTHDATA_TOKEN env var)",
+      "signup_url": "https://urs.earthdata.nasa.gov/",
+      "provider": "NASA LP DAAC",
+      "url": "https://modis.gsfc.nasa.gov/",
+      "short_name": "MOD13Q1"
+    },
+    "modis_mod11a2_lst": {
+      "status": "ACCESS_REQUIRES_AUTHENTICATION",
+      "required": "NASA Earthdata Login (~/.netrc or EARTHDATA_TOKEN env var)",
+      "signup_url": "https://urs.earthdata.nasa.gov/",
+      "provider": "NASA LP DAAC",
+      "url": "https://modis.gsfc.nasa.gov/",
+      "short_name": "MOD11A2"
+    },
+    "nasa_gpm_imerg": {
+      "status": "ACCESS_REQUIRES_AUTHENTICATION",
+      "required": "NASA Earthdata Login (~/.netrc or EARTHDATA_TOKEN env var)",
+      "signup_url": "https://urs.earthdata.nasa.gov/",
+      "provider": "NASA GES DISC",
+      "url": "https://gpm.nasa.gov/",
+      "short_names": [
+        "GPM_3IMERGDF",
+        "GPM_3IMERGM"
+      ]
+    }
+  }
+}

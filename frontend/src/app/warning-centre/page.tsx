@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ExternalLink, PhoneCall } from "lucide-react";
+import { BellRing, ExternalLink, PhoneCall } from "lucide-react";
 import { climateGuardApi, ApiClientError } from "@/lib/api-client";
 import type {
   OfficialSourceInfo,
@@ -11,8 +11,10 @@ import type {
 import {
   ApiErrorBanner,
   EmptyStateCard,
+  PageIntroBanner,
   SectionCard,
 } from "@/components/StatusPrimitives";
+import { AiExplainButton } from "@/components/AiExplainButton";
 
 export default function WarningCentrePage() {
   const [summary, setSummary] = useState<WarningsSummaryResponse | null>(null);
@@ -66,6 +68,20 @@ export default function WarningCentrePage() {
 
   return (
     <div className="space-y-5">
+      <PageIntroBanner
+        icon={<BellRing className="h-3.5 w-3.5" aria-hidden="true" />}
+        eyebrow="OFFICIAL AUTHORITY BULLETINS"
+        title="Sri Lanka Warning Centre"
+        description="Inspect verified bulletins from the Disaster Management Centre (DMC), National Building Research Organisation (NBRO), and Department of Meteorology — kept strictly separate from prototype AI estimates."
+        actions={
+          <AiExplainButton
+            label="Explain this environmental warning"
+            variant="primary"
+            questionPrompt="Explain how to read official Sri Lankan environmental warnings (DMC, NBRO, Department of Meteorology) and summarize the currently displayed warning status."
+            contextSummary={`Official Warning Status Counts: Active=${summary?.status_counts?.active ?? 0}, Expired=${summary?.status_counts?.expired ?? 0}, Withdrawn=${summary?.status_counts?.withdrawn ?? 0}. Displayed warnings: ${warnings.length > 0 ? warnings.slice(0, 3).map((w) => `${w.issuing_authority} ${w.hazard_type} (${w.warning_level || "bulletin"}): ${w.official_warning_title}`).join("; ") : "No active local bulletins stored right now."}`}
+          />
+        }
+      />
       {error && <ApiErrorBanner title="Warning Centre API Error" message={error} />}
 
       {/* Emergency Hotline & Separation Banner */}

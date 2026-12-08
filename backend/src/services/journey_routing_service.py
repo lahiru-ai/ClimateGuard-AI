@@ -58,8 +58,8 @@ class JourneyRoutingService:
         """Validate all waypoints in Sri Lanka, compute road route, and generate checkpoints."""
         dep_dt = _parse_colombo_datetime(departure_time)
         stop_list = list(stops or [])
-        if len(stop_list) > 5:
-            raise ValueError("A maximum of 5 intermediate stops is supported.")
+        if len(stop_list) > 20:
+            raise ValueError("A maximum of 20 intermediate stops is supported.")
 
         all_points: List[Tuple[str, float, float, Optional[str]]] = [
             ("origin", origin[0], origin[1], origin[2]),
@@ -77,13 +77,38 @@ class JourneyRoutingService:
         waypoints = [(lat, lon) for _, lat, lon, _ in all_points]
         route = await self.routing_provider.calculate_route(waypoints, travel_mode=travel_mode)
 
+        max_cps = min(30, max(CheckpointGenerator.DEFAULT_MAX_CHECKPOINTS, len(stop_list) + 5))
         checkpoints = self.checkpoint_generator.generate(
             route=route,
             departure_time=dep_dt,
             origin_label=origin[2],
             destination_label=destination[2],
             stops=stop_list,
+            max_checkpoints=max_cps,
         )
+
+        point_labels: List[str] = [
+            origin[2] or "Origin",
+            *[s[2] or f"Stop {i + 1}" for i, s in enumerate(stop_list)],
+            destination[2] or "Destination",
+        ]
+        route_segments: List[Dict[str, Any]] = []
+        for idx, seg in enumerate(route.segments):
+            from_lbl = point_labels[idx] if idx < len(point_labels) else f"Waypoint {idx + 1}"
+            to_lbl = (
+                point_labels[idx + 1]
+                if idx + 1 < len(point_labels)
+                else f"Waypoint {idx + 2}"
+            )
+            route_segments.append(
+                {
+                    "segment_index": idx,
+                    "from_label": from_lbl,
+                    "to_label": to_lbl,
+                    "distance_km": round(seg.distance_m / 1000.0, 2),
+                    "duration_minutes": round(seg.duration_s / 60.0, 1),
+                }
+            )
 
         eta_final = checkpoints[-1].estimated_arrival_timestamp if checkpoints else dep_dt.isoformat()
 
@@ -109,6 +134,7 @@ class JourneyRoutingService:
             "total_distance_km": route.total_distance_km,
             "estimated_duration_minutes": route.estimated_duration_minutes,
             "route_geometry": route.to_geojson_linestring(),
+            "route_segments": route_segments,
             "checkpoint_count": len(checkpoints),
             "checkpoints": [cp.to_dict() for cp in checkpoints],
             "routing_provider": route.provider_name,

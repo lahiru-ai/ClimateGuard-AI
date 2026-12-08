@@ -59,3 +59,18 @@ data/geo/watersheds/raw/
 *.db-shm
 backend/src/data/raw/*.json
 !backend/src/data/raw/.gitkeep
+
+# Drought Prediction System large datasets & temporary files
+data/drought/raw/
+data/drought/temporary/
+data/drought/processed/
+data/drought/training/
+*.grib
+*.grib2
+*.hdf
+*.h5
+*.he5
+*.npz
+*.parquet
+*.gpkg
+*.tif.part

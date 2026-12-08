@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { Database } from "lucide-react";
 import { climateGuardApi, ApiClientError } from "@/lib/api-client";
 import type {
   DataAvailabilityResponse,
@@ -10,7 +11,9 @@ import type {
 import {
   ApiErrorBanner,
   EmptyStateCard,
+  PageIntroBanner,
   SectionCard,
+  SkeletonCard,
 } from "@/components/StatusPrimitives";
 
 export default function DataSourcesPage() {
@@ -53,12 +56,21 @@ export default function DataSourcesPage() {
 
   if (loading) {
     return (
-      <div className="h-48 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-navy-900" />
+      <div className="space-y-5">
+        <SkeletonCard lines={3} />
+        <SkeletonCard lines={4} />
+      </div>
     );
   }
 
   return (
     <div className="space-y-5">
+      <PageIntroBanner
+        icon={<Database className="h-3.5 w-3.5" aria-hidden="true" />}
+        eyebrow="TRANSPARENCY & PROVENANCE"
+        title="Data Sources & Availability Registry"
+        description="Inspect every locally ingested GIS layer, DEM terrain derivative, and upstream weather feed. Missing datasets are reported explicitly — never fabricated."
+      />
       {error && <ApiErrorBanner message={error} />}
 
       {!data && !error && (

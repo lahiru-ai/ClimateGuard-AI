@@ -1,0 +1,162 @@
+{
+  "boundaries": {
+    "layers": {
+      "adm0": {
+        "count": 1,
+        "crs": "EPSG:4326",
+        "geojson": "D:\\ClimateGuard AI\\data\\drought\\raw\\boundaries\\lka_admin0.geojson",
+        "gpkg_layer": "adm0"
+      },
+      "adm1": {
+        "count": 9,
+        "crs": "EPSG:4326",
+        "geojson": "D:\\ClimateGuard AI\\data\\drought\\raw\\boundaries\\lka_admin1.geojson",
+        "gpkg_layer": "adm1"
+      },
+      "adm2": {
+        "count": 25,
+        "crs": "EPSG:4326",
+        "geojson": "D:\\ClimateGuard AI\\data\\drought\\raw\\boundaries\\lka_admin2.geojson",
+        "gpkg_layer": "adm2"
+      },
+      "adm3": {
+        "count": 339,
+        "crs": "EPSG:4326",
+        "geojson": "D:\\ClimateGuard AI\\data\\drought\\raw\\boundaries\\lka_admin3.geojson",
+        "gpkg_layer": "adm3"
+      }
+    },
+    "district_names": [
+      "Ampara",
+      "Anuradhapura",
+      "Badulla",
+      "Batticaloa",
+      "Colombo",
+      "Galle",
+      "Gampaha",
+      "Hambantota",
+      "Jaffna",
+      "Kalutara",
+      "Kandy",
+      "Kegalle",
+      "Kilinochchi",
+      "Kurunegala",
+      "Mannar",
+      "Matale",
+      "Matara",
+      "Monaragala",
+      "Mullaitivu",
+      "Nuwara Eliya",
+      "Polonnaruwa",
+      "Puttalam",
+      "Ratnapura",
+      "Trincomalee",
+      "Vavuniya"
+    ]
+  },
+  "srtm": {
+    "tiles_requested": 12,
+    "tiles_valid": 12,
+    "total_bytes": 76908519,
+    "copernicus_glo30_available": true,
+    "results": [
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N05E080.hgt.gz",
+        "bytes": 3424449,
+        "sha256": "8c63ab5dc2e17e69b6cf55dae01bbdbd2eaee414638df97120c82b5775c227fb",
+        "tile": "N05E080"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N06E079.hgt.gz",
+        "bytes": 4309746,
+        "sha256": "525accfa0cdc58f8b2555560959080e2ddff0185b13aef669ea1f9068b1710c3",
+        "tile": "N06E079"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N07E079.hgt.gz",
+        "bytes": 4421411,
+        "sha256": "969f5020a38ccb29204f9eeee332928e2dec65b4075cc986ac57e5b1c41ddefa",
+        "tile": "N07E079"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N06E081.hgt.gz",
+        "bytes": 8271536,
+        "sha256": "66cf6f01fef9ac022f144f013dddc82879bb3a1ec5561d02b1451557f7129615",
+        "tile": "N06E081"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N06E080.hgt.gz",
+        "bytes": 13070148,
+        "sha256": "39fc879d567b33a96a73a8c6e9ccaaeae92fdba9149ae3178ef9ef9d320e3e1e",
+        "tile": "N06E080"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N08E079.hgt.gz",
+        "bytes": 2895413,
+        "sha256": "5ebf94ebaec488a03c16c87f350f4755d18a8e3f6d6f762b9c623d95f93520af",
+        "tile": "N08E079"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N07E080.hgt.gz",
+        "bytes": 12714996,
+        "sha256": "1a037151fea19e814d6f07e360a9bcf5237da99431a6b2121d7956d0df3dfc8e",
+        "tile": "N07E080"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N07E081.hgt.gz",
+        "bytes": 9170918,
+        "sha256": "e79a6040919f91dbbc01b13c313bc200ea985b3a020aabc312f1cffd7deb2c98",
+        "tile": "N07E081"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N09E079.hgt.gz",
+        "bytes": 831961,
+        "sha256": "f29621782f6b5bfdb6ec3ea38c1af16b7f2f3f5ab3cd290390bf27ddaa9b48c5",
+        "tile": "N09E079"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N08E081.hgt.gz",
+        "bytes": 6327087,
+        "sha256": "1035ce21c9e71e3060bde9b88759e553fe0f631f46b08f21f8fd8977cf757cab",
+        "tile": "N08E081"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N08E080.hgt.gz",
+        "bytes": 7245861,
+        "sha256": "c91d0172fae8cd27448cd235c249c598be8e4139fb5c442882f25f08686824bd",
+        "tile": "N08E080"
+      },
+      {
+        "status": "SKIPPED_EXISTS",
+        "path": "D:\\ClimateGuard AI\\data\\drought\\raw\\dem\\srtm_hgt\\N09E080.hgt.gz",
+        "bytes": 4224993,
+        "sha256": "2af49d0b53acf6663c995f0f4637414d88598fb6fb525a3ef11a4cff204431f5",
+        "tile": "N09E080"
+      }
+    ]
+  },
+  "terrain_landcover": {
+    "districts_processed": 25,
+    "output_csv": "D:\\ClimateGuard AI\\data\\drought\\processed\\spatial_features\\district_terrain_landcover.csv",
+    "output_parquet": "D:\\ClimateGuard AI\\data\\drought\\processed\\spatial_features\\district_terrain_landcover.parquet"
+  },
+  "hydrology": {
+    "rivers_geojson": "D:\\ClimateGuard AI\\data\\drought\\raw\\reservoirs\\sri_lanka_rivers.geojson",
+    "watersheds_geojson": "D:\\ClimateGuard AI\\data\\drought\\raw\\reservoirs\\sri_lanka_watersheds.geojson",
+    "osm_reservoirs_geojson": "D:\\ClimateGuard AI\\data\\drought\\raw\\reservoirs\\sri_lanka_osm_reservoirs.geojson",
+    "osm_reservoir_count": 3007,
+    "osm_status": "ACQUIRED_VALIDATED",
+    "historical_storage_note": "Historical reservoir storage/water-level time series require official Sri Lanka Irrigation Department / Mahaweli Authority records; not fabricated."
+  }
+}

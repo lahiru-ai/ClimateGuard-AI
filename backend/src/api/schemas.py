@@ -664,13 +664,21 @@ class JourneyRouteRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     origin: JourneyWaypointInput
     destination: JourneyWaypointInput
-    stops: List[JourneyWaypointInput] = Field(default_factory=list, max_length=5)
+    stops: List[JourneyWaypointInput] = Field(default_factory=list, max_length=20)
     departure_time: Optional[str] = Field(
         default=None,
         max_length=64,
         description="Optional ISO-8601 departure timestamp (defaults to current Asia/Colombo time).",
     )
     travel_mode: Literal["driving"] = "driving"
+
+
+class JourneyRouteLegSummary(BaseModel):
+    segment_index: int
+    from_label: str
+    to_label: str
+    distance_km: float
+    duration_minutes: float
 
 
 class JourneyCheckpointResponse(BaseModel):
@@ -695,6 +703,7 @@ class JourneyRouteResponse(BaseModel):
     total_distance_km: float
     estimated_duration_minutes: float
     route_geometry: Dict[str, Any]
+    route_segments: List[JourneyRouteLegSummary] = Field(default_factory=list)
     checkpoint_count: int
     checkpoints: List[JourneyCheckpointResponse]
     routing_provider: str
@@ -764,6 +773,7 @@ class JourneyReportOverview(BaseModel):
 
 class JourneyRouteInformation(BaseModel):
     route_geometry: Dict[str, Any]
+    route_segments: List[JourneyRouteLegSummary] = Field(default_factory=list)
     total_distance_km: float
     estimated_duration_minutes: float
     checkpoint_count: int

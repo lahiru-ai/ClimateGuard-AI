@@ -25,6 +25,8 @@ import {
   RiskBadge,
   SectionCard,
 } from "@/components/StatusPrimitives";
+import { useExperience } from "@/components/ExperienceContext";
+import { AiExplainButton } from "@/components/AiExplainButton";
 
 const LeafletRiskMap = dynamic(
   () => import("@/components/LeafletRiskMap"),
@@ -124,9 +126,20 @@ function AssessmentPairCards({
   pair: RiskMapAssessmentPair;
   isForecast: boolean;
 }) {
+  const { viewMode } = useExperience();
   const { flood, landslide } = pair;
   return (
     <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-[11px] font-semibold text-slate-600 dark:text-ink-secondary">
+          {isForecast ? "Next 24h Model Projection" : "Current Point Assessment"}
+        </span>
+        <AiExplainButton
+          label="What does this risk level mean?"
+          questionPrompt="Explain the flood and landslide risk categories and evidence quality shown for this map point in plain language. Clearly distinguish prototype model estimates from official warnings."
+          contextSummary={`Mode: ${isForecast ? "Next 24h Forecast Projection" : "Current Assessment"}. Flood Risk: ${flood.risk_category} (Evidence: ${flood.evidence_quality}, Index: ${flood.provisional_composite_index ?? "N/A"}). Landslide Risk: ${landslide.risk_category} (Evidence: ${landslide.evidence_quality}, Index: ${landslide.provisional_composite_index ?? "N/A"}).`}
+        />
+      </div>
       {isForecast && (
         <div className="rounded-lg border border-amber-300 bg-amber-50/70 px-3 py-2 text-[11px] text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
           <strong>Forecast Projection (Next 24h):</strong>{" "}
@@ -208,13 +221,17 @@ function AssessmentPairCards({
             <strong>Contributing Indicators:</strong> {landslide.contributing_indicators.join(", ")}
           </p>
         )}
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">
-          <strong>Uncertainty:</strong> {landslide.uncertainty_report.model_uncertainty_level} •{" "}
-          <strong>Available:</strong> {landslide.available_features.join(", ") || "None"}
-        </p>
-        <p className="text-[11px] text-slate-500 dark:text-slate-400">
-          <strong>Missing:</strong> {landslide.missing_features.join(", ") || "None"}
-        </p>
+        {viewMode !== "simple" && (
+          <>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <strong>Uncertainty:</strong> {landslide.uncertainty_report.model_uncertainty_level} •{" "}
+              <strong>Available:</strong> {landslide.available_features.join(", ") || "None"}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <strong>Missing:</strong> {landslide.missing_features.join(", ") || "None"}
+            </p>
+          </>
+        )}
       </div>
 
       {/* Separated Informational NBRO Rainfall Threshold Check */}
@@ -237,6 +254,7 @@ function AssessmentPairCards({
 }
 
 export default function RiskMapPage() {
+  const { setActivePageContext } = useExperience();
   const [studyArea, setStudyArea] = useState<StudyAreaResponse | null>(null);
   const [availability, setAvailability] = useState<DataAvailabilityResponse | null>(null);
   const [riverNetwork, setRiverNetwork] = useState<RiverNetworkResponse | null>(null);
@@ -378,6 +396,11 @@ export default function RiskMapPage() {
 
         lastSigRef.current = res.input_signature;
         setAssessment(res);
+        setActivePageContext({
+          route: "/risk-map",
+          title: "Risk Map",
+          summary: `Point (${res.location.latitude.toFixed(3)}°N, ${res.location.longitude.toFixed(3)}°E): Flood=${res.current_assessment.flood.risk_category}, Landslide=${res.current_assessment.landslide.risk_category}, Evidence=${res.current_assessment.flood.evidence_quality}`,
+        });
         if (res.forecast_assessment === null && activeConditionTab === "forecast") {
           setActiveConditionTab("current");
         }
@@ -544,9 +567,9 @@ export default function RiskMapPage() {
       <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-navy-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+            <h2 className="text-xl font-bold text-forest-900 dark:text-slate-100">
               Risk Map
-            </h1>
+            </h2>
             <p className="text-xs font-medium text-sky-700 dark:text-sky-300">
               Sri Lanka • National Flood &amp; Landslide Research Prototype
             </p>
